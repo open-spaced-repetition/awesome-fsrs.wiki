@@ -72,6 +72,18 @@ Let $SInc$ (the increase in stability) denotes $\cfrac{S^\prime_r(D,S,R,G)}{S}$,
 3. The smaller the value of R, the larger the $SInc$, which means that the best time to review your material is when you almost forgot it.
 4. The value of $SInc$ is always greater than or equal to 1 if the review was successful.
 
+According to 3, the "delay" will affect the next interval via these formulas: 
+
+$$R(t,S) = \left(1 + \cfrac{t}{9 \cdot S}\right)^{-1},$$
+
+$$S^\prime_r(D,S,R,G) = S\cdot(e^{w_8} \cdot (11-D) \cdot S^{-w_9} \cdot (e^{w_{10}\cdot(1-R)}-1) \cdot w_{15}(\textrm{if G = 2}) \cdot w_{16}(\textrm{if G = 4}) + 1).$$
+
+With the increment of the "delay", retention decays. Then the new stability after the recall will increase. Instead of linear increasing like the sm-2/Anki algorithm, it will converge to an upper limit, which depends on your parameters of FSRS:
+
+![image](https://user-images.githubusercontent.com/32575846/235642239-25de48b8-5dc6-4450-94e5-0bbf8165a559.png)
+
+You can modify them in this playground: https://www.geogebra.org/calculator/ahqmqjvx.
+
 ***
 
 The stability after forgetting (i.e., post-lapse stability):
