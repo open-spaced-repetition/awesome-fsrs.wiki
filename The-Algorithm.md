@@ -55,9 +55,9 @@ where $R(t,S)=0.9$ when $t=S$.
 
 The next interval can be calculated by solving for t in the above equation after putting the request retention in place of R:
 
-$$I(R,S) = 9 \cdot S \cdot (\cfrac{1}{R} - 1),$$
+$$I(r,S) = 9 \cdot S \cdot (\cfrac{1}{r} - 1),$$
 
-where $I(R,S)=S$ when $R=0.9$.
+where $I(r,S)=S$ when $r=0.9$.
 
 ***
 
@@ -136,9 +136,9 @@ where $R(t,S)=0.9$ when $t=S$.
 
 The next interval can be calculated by solving for t in the above equation after putting the request retention in place of R.
 
-$$I(R,S) = S \cdot \cfrac{\ln(R)}{\ln(0.9)},$$
+$$I(r,S) = S \cdot \cfrac{\ln(r)}{\ln(0.9)},$$
 
-where $I(R,S)=S$ when $R=0.9$.
+where $I(r,S)=S$ when $r=0.9$.
 
 ***
 
