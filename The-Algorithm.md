@@ -122,7 +122,7 @@ $$R(t,S) = 0.9^{\frac{t}{S}},$$
 
 where $R(t,S)=0.9$ when $t=S$.
 
-The function of interval is the reverse function of retrievability:
+The next interval can be calculated by solving for t in the above equation after putting the request retention in place of R.
 
 $$I(R,S) = S \cdot \cfrac{\ln(R)}{\ln(0.9)},$$
 
@@ -134,11 +134,11 @@ The new stability after recall:
 
 $$S^\prime_r(D,S,R) = S\cdot(e^{w_6}\cdot (11-D)\cdot S^{w_7}\cdot(e^{w_8\cdot(1-R)}-1)+1).$$
 
-Let $SInc$ (the increase in stability) denotes $\cfrac{S^\prime_r(D,S,R)}{S}$, i.e., Anki's `factor`.
+Let $SInc$ (the increase in stability) denotes $\cfrac{S^\prime_r(D,S,R)}{S}$, which is equivalent to Anki's factor..
 
-1. The larger the value of D, the smaller the $SInc$, which means that for difficult material, the increase in memory stability is smaller than for easy material.
-2. The larger the value of S, the smaller the $SInc$, which means that memory saturates. The more stable your memory is, the harder it is to make it even more stable.
-3. The smaller the value of R, the larger the $SInc$, which means that the best time to review your material is when you almost forgot it.
+1. The larger the value of D, the smaller is the value of SInc. This means that the increase in memory stability for difficult material is smaller than that for easy material.
+2. The larger the value of S, the smaller is the value of SInc. This means that higher the stability of the memory, the harder it becomes to make the memory even more stable.
+3. The smaller the value of R, the larger is the value of SInc. This means that the best time to review your material is when you almost forgot it (provided that you are successful in recalling it).
 4. The value of $SInc$ is always greater than or equal to 1 if the review was successful.
 
 The following 3D visualization could help understand.
