@@ -1,6 +1,6 @@
 FSRS is based on the **DSR** (Difficulty, Stability, Retrievability) memory model, training with Back Propagation Through Time and Maximum Likelihood Estimation.
 
-The **DSR** model uses thirteen parameters and six equations to describe memory dynamics during spaced repetition practice (For details, see [Free Spaced Repetition Scheduler](https://github.com/open-spaced-repetition/fsrs4anki/wiki/Free-Spaced-Repetition-Scheduler)).
+The **DSR** model uses seventeen parameters and six equations to describe memory dynamics during spaced repetition practice (For details, see [The Algorithm](https://github.com/open-spaced-repetition/fsrs4anki/wiki/The-Algorithm)).
 
 Here is a brief introduction to the training process of FSRS.
 
