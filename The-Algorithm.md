@@ -16,7 +16,7 @@
 ## Default Parameters
 
 ```javascript
-[1, 2, 3, 4, 5, 0.5, 0.5, 0.2, 1.4, 0.2, 0.8, 2, 0.2, 0.2, 1, 0.5, 2]
+[0.4, 0.6, 2.4, 5.8, 4.93, 0.94, 0.86, 0.01, 1.49, 0.14, 0.94, 2.18, 0.05, 0.34, 1.26, 0.29, 2.61]
 ```
 
 ## Formula
@@ -67,18 +67,14 @@ $$S^\prime_r(D,S,R,G) = S\cdot(e^{w_8} \cdot (11-D) \cdot S^{-w_9} \cdot (e^{w_{
 
 Let $SInc$ (the increase in stability) denotes $\cfrac{S^\prime_r(D,S,R,G)}{S}$, which is equivalent to Anki's factor.
 
-1. The larger the value of D, the smaller the $SInc$, which means that for difficult material, the increase in memory stability is smaller than for easy material.
-2. The larger the value of S, the smaller the $SInc$, which means that memory saturates. The more stable your memory is, the harder it is to make it even more stable.
-3. The smaller the value of R, the larger the $SInc$, which means that the best time to review your material is when you almost forgot it.
-4. The value of $SInc$ is always greater than or equal to 1 if the review was successful.
+1. The larger the value of D, the smaller the SInc value. This means that the increase in memory stability for difficult material is smaller than for easy material.
+2. The larger the value of S, the smaller the SInc value. This means that the higher the stability of the memory, the harder it becomes to make the memory even more stable.
+3. The smaller the value of R, the larger the SInc value. This means that the best time to review your material is when you almost forgot it (provided that you succeeded in recalling it).
+4. The value of SInc is always greater than or equal to 1 if the review was successful.
 
-According to 3, the "delay" will affect the next interval via these formulas: 
+In FSRS, a delay in reviewing (i.e., overdue reviews) affects the next interval as follows:
 
-$$R(t,S) = \left(1 + \cfrac{t}{9 \cdot S}\right)^{-1},$$
-
-$$S^\prime_r(D,S,R,G) = S\cdot(e^{w_8} \cdot (11-D) \cdot S^{-w_9} \cdot (e^{w_{10}\cdot(1-R)}-1) \cdot w_{15}(\textrm{if G = 2}) \cdot w_{16}(\textrm{if G = 4}) + 1).$$
-
-With the increment of the "delay", retention decays. Then the new stability after the recall will increase. Instead of linear increasing like the sm-2/Anki algorithm, it will converge to an upper limit, which depends on your parameters of FSRS:
+As the delay increases, retention (R) decreases. If the review was successful, the subsequent stability (S) would be higher, according to point 3 above. However, instead of increasing linearly with the delay like the SM-2/Anki algorithm, the subsequent stability converges to an upper limit, which depends on your FSRS parameters.
 
 ![image](https://user-images.githubusercontent.com/32575846/235642239-25de48b8-5dc6-4450-94e5-0bbf8165a559.png)
 
@@ -140,6 +136,8 @@ $$I(r,S) = S \cdot \cfrac{\ln(r)}{\ln(0.9)},$$
 
 where $I(r,S)=S$ when $r=0.9$.
 
+Note: the intervals after Hard and Easy ratings are calculated differently. The interval after Easy rating will multiply `easyBonus`. The interval after Hard rating is `lastInterval` multiplied `hardInterval`.
+
 ***
 
 The new stability after recall:
@@ -148,14 +146,18 @@ $$S^\prime_r(D,S,R) = S\cdot(e^{w_6}\cdot (11-D)\cdot S^{w_7}\cdot(e^{w_8\cdot(1
 
 Let $SInc$ (the increase in stability) denotes $\cfrac{S^\prime_r(D,S,R)}{S}$, which is equivalent to Anki's factor..
 
-1. The larger the value of D, the smaller is the value of SInc. This means that the increase in memory stability for difficult material is smaller than that for easy material.
-2. The larger the value of S, the smaller is the value of SInc. This means that higher the stability of the memory, the harder it becomes to make the memory even more stable.
-3. The smaller the value of R, the larger is the value of SInc. This means that the best time to review your material is when you almost forgot it (provided that you are successful in recalling it).
-4. The value of $SInc$ is always greater than or equal to 1 if the review was successful.
+1. The larger the value of D, the smaller the SInc value. This means that the increase in memory stability for difficult material is smaller than for easy material.
+2. The larger the value of S, the smaller the SInc value. This means that the higher the stability of the memory, the harder it becomes to make the memory even more stable.
+3. The smaller the value of R, the larger the SInc value. This means that the best time to review your material is when you almost forgot it (provided that you succeeded in recalling it).
+4. The value of SInc is always greater than or equal to 1 if the review was successful.
 
 The following 3D visualization could help understand.
 
 ![image](https://user-images.githubusercontent.com/32575846/192936891-1a3c4fd8-974b-4b87-ad76-8ba774500361.png)
+
+In FSRS, a delay in reviewing (i.e., overdue reviews) affects the next interval as follows:
+
+As the delay increases, retention (R) decreases. If the review was successful, the subsequent stability (S) would be higher, according to point 3 above. However, instead of increasing linearly with the delay like the SM-2/Anki algorithm, the subsequent stability converges to an upper limit, which depends on your FSRS parameters.
 
 ***
 
