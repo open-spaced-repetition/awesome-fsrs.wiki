@@ -1,23 +1,28 @@
 The experiment notebook: https://github.com/open-spaced-repetition/fsrs4anki/blob/benchmark/benchmark.ipynb
 
-# Setting
+# Dataset
 
-**Dataset**: My own collection with 56909 reviews.
+59 collections submitted by users, 2936244 reviews in total.
 
-**Baselines**: [SM-2](https://supermemo.guru/wiki/SuperMemo_1.0_for_DOS_(1987)#Algorithm_SM-2), [Memrise](https://memrise-users.fandom.com/wiki/Memrise_Spaced_Repetition_Intervals), LSTM and FSRS series.
+# Baselines
 
-**Metrics**: [Log Loss](https://pytorch.org/docs/stable/generated/torch.nn.BCELoss.html), [R-squared](https://en.wikipedia.org/wiki/Coefficient_of_determination), [Root-mean-square error (RMSE)](https://en.wikipedia.org/wiki/Root-mean-square_deviation) and [Mean absolute error (MAE)](https://en.wikipedia.org/wiki/Mean_absolute_error).
+[SM-2](https://super-memory.com/english/ol/sm2.htm), [Memrise](https://memrise-users.fandom.com/wiki/Memrise_Spaced_Repetition_Intervals), [LSTM](https://en.wikipedia.org/wiki/Long_short-term_memory) and [FSRS](https://github.com/open-spaced-repetition/fsrs4anki/wiki/The-Algorithm).
 
 # Metrics
 
-| Model | Log Loss | R-squared | RMSE | MAE |
-| ----- | -------- | ----- | ---- | ---- |
-| FSRSv4 | **0.3125** | **0.9700** | **0.0134** | 0.0056 |
-| FSRSv3 | 0.3176 | 0.9370 | 0.0180 | **0.0053** |
-| LSTM | 0.3284 | 0.7076 | 0.0334 | 0.0186 |
-| SM-2 | 0.4163 | -9.8058 | 0.1669 | 0.0918 |
-| MEMRISE | 0.4462 | -28.8330 | 0.1016 | 0.0766 |
+Log Loss, R-squared, Root-mean-square error (RMSE) and Mean absolute error (MAE).
 
-> bold font for the best
+# Results
 
+| Model   | Log loss | R-squared | RMSE     | MAE      |
+| ------- | -------- | --------- | -------- | -------- |
+| FSRS v4 | **0.34** | **0.80**  | **3.1%** | **1.7%** |
+| LSTM    | 0.35     | 0.67      | 3.7%     | 2.1%     |
+| FSRS v3 | 0.36     | -0.20     | 5.0%     | 2.9%     |
+| SM-2    | 0.50     | -31.22    | 18.2%    | 11.4%    |
+| Memrise | 0.61     | -72.69    | 16.8%    | 13.2%    |
 
+- Note that negative values of R-squared are not the result of a bug. R-squared can be negative in some cases.
+- The best results are highlighted in bold.
+
+Raw data: [Benchmark.xlsx](https://github.com/open-spaced-repetition/fsrs4anki/files/12293490/Benchmark.xlsx)
