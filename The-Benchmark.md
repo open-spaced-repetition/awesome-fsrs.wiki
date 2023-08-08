@@ -24,5 +24,3 @@ Log Loss, R-squared, Root-mean-square error (RMSE) and Mean absolute error (MAE)
 
 - Note that negative values of R-squared are not the result of a bug. R-squared can be negative in some cases.
 - The best results are highlighted in bold.
-
-Raw data: [Benchmark.xlsx](https://github.com/open-spaced-repetition/fsrs4anki/files/12293490/Benchmark.xlsx)
