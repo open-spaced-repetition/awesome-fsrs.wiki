@@ -28,4 +28,6 @@ Log Loss, R-squared, Root-mean-square error (RMSE) and Mean absolute error (MAE)
 
 Raw data: [raw_data.xlsx](https://github.com/open-spaced-repetition/fsrs4anki/files/12299646/raw_data.xlsx)
 
-Acknowledge to [@Expertium](https://github.com/Expertium), who conduct the benchmark experiment.
+# Acknowledgements
+
+Thanks to [@Expertium](https://github.com/Expertium), who conducted the benchmark experiment.
