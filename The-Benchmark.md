@@ -6,7 +6,7 @@ The experiment notebook: https://github.com/open-spaced-repetition/fsrs4anki/blo
 
 # Baselines
 
-[SM-2](https://super-memory.com/english/ol/sm2.htm), [Memrise](https://memrise-users.fandom.com/wiki/Memrise_Spaced_Repetition_Intervals), [LSTM](https://en.wikipedia.org/wiki/Long_short-term_memory) and [FSRS](https://github.com/open-spaced-repetition/fsrs4anki/wiki/The-Algorithm).
+[SM-2](https://super-memory.com/english/ol/sm2.htm), [Memrise](https://memrise.zendesk.com/hc/en-us/articles/360015889057-How-does-the-spaced-repetition-system-work-), [LSTM](https://en.wikipedia.org/wiki/Long_short-term_memory) and [FSRS](https://github.com/open-spaced-repetition/fsrs4anki/wiki/The-Algorithm).
 
 # Metrics
 
