@@ -25,6 +25,7 @@ Log Loss, R-squared, Root-mean-square error (RMSE) and Mean absolute error (MAE)
 - Note that negative values of R-squared are not the result of a bug. R-squared can be negative in some cases.
 - The best results are highlighted in bold.
 - There were originally 66 collections. Two of them were so big they crashed Google Collab due to a lack of RAM, five were deemed outliers and therefore excluded.
+- The metrics are weighted by the logarithm of the number of reviews in each collection.
 
 Raw data: [raw_data.xlsx](https://github.com/open-spaced-repetition/fsrs4anki/files/12299646/raw_data.xlsx)
 
