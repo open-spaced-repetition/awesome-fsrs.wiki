@@ -16,14 +16,14 @@ Log Loss, R-squared, Root-mean-square error (RMSE) and Mean absolute error (MAE)
 
 | Model   | Log loss | R-squared | RMSE     | MAE      |
 | ------- | -------- | --------- | -------- | -------- |
-| FSRS v4 | **0.34** | **0.80**  | **3.1%** | **1.7%** |
-| LSTM    | 0.35     | 0.67      | 3.7%     | 2.1%     |
-| FSRS v3 | 0.36     | -0.20     | 5.0%     | 2.9%     |
-| SM-2    | 0.50     | -31.22    | 18.2%    | 11.4%    |
-| Memrise | 0.61     | -72.69    | 16.8%    | 13.2%    |
+| FSRS v4 | **0.37** | **0.73**  | **4.0%** | **2.3%** |
+| LSTM    | 0.40     | -0.58     | 6.3%     | 4.3%     |
+| FSRS v3 | 0.41     | -1.76     | 7.0%     | 4.7%     |
+| SM-2    | 0.55     | -29.55    | 18.5%    | 12.6%    |
+| Memrise | 0.69     | -51.50    | 18.0%    | 14.6%    |
 
 - Note that negative values of R-squared are not the result of a bug. R-squared can be negative in some cases.
 - The best results are highlighted in bold.
 
-Raw data: [Raw.xlsx](https://github.com/open-spaced-repetition/fsrs4anki/files/12297384/Raw.xlsx)
+Raw data: [raw_data.xlsx](https://github.com/open-spaced-repetition/fsrs4anki/files/12299646/raw_data.xlsx)
 
