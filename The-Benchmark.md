@@ -27,3 +27,5 @@ Log Loss, R-squared, Root-mean-square error (RMSE) and Mean absolute error (MAE)
 - There were originally 66 collections. Two of them were so big they crashed Google Collab due to a lack of RAM, five were deemed outliers and therefore excluded.
 
 Raw data: [raw_data.xlsx](https://github.com/open-spaced-repetition/fsrs4anki/files/12299646/raw_data.xlsx)
+
+Acknowledge to [@Expertium](https://github.com/Expertium), who conduct the benchmark experiment.
