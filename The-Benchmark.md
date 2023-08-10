@@ -8,6 +8,8 @@ The experiment notebook: https://github.com/open-spaced-repetition/fsrs4anki/blo
 
 [SM-2](https://super-memory.com/english/ol/sm2.htm), [Memrise](https://memrise.zendesk.com/hc/en-us/articles/360015889057-How-does-the-spaced-repetition-system-work-), [LSTM](https://en.wikipedia.org/wiki/Long_short-term_memory) and [FSRS](https://github.com/open-spaced-repetition/fsrs4anki/wiki/The-Algorithm).
 
+> If you are interested in SM-18, please see this comparison: [fsrs-vs-sm18](https://github.com/open-spaced-repetition/fsrs-vs-sm18)
+
 # Metrics
 
 Log Loss, R-squared, Root-mean-square error (RMSE) and Mean absolute error (MAE).
