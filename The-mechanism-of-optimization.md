@@ -61,7 +61,7 @@ which is the loss function for updating $S$.
 
 At this point, we then replace $S$ with the **DSR** model and consider the case of multiple reviews.
 
-$$P(r=1,t,\vec{r}_{i-1},\vec{t}_{i-1}|\vec\theta) = e^{-\frac{t}{DSR(\vec{r}_{i-1},\vec{t}_{i-1})}},$$
+$$P(r=1,t,\vec{r},\vec{t}|\vec\theta) = e^{-\frac{t}{DSR(\vec{r},\vec{t})}},$$
 
 where $\vec\theta$ is the model parameters.
 
