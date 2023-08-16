@@ -66,7 +66,7 @@ Choffin, B., Popineau, F., Bourda, Y., & Vie, J.-J. (2019). DAS3H: Modeling Stud
 
 Upadhyay, U., De, A., & Gomez Rodriguez, M. (2018). Deep Reinforcement Learning of Marked Temporal Point Processes. Advances in Neural Information Processing Systems, 31. https://papers.nips.cc/paper/2018/hash/71a58e8cb75904f24cde464161c3e766-Abstract.html
 
-Reddy, S., Levine, S., & Dragan, A. (2017). Accelerating Human Learning with Deep Reinforcement Learning. University of California, Berkeley, 9.
+Reddy, S., Levine, S., & Dragan, A. (2017). Accelerating Human Learning with Deep Reinforcement Learning. University of California, Berkeley, 9. https://api.semanticscholar.org/CorpusID:44144165
 
 Settles, B., & Meeder, B. (2016). A Trainable Spaced Repetition Model for Language Learning. Proceedings of the 54th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), 1848–1858. https://doi.org/10.18653/v1/P16-1174
 
