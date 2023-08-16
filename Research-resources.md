@@ -1,7 +1,3 @@
-# Literature review
-
-https://gwern.net/spaced-repetition
-
 # Dataset
 
 ## MaiMemo
