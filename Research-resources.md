@@ -58,7 +58,7 @@ Aydin, R., Klein, L., Miribel, A., & West, R. (2020). Broccoli: Sprinkling Light
 
 Tabibian, B., Upadhyay, U., De, A., Zarezade, A., Schölkopf, B., & Gomez-Rodriguez, M. (2019). Enhancing human learning via spaced repetition optimization. Proceedings of the National Academy of Sciences, 116(10), 3988–3993. https://doi.org/10.1073/pnas.1815156116
 
-Sinha, S. (2019). Using deep reinforcement learning for personalizing review sessions on e-learning platforms with spaced repetition (2019:217; p. 82). KTH, School of Electrical Engineering and Computer Science (EECS) / KTH, School of Electrical Engineering and Computer Science (EECS).
+Sinha, S. (2019). Using deep reinforcement learning for personalizing review sessions on e-learning platforms with spaced repetition (2019:217; p. 82). KTH, School of Electrical Engineering and Computer Science (EECS) / KTH, School of Electrical Engineering and Computer Science (EECS). https://api.semanticscholar.org/CorpusID:196203887
 
 Hunziker, A., Chen, Y., Aodha, O. M., Rodriguez, M. G., Krause, A., Perona, P., Yue, Y., & Singla, A. (2019). Teaching multiple concepts to a forgetful learner. In H. M. Wallach, H. Larochelle, A. Beygelzimer, F. d’Alché-Buc, E. B. Fox, & R. Garnett (Eds.), Advances in neural information processing systems 32: Annual conference on neural information processing systems 2019, NeurIPS 2019, december 8-14, 2019, vancouver, BC, canada (pp. 4050–4060). https://proceedings.neurips.cc/paper/2019/hash/2952351097998ac1240cb2ab7333a3d2-Abstract.html
 
