@@ -1,6 +1,6 @@
-FSRS is based on the **DSR** (Difficulty, Stability, Retrievability) memory model, training with Back Propagation Through Time and Maximum Likelihood Estimation.
+The optimizer applies *Maximum Likelihood Estimation* and *Backpropagation Through Time* to estimate the stability of memory and learn the laws of memory from time-series review logs. Then, it can find the optimal retention to minimize the repetitions via the stochastic shortest path algorithm.
 
-The **DSR** model uses seventeen parameters and six equations to describe memory dynamics during spaced repetition practice (For details, see [The Algorithm](https://github.com/open-spaced-repetition/fsrs4anki/wiki/The-Algorithm)).
+FSRS is based on the **DSR** (Difficulty, Stability, Retrievability) memory model. The **DSR** model uses seventeen parameters and six equations to describe memory dynamics during spaced repetition practice (For details, see [The Algorithm](https://github.com/open-spaced-repetition/fsrs4anki/wiki/The-Algorithm)).
 
 Here is a brief introduction to the training process of FSRS.
 
