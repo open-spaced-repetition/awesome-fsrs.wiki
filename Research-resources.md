@@ -16,6 +16,8 @@ https://www.dropbox.com/sh/epx7hzezh1ok6qe/AAAh6rUIVvyt7TRmlyxuaOUMa/data
 
 https://github.com/open-spaced-repetition/fsrs-vs-sm15
 
+https://github.com/open-spaced-repetition/fsrs-vs-sm17
+
 # Code
 
 ## MaiMemo
