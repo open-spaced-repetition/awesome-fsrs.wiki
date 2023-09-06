@@ -8,15 +8,19 @@ https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/VAGUL0
 
 https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/N8XJME
 
-## Mnemosyne
+## Anki
 
-https://www.dropbox.com/sh/epx7hzezh1ok6qe/AAAh6rUIVvyt7TRmlyxuaOUMa/data
+https://github.com/open-spaced-repetition/fsrs-benchmark
 
 ## SuperMemo
 
 https://github.com/open-spaced-repetition/fsrs-vs-sm15
 
 https://github.com/open-spaced-repetition/fsrs-vs-sm17
+
+## Mnemosyne
+
+https://www.dropbox.com/sh/epx7hzezh1ok6qe/AAAh6rUIVvyt7TRmlyxuaOUMa/data
 
 # Code
 
