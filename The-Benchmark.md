@@ -34,3 +34,7 @@ Raw data: [raw_data.xlsx](https://github.com/open-spaced-repetition/fsrs4anki/fi
 # Acknowledgements
 
 Thanks to [@Expertium](https://github.com/Expertium), who conducted the benchmark experiment.
+
+# Update
+
+The new benchmark works in progress: https://github.com/open-spaced-repetition/fsrs-benchmark
