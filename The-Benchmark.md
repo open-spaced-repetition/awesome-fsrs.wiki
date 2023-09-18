@@ -1,40 +1,42 @@
-The experiment notebook: https://github.com/open-spaced-repetition/fsrs4anki/blob/benchmark/benchmark.ipynb
+The Benchmark Project: https://github.com/open-spaced-repetition/fsrs-benchmark
 
 # Dataset
 
-59 collections submitted by users, 2936244 reviews in total.
+71 collections submitted by users, 4,632,965 reviews in total.
 
-# Baselines
+# Models
 
-[SM-2](https://super-memory.com/english/ol/sm2.htm), [Memrise](https://memrise.zendesk.com/hc/en-us/articles/360015889057-How-does-the-spaced-repetition-system-work-), [LSTM](https://en.wikipedia.org/wiki/Long_short-term_memory) and [FSRS](https://github.com/open-spaced-repetition/fsrs4anki/wiki/The-Algorithm).
+- FSRS v3: This is the first version of the FSRS algorithm that people actually used.
+- FSRS v4: This one's an upgraded version of FSRS, made better with help from the community.
+- LSTM: This is a type of neural network that's often used for making predictions based on a sequence of data. It's a classic in the field of machine learning for time-related tasks.
+- HLR: This is a model proposed by Duolingo. Its full name is Half-Life Regression, for more details, you can check out the paper [here](https://github.com/duolingo/halflife-regression).
+- SM2: This is the algorithm used by SuperMemo, the first spaced repetition software. It's a classic in the field of spaced repetition, and it's still popular today. [Anki's default algorithm is based on SM2](https://faqs.ankiweb.net/what-spaced-repetition-algorithm.html).
 
-> If you are interested in SM-15/SM-17, please see these comparisons: [fsrs-vs-sm15](https://github.com/open-spaced-repetition/fsrs-vs-sm15) and [fsrs-vs-sm17](https://github.com/open-spaced-repetition/fsrs-vs-sm17)
+For all the nerdy details about FSRS, there's a wiki page you can check: [The Algorithm](https://github.com/open-spaced-repetition/fsrs4anki/wiki/The-Algorithm)
 
 # Metrics
 
-Log Loss, R-squared, Root-mean-square error (RMSE) and Mean absolute error (MAE).
+We use three metrics in the FSRS benchmark to evaluate how well these algorithms work: Log Loss, RMSE, and a custom RMSE that we call RMSE(bins).
+
+- Logarithmic Loss (Log Loss): Utilized primarily for its applicability in binary classification problems, log_loss serves as a measure of the discrepancies between predicted probabilities of recall and actual recall events. It quantifies how well the algorithm approximates the true recall probabilities, making it a critical metric for model evaluation in spaced repetition systems.
+- Root Mean Square Error (RMSE): Adopted from established metric in the SuperMemo, RMSE provides a holistic measure of model prediction errors. The metric assesses the average magnitude of the differences between predicted and actual recall probabilities, thereby indicating the algorithm's reliability in general terms.
+- Weighted Root Mean Square Error in Bins (RMSE(bins)): This is a bespoke metric engineered for the FSRS benchmark. In this approach, predictions and actual recall events are grouped into bins according to the predicted probabilities of recall. Within each bin, the RMSE between the average predicted probability and the average actual recall rate is calculated. These RMSE values are then weighted according to the sample size in each bin, providing a nuanced understanding of model performance across different probability ranges.
 
 # Results
 
-| Model   | Log loss | R-squared | RMSE     | MAE      |
-| ------- | -------- | --------- | -------- | -------- |
-| FSRS v4.5.1 | **0.37** | **0.73**  | **4.0%** | **2.3%** |
-| LSTM    | 0.40     | -0.58     | 6.3%     | 4.3%     |
-| FSRS v3.26.2 | 0.41     | -1.76     | 7.0%     | 4.7%     |
-| SM-2    | 0.55     | -29.55    | 18.5%    | 12.6%    |
-| Memrise | 0.69     | -51.50    | 18.0%    | 14.6%    |
+| Algorithm | Log Loss | RMSE | RMSE(bins) |
+| --- | --- | --- | --- |
+| FSRS v4 | **0.3830** | **0.3311** | **0.0543** |
+| FSRS v3 | 0.5132 | 0.3670 | 0.1326 |
+| LSTM | 0.5788 | 0.3752 | 0.1385 |
+| SM2 | 0.8847 | 0.4131 | 0.2185 |
+| HLR | 2.5175 | 0.5574 | 0.4141 |
 
-- Note that negative values of R-squared are not the result of a bug. R-squared can be negative in some cases.
 - The best results are highlighted in bold.
-- There were originally 66 collections. Two of them were so big they crashed Google Collab due to a lack of RAM, five were deemed outliers and therefore excluded.
 - The metrics are weighted by the logarithm of the number of reviews in each collection.
 
-Raw data: [raw_data.xlsx](https://github.com/open-spaced-repetition/fsrs4anki/files/12299646/raw_data.xlsx)
+# Comparisons with SuperMemo 15/16/17
 
-# Acknowledgements
-
-Thanks to [@Expertium](https://github.com/Expertium), who conducted the benchmark experiment.
-
-# Update
-
-The new benchmark works in progress: https://github.com/open-spaced-repetition/fsrs-benchmark
+Please go to:
+- [fsrs-vs-sm15](https://github.com/open-spaced-repetition/fsrs-vs-sm15)
+- [fsrs-vs-sm17](https://github.com/open-spaced-repetition/fsrs-vs-sm17)
