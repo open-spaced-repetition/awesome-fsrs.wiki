@@ -1,6 +1,6 @@
-I am Jarrett Ye, the principal author of the paper *[A Stochastic Shortest Path Algorithm for Optimizing Spaced Repetition Scheduling](https://www.maimemo.com/paper/)*, and I currently serve at Maimemo Inc., where I am chiefly responsible for overseeing the spaced repetition algorithm within Maimemo's language learning app. For a detailed account of my academic journey leading to the publication of this paper, please refer to: [How did I publish a paper in ACMKDD as an undergraduate?](https://medium.com/@JarrettYe/how-did-i-publish-a-paper-in-acmkdd-as-an-undergraduate-c0199baddf31)
+I am Jarrett Ye, the principal author of the paper *[A Stochastic Shortest Path Algorithm for Optimizing Spaced Repetition Scheduling](https://www.maimemo.com/paper/)*, and I currently serve at MaiMemo Inc., where I am chiefly responsible for overseeing the spaced repetition algorithm within MaiMemo's language learning app. For a detailed account of my academic journey leading to the publication of this paper, please refer to: [How did I publish a paper in ACMKDD as an undergraduate?](https://medium.com/@JarrettYe/how-did-i-publish-a-paper-in-acmkdd-as-an-undergraduate-c0199baddf31)
 
-This treatise, "Spaced Repetition Algorithms: A Three-Day Journey from Novice to Expert," is adapted from the manuscript I initially prepared for internal presentations at Maimemo. The objective is to elucidate what exactly mnemonic algorithms are investigating, and to inspire a new cadre of researchers to contribute to this burgeoning field and advance the art of learning. Without further ado, let us embark on this intellectual journey.
+This treatise, "Spaced Repetition Algorithms: A Three-Day Journey from Novice to Expert," is adapted from the manuscript I initially prepared for internal presentations at MaiMemo. The objective is to elucidate what exactly mnemonic algorithms are investigating, and to inspire a new cadre of researchers to contribute to this burgeoning field and advance the art of learning. Without further ado, let us embark on this intellectual journey.
 
 ## Introduction
 
@@ -510,7 +510,7 @@ $$
 e_{i} := (\text{user}, \text{item}, \boldsymbol{\Delta t_{1:i-1}}, \boldsymbol{r_{1:i-1}}, \Delta t_i, r_i)
 $$
 
-> For those intrigued by the data, you may download the open-source dataset of the Momo vocabulary app [here](https://doi.org/10.7910/DVN/VAGUL0) for your own analysis.
+> For those intrigued by the data, you may download the open-source dataset of the MaiMemo vocabulary app [here](https://doi.org/10.7910/DVN/VAGUL0) for your own analysis.
 
 ### The DSR Model
 
@@ -655,7 +655,7 @@ The algorithm perpetually iterates through each available review interval for ev
 
 Thus, by amalgamating this optimal review strategy with the DSR model for predicting memory states, an efficacious review schedule can be orchestrated for each learner employing the SSP-MMC memory algorithm.
 
-> This algorithm has been open-sourced in MoMo Technology's GitHub repository: [maimemo/SSP-MMC: A Stochastic Shortest Path Algorithm for Optimizing Spaced Repetition Scheduling (github.com)](https://github.com/maimemo/SSP-MMC). Readers interested in an in-depth examination are encouraged to fork a copy for local exploration.
+> This algorithm has been open-sourced in MaiMemo's GitHub repository: [maimemo/SSP-MMC: A Stochastic Shortest Path Algorithm for Optimizing Spaced Repetition Scheduling (github.com)](https://github.com/maimemo/SSP-MMC). Readers interested in an in-depth examination are encouraged to fork a copy for local exploration.
 
 ## **Conclusion**
 
