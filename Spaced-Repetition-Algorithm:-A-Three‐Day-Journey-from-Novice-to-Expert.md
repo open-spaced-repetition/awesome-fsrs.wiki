@@ -31,7 +31,7 @@ Today we begin our journey by diving into the simplest yet impactful empirical a
 
 For readers new to the subject of memory science, let's familiarize ourselves with the concept of the "forgetting curve."
 
-![Forgetting Curve](https://l-m-sherlock.github.io/thoughts-memo/%e9%81%97%e5%bf%98%e6%9b%b2%e7%ba%bf.jpg)
+![image](https://github.com/open-spaced-repetition/fsrs4anki/assets/32575846/a10e912d-0795-4113-925e-ea48f8689c28)
 
 After the initial learning phase, be it through textbooks or lectures, our retention of the material inevitably wanes over time, mimicking the slope of the forgetting curve.
 
@@ -39,13 +39,13 @@ The curve illustrates the dynamics of memory decay, characterized by a rapid los
 
 How can we counteract this natural propensity to forget? Let's consider the transformative power of reviewing.
 
-![Review Effect](https://l-m-sherlock.github.io/thoughts-memo/%e9%95%bf%e6%9c%9f%e8%ae%b0%e5%bf%86.jpg)
+![image](https://github.com/open-spaced-repetition/fsrs4anki/assets/32575846/0bc2a613-73af-4f9a-b844-ab45018219a2)
 
 Introducing periodic reviews results in a shallower forgetting curve, indicating a slower decay of memory over time.
 
 So how should one optimize these review intervals for enhanced memory retention?
 
-![Optimal Intervals](https://l-m-sherlock.github.io/thoughts-memo/%e4%bd%95%e6%97%b6%e5%a4%8d%e4%b9%a0.jpg)
+![image](https://github.com/open-spaced-repetition/fsrs4anki/assets/32575846/5364fbbd-e070-4cbe-95d8-f9dc2420f9a9)
 
 Notice the varying lengths of the review intervals? Shorter gaps are used for unfamiliar content, while longer ones are employed for more familiar material, thus scattering reviews over different future time points. This tactic, known as Spaced Repetition, fortifies long-term memory retention.
 
@@ -246,7 +246,7 @@ Do you agree that the concept of memory strength offers a sufficiently nuanced p
 
 Let's revisit the Forgetting Curve for a moment:
 
-![](https://l-m-sherlock.github.io/thoughts-memo/%e9%95%bf%e6%9c%9f%e8%ae%b0%e5%bf%86.jpg)
+![image](https://github.com/open-spaced-repetition/fsrs4anki/assets/32575846/0bc2a613-73af-4f9a-b844-ab45018219a2)
 
 First and foremost, **Memory Retention (Recall Probability)** clearly emerges as a pivotal variable in characterizing the state of one's memory. Derived from our quotidian experiences, forgetfulness often manifests as a stochastic phenomenon. No one can unequivocally assert that a word memorized today will be retained ten days hence or forgotten twenty days later.
 
