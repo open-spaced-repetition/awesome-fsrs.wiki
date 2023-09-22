@@ -131,18 +131,18 @@ Subsequently, Woz conducted experiments to identify the optimal interval for the
 - I(3) = 16 days
 - I(4) = 35 days
 - for i>4: I(i) = I(i-1) * 2
-- Words forgotten after the fourth review were moved to a new page and cycled back into repetition along with new material.
+- Words forgotten in first four reviews were moved to a new page and cycled back into repetition along with new materials.
 
 In this context, $I(i)$ denotes the interval employed for the $i^{th}$ review. The interval for the fifth repetition was set to be twice that of the preceding one, a stipulation grounded in intuitive assumptions. Over the two years of utilizing the SM-0 algorithm, Woz collected sufficient data to corroborate the validity and accuracy of this hypothesis.
 
-The aim of the SM-0 Algorithm was clear-cut: to extend the review interval as much as possible while minimizing the rate of memory decay. Its limitations were evident as well, namely its inability to track memory retention at a granular level.
+The goal of the SM-0 Algorithm was clear: to extend the review interval as much as possible while minimizing the rate of memory decay. Its limitations were evident as well, namely its inability to track memory retention at a granular level.
 
 Nonetheless, the significance of the SM-0 Algorithm was far-reaching. With the acquisition of his first computer in 1986, Woz simulated the model and drew two key conclusions:
 
-- Overall memory retention could increase over time.
-- The learning pace remained relatively stable in the long term.
+- Total knowledge retention could increase over time.
+- The learning rate remained relatively stable in the long term.
 
-These insights proved that the algorithm could reconcile the tension between memory retention and the frequency of review. Woz realized that spaced repetition didn't have to mire learners in a cycle of endless review, thereby inspiring him to continue refining memory algorithms.
+These insights proved that the algorithm could reconcile the tension between memory retention and the frequency of review. Woz realized that spaced repetition didn't have to mire learners in a cycle of endless review, thereby inspiring him to continue refining spaced repetition algorithms.
 
 #### Review Section
 
@@ -156,82 +156,86 @@ These insights proved that the algorithm could reconcile the tension between mem
 
 Though the SM-0 algorithm displayed initial efficacy, several issues prompted Wozniak to seek refinements:
 
-1. Words forgotten during the initial review one day later were more prone to subsequent lapses of memory in later reviews scheduled at 7 and 16 days.
+1. If a word is forgotten during the first review (after 1 day), it will be easier to forget again in the second and third reviews (after 7 and 16 days) compared to words that were not forgotten before.
   
-2. Pages comprising terms that were forgotten after the fourth review demonstrated an elevated attrition rate under the existing review regimen.
+2. Pages of new notes made up of words forgotten after the fourth review have a higher forgetfulness rate under the same review schedule.
 
-The first insight revealed that not all review sessions necessarily deepen one's grasp of the material. Rather, certain elements that had been forgotten became increasingly alienated, their rate of forgetting undiminished. Persisting in the same elongated review intervals for such terms was inefficacious.
+The first finding made him realize that reviewing doesn't always make him more familiar with the material. Forgotten stuff gets even more unfamiliar, and the speed of forgetting doesn't slow down. If he keeps reviewing these words with longer gaps like the rest on the same note page, it won't work well.
 
-The second insight highlighted the need for differentiated review intervals, acknowledging that some content is inherently more challenging to retain than others.
+The second finding made him see that not all material is equally hard. Different difficulty levels should have different review gaps.
 
-Consequently, in 1987, armed with his inaugural personal computer, Wozniak utilized his two-year record and insights from the SM-0 algorithm to craft the enhanced SM-2 algorithm.
+Consequently, in 1987, armed with his initial personal computer, Woz utilized his two-year record and insights from the SM-0 algorithm to craft the SM-2 algorithm.
 
 The details about SM-2:
 
-- Dissect the subject matter to be memorized into finely-detailed question-and-answer dyads.
-
-- Employ the ensuing temporal intervals (in days) for the iterative rehearsal of each dyad:
+- Break down the information you want to remember into small question-answer pairs.
+- Use the following gaps (in days) to repeat each question-answer pair:
   - $I(1) = 1$
   - $I(2) = 6$
   - For $n > 2$, $I(n) = I(n-1) \times EF$
-    - $EF$—the Ease Factor, with an inaugural value of 2.5
-    - Upon each review, $\text{nextEF} = EF + (0.1 - (5-q) \times (0.08 + (5-q) \times 0.02))$
+    - $EF$—the Ease Factor, with an initial value of 2.5
+    - After each review, $\text{newEF} = EF + (0.1 - (5-q) \times (0.08 + (5-q) \times 0.02))$
       - $\text{newEF}$—the post-review updated value of the Ease Factor
-      - $q$—the mnemonic quality score, oscillating between 0 and 5; a score of $\geq 3$ signifies successful recall, while $< 3$ connotes forgetfulness
+      - $q$—the quality grades of review, ranging from 0 - 5. If it's >= 3, it means the learner remembered, and if it's < 3, the learner forgot.
 
-  - In instances of mnemonic failure, revert the dyad's interval to $I(1)$, while maintaining the Ease Factor constant.
+  - If the learner forgets, the interval for the question-answer pair will be reset to $I(1)$ with the the same EF.
+  
 
-The SM-2 algorithm adroitly amalgamates feedback from the review process into its interval orchestration, providing a nuanced reflection of the intrinsic complexity of each question-and-answer dyad. The Ease Factor, $EF$, governs the scaling multiplier for the temporal intervals; a diminutive Ease Factor engenders more frequent reviews.
+The SM-2 algorithm adds the review feedback into how often you review the question-answer pairs. This feedback kinda shows how hard or easy they are. The lower the EF, the smaller the interval multiple factor.
 
-At this stage, the SM-2 algorithm remains empirically corroborated by Wozniak's data but boasts two seminal enhancements that sustain its relevance as a mnemonic algorithm to this day:
+The SM-2 algorithm still relies on Woz's own experimental data, but two main updates make it a popular spaced repetition algorithm today:
 
-1. The methodological dissection of reviewable content down to individual dyads allows for the precocious demarcation of study cycles based on varying levels of complexity.
-
-2. The integration of the Ease Factor and quality scores equips the algorithm with a malleable adaptability, facilitating the calibration of forthcoming review regimens predicated on learner performance.
+1. It breaks down the notes page into smaller question-answer pairs. This lets the review schedule be super specific to each pair and separates out the hard and easy stuff sooner.
+  
+2. It uses an "Ease Factor" and grades. So, the algorithm can modify the learner's future reviews based on how well the learn remembers.
 
 #### Review Section
 
 | Questions                                                    | Answers                                                      |
 | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| Why shouldn't content that has been forgotten during review be subjected to lengthier review intervals? | The rate of forgetting for such material does not show signs of diminishing. |
-| What empirical evidence points to a disparity in the difficulty levels of various study materials? | Pages consisting predominantly of forgotten items tend to exhibit higher rates of forgetting. |
-| What is the functional utility of incorporating an "Ease Factor" and "Recall Rating" into the SM-2 algorithm? | This enables the algorithm to dynamically adjust future review intervals based on user performance. |
-| What advantages does the fine-grained segmentation of note pages afford to the planning of review cycles? | It allows for earlier differentiation between review cycles for materials of varying complexity. |
+| Why shouldn't we set a longer interval for stuff we forgot during review? | The speed of forgetting for those things doesn't slow down.  |
+| What shows that some stuff is harder to remember than others? | The pages with stuff that got forgotten have a higher rate of being forgotten again. |
+| What is the functional utility of incorporating an "Ease Factor" and "Quality Grade" into the SM-2 algorithm? | This enables the algorithm to dynamically adjust future review intervals based on user performance. |
+| What are the advantages of breaking down note pages into smaller parts for review? | It lets the algorithm sort out the easier and harder stuff sooner for when to review them next. |
 
 ### SM-4
 
-The primary objective of SM-4 is to address the shortcomings in adaptability found within its predecessor, the SM-2 algorithm. While SM-2 has the capacity to tailor review schedules for individual flashcards based on ease factors and recall ratings, these adjustments are made in isolation, without regard to prior alterations made to other cards. 
+The primary objective of SM-4 is to address the shortcomings in adaptability found within its predecessor, the SM-2 algorithm. While SM-2 has the capacity to tune review schedules for individual flashcards based on ease factors and recall grades, these adjustments are made in isolation, without regard to prior alterations made to other cards. 
 
-In other words, each flashcard is treated as an independent entity in SM-2, leaving the algorithm perpetually uninformed about the user's overall learning process, regardless of the quantity of cards reviewed. To overcome this, SM-4 introduces an Optimal Interval Matrix, replacing the existing formulae used for interval calculations. This matrix is subject to continuous refinement, thus enabling newer cards to benefit from adjustments made to older ones.
+In other words, each flashcard is treated as an independent entity in SM-2, leaving the algorithm perpetually uninformed about the user's overall learning process, regardless of the quantity of cards reviewed. To overcome this, SM-4 introduces an Optimal Interval Matrix, replacing the existing formulae used for interval calculations:
 
 ![](https://supermemo.guru/images/thumb/0/0c/Matrix_of_optimum_intervals_in_SuperMemo_5.jpg/746px-Matrix_of_optimum_intervals_in_SuperMemo_5.jpg)
 
-This matrix adjusts its values based on user performance; specifically, if a learner can recall a fact after a longer-than-recommended interval and receives a high recall rating, the optimal interval value should then be adjusted accordingly.
+The matrix above is called the Optimal Interval (OI) matrix. It has rows for how easy stuff is and columns for how many times you've seen it. It starts the same as SM-2, using the same formulas to decide how long to wait before looking at a card again.
 
-This innovation allows SM-4 to be the first algorithm capable of making holistic adjustments based on the learner's experience. However, it hasn't been as successful as initially hoped. The primary reasons for this include:
+To make new cards learn from what happened with old cards, the OI matrix keeps changing as the learner reviews. The main idea is: if the OI matrix says to wait X days and the learner actually waits X+Y days and still remembers with a high grade, then the OI value should be changed to something between X and X+Y.
 
-1. Each review session only allows for the adjustment of a single matrix value, hindering any significant optimization within a reasonable timeframe.
-2. Achieving stability in the adjustments for longer intervals proves to be time-consuming.
+The reason for this is simple: if the learner can remember something after waiting X+Y days and get a good score, then the old OI value was probably too short. Why not make it longer?
 
-To address these issues, the SM-5 algorithm was developed, although a detailed discussion about it goes beyond the scope of this introductory material.
+This naive idea allows SM-4 to be the first algorithm capable of making holistic adjustments based on the learner's experience. But, it didn't work as well as hoped. The reasons are simple:
+
+1. Each review only changes one entry of the matrix, so it takes too long to really make the OI matrix better.
+2. For longer review interval, it takes a long time to make them stable.
+
+To address these issues, the SM-5 algorithm was designed. But I won't go into details here because of space limits.
 
 #### Review Section
 
 | Question                                                     | Answer                                                       |
 | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | What accounts for the limited adaptability of SM-2?          | Adjustments are made to each flashcard in isolation, precluding the sharing of experiential insights. |
-| What components does SM-4 introduce to enhance adaptability? | Optimal Interval Matrix and dynamic interval-adjustment protocols. |
-| What is the underlying principle for interval adjustments in SM-4? | If the learner exhibits proficient recall over extended intervals, the original interval should be subsequently elevated, and vice versa. |
+| What components does SM-4 introduce to enhance adaptability? | Optimal Interval Matrix and dynamic interval-adjustment rules. |
+| What is the underlying principle for interval adjustments in SM-4? | If the learner exhibits proficient recall over extended intervals, the original interval should be longer, and vice versa. |
 
 ### Summary
 
-Invented in 1885, the Forgetting Curve illustrates the relationship between memory retention and decay. Fast-forward to 1985, the concept of Spaced Repetition emerged, focusing on optimal review scheduling. This section has outlined the developmental progression of empirically based algorithms:
+Invented in 1885, the Forgetting Curve shows how we remember and forget. Fast-forward to 1985, the computational spaced repetition aimed to find the optimal review schedule. This section has outlined the developmental progression of empirically based algorithms:
 
-- SM-0 gathered experimental data to determine the best review intervals for a given individual and a specific type of material, as dictated by Wozniak's guidelines.
-- SM-2 digitalized the algorithm for computational applications, introducing more granular card types and incorporating adaptive ease factors and recall scoring.
-- SM-4 further enhanced the adaptability of the algorithm for a diverse range of learners, introducing the Optimal Interval Matrix along with rules for adjusting the time intervals.
+- SM-0 gathered experimental data to determine the best review intervals for a given individual and a specific type of material  (Woz defined what "best" means here).
+- SM-2 digitalized the algorithm for computer applications, introducing more granular card level and incorporating adaptive ease factors and recall grades.
+- SM-4 further enhanced the adaptability of the algorithm for a diverse range of learners, introducing the Optimal Interval Matrix along with rules for adjusting the intervals.
 
-While empirical algorithms offer a valuable lens through which to understand Spaced Repetition, progress beyond this point is challenging without a systematic theoretical underpinning. Therefore, we will next delve into the theoretical aspects; please brace yourselves for a journey into more abstract concepts—acceleration is on the horizon.
+While empirical algorithms offer a valuable lens through which to understand Spaced Repetition, it's really hard to make it better without a systematic theoretical underpinning. So, hang on! We're speeding up and diving into the theory part next!
 
 ## Day 2: Understanding Theoretical Models
 
