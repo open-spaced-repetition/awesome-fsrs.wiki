@@ -39,25 +39,25 @@ The curve illustrates the dynamics of memory decay, characterized by a rapid los
 
 How can we counteract this natural propensity to forget? Let's consider the transformative power of reviewing.
 
-![Review Effect](.images/v2-65cf5ca6956cc4d912a6925023a7b033_r.jpg)
+![Review Effect](https://l-m-sherlock.github.io/thoughts-memo/%e9%95%bf%e6%9c%9f%e8%ae%b0%e5%bf%86.jpg)
 
 Introducing periodic reviews results in a shallower forgetting curve, indicating a slower decay of memory over time.
 
 So how should one optimize these review intervals for enhanced memory retention?
 
-![Optimal Intervals](.images/v2-fd669ca778e78bd3ca0fef4da86f9f55_r.jpg)
+![Optimal Intervals](https://l-m-sherlock.github.io/thoughts-memo/%e4%bd%95%e6%97%b6%e5%a4%8d%e4%b9%a0.jpg)
 
 Notice the varying lengths of the review intervals? Shorter gaps are used for unfamiliar content, while longer ones are employed for more familiar material, thus scattering reviews over different future time points. This tactic, known as Spaced Repetition, fortifies long-term memory retention.
 
 But how effective is it? Let's examine some compelling data from medical students.
 
-![Medical Student Data](.images/v2-abe211f7c8835c61b0b5635b10bdee5d_r.jpg)
+![Medical Student Data](https://l-m-sherlock.github.io/thoughts-memo/%e6%8f%90%e9%ab%98%e6%95%88%e7%8e%87.jpg)
 
 Absent Spaced Repetition, students forget 33% of the material after one year and 50% after two years. With Spaced Repetition, however, learning efficiency spikes by 40%.
 
 If Spaced Repetition is so impactful, why hasn't it gained broader acceptance?
 
-![Challenges](.images/v2-2565ec0f91d69ae1e6d65dd85ba1a9b7_r.jpg)
+![Challenges](https://l-m-sherlock.github.io/thoughts-memo/%e5%a4%a7%e9%87%8f%e5%8d%a1%e7%89%87.jpg)
 
 The obstacle lies in the overwhelming volume of information to be learned. Each piece of knowledge has its unique forgetting curve, making manual tracking and scheduling a Herculean task.
 
@@ -98,7 +98,7 @@ Let's now shift our focus to how the initial architect of the first spaced repet
 
 In 1985, Piotr Woźniak, a young university student mired in the challenges of memory retention, embarked on a meticulous journey to conquer forgetfulness.
 
-![Woz's Lexicon](.images/v2-9a6c65a4c5edc812304f4daf5c1e15d9_r.jpg)
+![Woz's Lexicon](https://supermemo.guru/images/thumb/a/a9/English-Polish_word_pairs_%28Wozniak_1982%29.jpg/550px-English-Polish_word_pairs_%28Wozniak_1982%29.jpg)
 
 Captured above is a snapshot from Woz's vocabulary notebook, a compendium of 2,794 English-Polish word pairs spanning 79 pages. Frustrated by the nebulous and haphazard nature of his revision schedule, Woz sought a more calculated approach. He meticulously documented both the dates of his study sessions and the number of items forgotten, thereby quantifying the efficacy—or lack thereof—of his efforts.
 
@@ -201,6 +201,8 @@ The primary objective of SM-4 is to address the shortcomings in adaptability fou
 
 In other words, each flashcard is treated as an independent entity in SM-2, leaving the algorithm perpetually uninformed about the user's overall learning process, regardless of the quantity of cards reviewed. To overcome this, SM-4 introduces an Optimal Interval Matrix, replacing the existing formulae used for interval calculations. This matrix is subject to continuous refinement, thus enabling newer cards to benefit from adjustments made to older ones.
 
+![](https://supermemo.guru/images/thumb/0/0c/Matrix_of_optimum_intervals_in_SuperMemo_5.jpg/746px-Matrix_of_optimum_intervals_in_SuperMemo_5.jpg)
+
 This matrix adjusts its values based on user performance; specifically, if a learner can recall a fact after a longer-than-recommended interval and receives a high recall rating, the optimal interval value should then be adjusted accordingly.
 
 This innovation allows SM-4 to be the first algorithm capable of making holistic adjustments based on the learner's experience. However, it hasn't been as successful as initially hoped. The primary reasons for this include:
@@ -244,7 +246,7 @@ Do you agree that the concept of memory strength offers a sufficiently nuanced p
 
 Let's revisit the Forgetting Curve for a moment:
 
-![](.images/v2-65cf5ca6956cc4d912a6925023a7b033_r-20230917163143455.jpg)
+![](https://l-m-sherlock.github.io/thoughts-memo/%e9%95%bf%e6%9c%9f%e8%ae%b0%e5%bf%86.jpg)
 
 First and foremost, **Memory Retention (Recall Probability)** clearly emerges as a pivotal variable in characterizing the state of one's memory. Derived from our quotidian experiences, forgetfulness often manifests as a stochastic phenomenon. No one can unequivocally assert that a word memorized today will be retained ten days hence or forgotten twenty days later.
 
@@ -252,7 +254,9 @@ Is recall probability sufficient for our understanding? Imagine drawing a horizo
 
 Precisely, solely relying on recall probability does not allow us to distinguish the **rate of forgetting** associated with different materials. While this rate should certainly factor into our understanding of memory states, it's a variable that changes with time. Can we depict it through a temporal-independent metric?
 
-To address this quandary, we must delve into the mathematical properties of the forgetting curve—a task that necessitates the gathering of extensive data to plot the curve. The data, in this case, is sourced from an open dataset associated with the vocabulary learning application MaiMemo.
+To address this quandary, we must delve into the mathematical properties of the forgetting curve—a task that necessitates the gathering of extensive data to plot the curve. The data, in this case, is sourced from an [open dataset](https://doi.org/10.7910/DVN/VAGUL0) associated with the vocabulary learning application MaiMemo.
+
+![](https://l-m-sherlock.github.io/thoughts-memo/311013%e9%81%97%e5%bf%98%e6%9b%b2%e7%ba%bf.png)
 
 From the graphical representation, it becomes evident that the forgetting curve can be closely approximated by a negative exponential function rooted in Euler's number. The rate at which memory decays is thereby captured by the corresponding decay constant of this function.
 
@@ -267,6 +271,8 @@ $$
 In this equation, $R$ symbolizes the 'Probability of Recall,' $S$ denotes the 'Stability of the Memory,' and $t$ accounts for the time that has transpired since the last review session.
 
 The correlation between the magnitude of $S$ and the forgetting curve can be discerned from the following graphical representation.
+
+![](https://l-m-sherlock.github.io/thoughts-memo/three_forgetting_curves.png)
 
 The notion of "Memory Stability," $S$, corresponds precisely to the duration required for the "Probability of Recall," $R$, to decline from 100% to 90%. (In alternative scholarly literature, a 50% benchmark is often employed, in which case the stability is referred to as the memory's half-life.)
 
@@ -364,11 +370,11 @@ Data for the ensuing analysis is furnished by SuperMemo users and scrutinized by
 
 Upon investigating the Stability Increase (SInc) matrix, it became evident that for a given level of Retrievability (R), the function of SInc with respect to Stability (S) can be aptly characterized by a negative power function.
 
-![Dynamic Image Cover](.images/v2-967f8e40ad021462ac50c1d7604f5d12_b.jpg)
+![Dynamic Image Cover](https://supermemo.guru/images/0/0e/SInc-vs-S.gif)
 
 By taking the logarithm of both Stability Augmentation (Y-axis) and Stability (X-axis), the following graphical representation is attained:
 
-![Dynamic Image Cover](.images/v2-be0f9fce3a62108d085fbce266ee0864_b.jpg)
+![Dynamic Image Cover](https://supermemo.guru/images/4/4e/Log%28SInc%29-vs-log%28S%29.gif)
 
 This corroborates our prior qualitative conclusion, "As S increases, $C_i$ decreases," and provides a more nuanced delineation of its functional properties.
 
@@ -376,11 +382,11 @@ This corroborates our prior qualitative conclusion, "As S increases, $C_i$ decre
 
 As predicted by the spacing effect, Stability Increase (SInc) is more pronounced when Retrievability (R) is low. After analyzing multiple datasets, it was observed that SInc demonstrates exponential growth as R diminishes—a surge that surpasses initial expectations, thereby further substantiating the spacing effect.
 
-![Dynamic Image Cover](.images/v2-9e49bbd4d1cc261f96d0315f384a044d_b.jpg)
+![Dynamic Image Cover](https://supermemo.guru/images/2/29/SInc-vs-R.gif)
 
 Upon logarithmically transforming Retrievability (X-axis), the following visual representation is achieved:
 
-![Dynamic Image Cover](.images/v2-af9840fb4266dc9b53de379ed4eff6b0_b.jpg)
+![Dynamic Image Cover](https://supermemo.guru/images/b/b2/SInc-vs-log%28R%29.gif)
 
 Intriguingly, SInc may fall below one when R is at 100%. Molecular-level research suggests an increase in memory instability during review sessions, thereby corroborating once more that rote repetition not only squanders time but also impairs memory.
 
@@ -390,7 +396,7 @@ In light of the aforementioned fundamental laws, one can derive an array of comp
 
 ##### Linear Relationship Between Stability Increase Coefficient and Interval
 
-![Dynamic Image Cover](.images/v2-090458a3ecf71bd1c79478be058cf457_b.jpg)
+![Dynamic Image Cover](https://supermemo.guru/images/d/d0/SInc-vs-time.gif)
 
 As time (t) increases, Retrievability (R) exponentially diminishes, while Stability Increase (SInc) conversely exhibits an exponential ascent. These two exponential behaviors counterbalance each other, yielding an approximately linear trajectory.
 
@@ -406,7 +412,7 @@ $$
 
 This equation divulges a startling revelation: the apex of anticipated stability augmentation occurs when the retention rate resides between 30% and 40%.
 
-![Dynamic Image Cover](.images/v2-888d448cb6fc8544f14c0fbe7803d7a6_b.jpg)
+![Dynamic Image Cover](https://supermemo.guru/images/c/ca/Consolidation_curve_E%28Sinc%29%3Df%28R%29_%282005%29.gif)
 
 It's crucial to note that maximal anticipated stability augmentation does not necessarily equate to the swiftest learning velocity. For the most efficacious review strategy, refer to the forthcoming SSP-MMC algorithm.
 
@@ -423,7 +429,7 @@ Memory stability during spaced repetition is contingent upon the quality of revi
 
 In 2005, we formulated an equation to describe the review of composite memories. We observed that the stability of a composite memory behaves akin to resistance in a circuit; parallel resistance allows greater electrical current to pass through. (*Note: Composite is used in lieu of complex to emphasize its composed nature of simpler elements.)
 
-![Image](.images/v2-70e6ee21101d699949b9c5dce5e95527_r.jpg)
+![Image](https://supermemo.guru/images/thumb/f/f5/Memory_complexity.png/450px-Memory_complexity.png)
 
 Composite knowledge yields two primary ramifications:
 
@@ -530,7 +536,7 @@ Herein, $N$ represents the number of learners with identical historical behavior
 
 With Retrievability duly accounted for, the conundrum of Stability is correspondingly solved with relative ease. The method for measuring Stability is the Forgetting Curve. Utilizing the collected data, an exponential function can be employed for regression analysis to compute the Stability of memory behavior events with identical $(item, \boldsymbol{\Delta t_{1:i-1}}, \boldsymbol{r_{1:i-1}})$ attributes.
 
-![](.images/v2-969af2a62ae0a083b52b79ab01f5b6ba_r.jpg)
+![](https://l-m-sherlock.github.io/thoughts-memo/%e7%a8%b3%e5%ae%9a%e6%80%a7%e9%81%97%e5%bf%98%e6%9b%b2%e7%ba%bf.png)
 
 The scatter plot points within the graph have coordinates $(\Delta t_i , p_i)$, with their relative sizes proportional to $\log N$. The curve represents the fitted Forgetting Curve.
 
@@ -589,7 +595,7 @@ To operationalize the simulation, we proceed by elucidating its two dimensions. 
 
 Here is the pseudocode for SRS Simulation:
 
-![SRS Simulation Pseudocode](.images/v2-bcec30590ce641b407f8bba842584ee2_r.jpg)
+![SRS Simulation Pseudocode](https://l-m-sherlock.github.io/thoughts-memo/%e9%97%b4%e9%9a%94%e9%87%8d%e5%a4%8d%e6%a8%a1%e6%8b%9f%e7%8e%af%e5%a2%83.png)
 
 > The pertinent Python code has been open-sourced on GitHub for readers who are intrigued enough to delve into the source code: [L-M-Sherlock/space_repetition_simulators: Spaced Repetition Simulators (github.com)](https://github.com/L-M-Sherlock/space_repetition_simulators)
 
@@ -605,7 +611,7 @@ The objective of spaced repetition methodologies lies in aiding learners to effi
 
 Conforming to the Markovian nature, the DSR model posits that the status of each memory instance is influenced solely by its preceding status and the contemporaneous input and outcome of a review. The result of the recall follows a stochastic distribution that is correlated with the review interval. Given the stochastic nature of memory-state transitions, the number of reviews required for a piece of memory material to attain the target stability remains indeterminate. As such, the task of spaced repetition scheduling can be conceptualized as an infinite-horizon stochastic dynamic programming problem. Given that the optimization objective is to elevate memory stability to a pre-defined criterion, the problem converges to a terminal state and can thus be recast as a Stochastic Shortest Path (SSP) problem.
 
-![随机最短路径问题](.images/SSP-problem.png)
+![随机最短路径问题](https://l-m-sherlock.github.io/thoughts-memo/SSP-problem.png)
 
 As illustrated in the figure above, circles represent memory states while squares symbolize review actions—specifically, the intervals following the current review. Dashed arrows signify state transitions contingent on a given review interval, whereas solid edges depict the available review intervals within a given memory state. Within the realm of spaced repetition, the Stochastic Shortest Path problem is concerned with identifying the optimal review interval to minimize the expected cost incurred in reaching the target state.
 
@@ -643,7 +649,7 @@ Here, $\mathcal{J}^*$ signifies the optimal cost function, and $\mathcal{F}$ rep
 
 In accordance with this Bellman equation, the Value Iteration algorithm employs a cost matrix to chronicle optimal costs and a policy matrix to retain the most favorable action for each state, as depicted in the following diagram.
 
-![](.images/v2-c14a449a60a73acdd150a8b369370755_r.jpg)
+![](https://l-m-sherlock.github.io/thoughts-memo/SSP-MMC.png)
 
 The algorithm perpetually iterates through each available review interval for every memory state, contrasting the expected memory cost of the current review interval with the cost stored in the cost matrix. Should the current interval manifest a lower cost, the corresponding entries in both the cost and policy matrices are updated, eventually converging to the optimal intervals and costs for all memory states.
 
@@ -661,6 +667,6 @@ My capacity to address these questions is decidedly limited, yet I am committed 
 
 With this in mind, I extend an invitation to join me in unraveling the enigma of memory. Will you be willing to accompany me on this intellectual odyssey?
 
-Jarrett Ye
+***
 
-August 20, 2022
+Original link: https://l-m-sherlock.github.io/thoughts-memo/post/srs_algorithm_introduction/
