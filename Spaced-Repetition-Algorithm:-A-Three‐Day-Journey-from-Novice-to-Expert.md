@@ -1,136 +1,139 @@
-I am Jarrett Ye, the principal author of the paper *[A Stochastic Shortest Path Algorithm for Optimizing Spaced Repetition Scheduling](https://www.maimemo.com/paper/)*, and I currently serve at MaiMemo Inc., where I am chiefly responsible for overseeing the spaced repetition algorithm within MaiMemo's language learning app. For a detailed account of my academic journey leading to the publication of this paper, please refer to: [How did I publish a paper in ACMKDD as an undergraduate?](https://medium.com/@JarrettYe/how-did-i-publish-a-paper-in-acmkdd-as-an-undergraduate-c0199baddf31)
+I am Jarrett Ye, the principal author of the paper *[A Stochastic Shortest Path Algorithm for Optimizing Spaced Repetition Scheduling](https://www.maimemo.com/paper/)*, and I currently serve at MaiMemo Inc., where I am chiefly responsible for developing the spaced repetition algorithm within MaiMemo's language learning app. For a detailed account of my academic journey leading to the publication of this paper, please refer to: [How did I publish a paper in ACMKDD as an undergraduate?](https://medium.com/@JarrettYe/how-did-i-publish-a-paper-in-acmkdd-as-an-undergraduate-c0199baddf31)
 
-This treatise, "Spaced Repetition Algorithms: A Three-Day Journey from Novice to Expert," is adapted from the manuscript I initially prepared for internal presentations at MaiMemo. The objective is to elucidate what exactly mnemonic algorithms are investigating, and to inspire a new cadre of researchers to contribute to this burgeoning field and advance the art of learning. Without further ado, let us embark on this intellectual journey.
+This tutorial, "Spaced Repetition Algorithms: A Three-Day Journey from Novice to Expert," is adapted from the manuscript I initially prepared for internal presentations at MaiMemo. The objective is to elucidate what exactly spaced repetition algorithms are investigating, and to inspire a new cadre of researchers to contribute to this field and advance the progress of learning technology. Without further ado, let us embark on this intellectual journey.
 
-## Introduction
+## Preface
 
-From our school days, we've intuitively understood two key points:
+From our school days, most students have two simple intuitions:
 
-1. Revisiting information multiple times helps us remember it better.
+1. Review information multiple times helps us remember it better.
 2. Different memories fade at different rates, not all at once.
 
 These insights raise further questions:
 
 1. How much knowledge have we already forgotten?
-2. How quickly are we forgetting it?
+2. How quickly are we forgetting them?
 3. What is the best way to schedule reviews to minimize forgetting?
 
-In the past, few people have measured these factors or used them to guide their review schedules. The focus of memory algorithms is to understand and predict how we remember things and to plan our reviews accordingly.
+In the past, few people have measured these factors or used them to optimize their review schedules. The focus of spaced repetition algorithms is to understand and predict how we remember things and to schedule our reviews accordingly.
 
-In the days ahead, we will delve into memory algorithms from three perspectives:
+In the next three days, we will delve into spaced repetition algorithms from three perspectives:
 
-1. Practical Approaches
+1. Empirical Algorithms
 2. Theoretical Models
-3. Latest Developments
+3. Latest progresses
 
 ## Day 1: Exploring Empirical Algorithms
 
-Today we begin our journey by diving into the simplest yet impactful empirical algorithms. We'll uncover the details that make them prevalent today and the intellectual frameworks that guide them. But first, let's trace the roots of a term that pervades this field—Spaced Repetition.
+Today we begin our journey by diving into the simplest yet impactful empirical algorithms. We'll uncover the details and the ideas that guide them. But first, let's trace the roots of a term that pervades this field—Spaced Repetition.
 
-### The Origins of Spaced Repetition
+### Spaced Repetition
 
-For readers new to the subject of memory science, let's familiarize ourselves with the concept of the "forgetting curve."
+For readers new to the subject of spaced repetition, let's learn about the concept of the "forgetting curve."
 
 ![image](https://github.com/open-spaced-repetition/fsrs4anki/assets/32575846/a10e912d-0795-4113-925e-ea48f8689c28)
 
-After the initial learning phase, be it through textbooks or lectures, our retention of the material inevitably wanes over time, mimicking the slope of the forgetting curve.
+After we first learn something, whether it's from a book or a class, we start to forget it. This happens gradually, just like the forgetting curve that slopes downward.
 
-The curve illustrates the dynamics of memory decay, characterized by a rapid loss of information that gradually stabilizes.
+The forgetting curve provides an illustration of the way our memory retains knowledge. It exhibits a unique trajectory: in the absence of active review, the decay of memory is initially swift, and slow down over time.
 
-How can we counteract this natural propensity to forget? Let's consider the transformative power of reviewing.
+How can we counteract this natural propensity to forget? Let's consider the power of review.
 
 ![image](https://github.com/open-spaced-repetition/fsrs4anki/assets/32575846/0bc2a613-73af-4f9a-b844-ab45018219a2)
 
-Introducing periodic reviews results in a shallower forgetting curve, indicating a slower decay of memory over time.
+Introducing periodic reviews results in a flattened forgetting curve, indicating a slower decay of memory over time.
+
+In the period following the assimilation of new information, when we undertake a review and characterize our retention with an updated forgetting curve, we find that the curve has become flatter. This indicates that the rate at which we forget has slowed down.
 
 So how should one optimize these review intervals for enhanced memory retention?
 
 ![image](https://github.com/open-spaced-repetition/fsrs4anki/assets/32575846/5364fbbd-e070-4cbe-95d8-f9dc2420f9a9)
 
-Notice the varying lengths of the review intervals? Shorter gaps are used for unfamiliar content, while longer ones are employed for more familiar material, thus scattering reviews over different future time points. This tactic, known as Spaced Repetition, fortifies long-term memory retention.
+Notice the varying lengths of the review intervals? Shorter intervals are used for unfamiliar content, while longer ones are employed for more familiar material, which scatter reviews over different timings in the future. This tactic, known as Spaced Repetition, augment long-term memory retention.
 
-But how effective is it? Let's examine some compelling data from medical students.
+But how effective is it? Let's examine some stats from medical students.
 
 ![Medical Student Data](https://l-m-sherlock.github.io/thoughts-memo/%e6%8f%90%e9%ab%98%e6%95%88%e7%8e%87.jpg)
 
-Absent Spaced Repetition, students forget 33% of the material after one year and 50% after two years. With Spaced Repetition, however, learning efficiency spikes by 40%.
+Without Spaced Repetition, students forget 33% of the material after one year and 50% after two years. With Spaced Repetition, however, learning efficiency spikes by 40%.
 
-If Spaced Repetition is so impactful, why hasn't it gained broader acceptance?
+If Spaced Repetition is so impactful, why hasn't it gained mass adoption?
 
 ![Challenges](https://l-m-sherlock.github.io/thoughts-memo/%e5%a4%a7%e9%87%8f%e5%8d%a1%e7%89%87.jpg)
 
-The obstacle lies in the overwhelming volume of information to be learned. Each piece of knowledge has its unique forgetting curve, making manual tracking and scheduling a Herculean task.
+The obstacle lies in the overwhelming volume of knowledge to learn. Each piece of knowledge has its unique forgetting curve, making manual tracking and scheduling a impossible mission.
 
-This introduces the role of memory algorithms: automating the surveillance of memory retention and orchestrating efficient review schedules.
+This introduces the role of spaced repetition algorithms: automating the tracking of memory states and arrange efficient review schedules.
 
-By now, you should have a foundational understanding of Spaced Repetition. But questions likely still linger, such as optimal review timing and best practices for efficient Spaced Repetition. The answers to these await in the coming chapters. Let's move on to the heart of the matter!
+By now, you should have a basic understanding of Spaced Repetition. But questions likely still linger, such as optimal review timing and best practices for efficient Spaced Repetition. The answers to these await in the coming chapters. Let's move on to the heart of the matter!
 
 #### Review Section
 
 | Question                                                     | Answer                                                       |
 | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| What aspect of memory does the forgetting curve capture?     | The curve describes how knowledge retention degrades over time in our memory. |
+| What aspect of memory does the forgetting curve capture?     | The curve describes how knowledge retention decays over time in our memory. |
 | How does memory retention decline when review is not engaged? | It decreases swiftly initially and then slows down.          |
-| How does a post-review forgetting curve differ from its predecessor? | After review, the new curve shows a more gradual decline, indicating a slower rate of forgetting. |
-| What features are specific to the timing of reviews in spaced repetition? | Reviews are strategically dispersed over multiple future time frames. |
-| How does spaced repetition accommodate content of differing familiarity levels? | Shorter review intervals are applied for unfamiliar content, while longer ones are set for familiar material. |
-| What function do memory algorithms serve in spaced repetition? | They automate the monitoring of memory statuses and the arrangement of efficient review schedules. |
+| After a successful review, what distinguishes the new forgetting curve from its predecessor? | The new curve is flatter, indicating a slower rate of forgetting. |
+| What features are specific to the timing of reviews in spaced repetition? | Reviews are distributed over multiple future timings.        |
+| How does spaced repetition accommodate content of different familiarity levels? | Shorter intervals are applied for unfamiliar content, while longer ones are set for familiar material. |
+| What function do algorithms serve in spaced repetition?      | They automate the tracking of memory states and the arrangement of efficient review schedules. |
 
 ---
 
 Having delved into the concept of spaced repetition, you may now be pondering this guiding principle: 
 
-> Short intervals are allocated for less familiar material, while longer intervals are reserved for topics that are better understood, thereby dispersing the reviews over various future times.
+> Shorter intervals are used for unfamiliar content, while longer ones are employed for more familiar material, which scatter reviews over different timings in the future.
 
 What exactly defines these 'short' or 'long' intervals? Furthermore, how can one distinguish between material that is 'familiar' and that which is 'unfamiliar'?
 
-One might intuit that the slower an item is forgotten from our memory, the more familiar it likely is. An optimal review interval should therefore aim to minimize our forgetting rate. However, the curve of forgetting suggests that the less forgettable a piece of information is, the shorter its associated review interval should be. This, in turn, necessitates more frequent reviews.
+Intuitively, the slower the material is forgotten in our memory, the more familiar it is. And a reasonable interval should minimize our forgetting. But the less we want to forget, the shorter the interval we can deduce from the forgetting curve. The shorter the interval, the higher the frequency of review.
 
-It seems there's an inherent contradiction between the frequency of review and the rate of forgetting—how is one to reconcile this discrepancy?
+It seems there's an inherent contradiction between the frequency of review and the rate of forgetting—how to reconcile this discrepancy?
 
-Speculative contemplation, especially in the isolation of one's computer screen, is unlikely to offer any clear-cut solutions. It appears our understanding of spaced repetition is still in its nascent stage.
+Sitting in front of the computer and daydreaming, it seems that no conclusions can be drawn. We still know too little about spaced repetition.
 
-So, what additional insights would you require to untangle this paradox? What kinds of experiments would you envision to test your hypotheses? Contemplation of these questions would be beneficial, and even more so if your reflections were to be documented.
+If you were to resolve this conflict, what would you need to continue to learn? What kind of experiment would you design? Keep thinking about them, and even better, write them down!
 
-Let's now shift our focus to how the initial architect of the first spaced repetition algorithm set out on his journey in the exploration of memory science.
+Let's take a look at how the creator of the first computational spaced repetition algorithm set out on his journey in the exploration of memory.
 
 ### SM-0
 
-In 1985, Piotr Woźniak, a young university student mired in the challenges of memory retention, embarked on a meticulous journey to conquer forgetfulness.
+In 1985, a young college student named Peter Wozniak (aka Woz) was struggling with the problem of forgetting:
 
 ![Woz's Lexicon](https://supermemo.guru/images/thumb/a/a9/English-Polish_word_pairs_%28Wozniak_1982%29.jpg/550px-English-Polish_word_pairs_%28Wozniak_1982%29.jpg)
 
-Captured above is a snapshot from Woz's vocabulary notebook, a compendium of 2,794 English-Polish word pairs spanning 79 pages. Frustrated by the nebulous and haphazard nature of his revision schedule, Woz sought a more calculated approach. He meticulously documented both the dates of his study sessions and the number of items forgotten, thereby quantifying the efficacy—or lack thereof—of his efforts.
+The above image shows a page from his vocabulary notebook, which contained 2,794 words spread across 79 pages. Each page had about 40 pairs of English-Polish words. Managing their review was a headache for Wozniak. At first, he didn't have a systematic plan for reviewing the words; he just reviewed whatever he had time for. But he did something crucial: he kept track of when he reviewed and how many words he forgot, allowing him to measure his progress.
 
-Upon scrutinizing a year's worth of data, Woz discovered a disconcerting trend: a forgetfulness rate fluctuating between 40% and 60%. Unwilling to reconcile with such inefficacy, he was compelled to devise a more judicious study timetable—a schema that would not only attenuate his forgetfulness but also eschew excessive redundancy.
+He compiled a year's worth of review data and discovered that his rate of forgetting ranged between 40% and 60%. This was unacceptable to him. He needed a reasonable study schedule that would lower his forgetting rate without overwhelming him with reviews. To find an optimal review interval, he commenced his own memory experiments.
 
-Woz set forth a straightforward criterion for determining the optimal revision interval: it should be as expansive as possible without exceeding a 5% forgetting rate. Armed with this premise, Woz initiated a battery of memory experiments.
+Wozniak wanted to find the longest possible time between reviews, while keeping the forgetting rate under 5%.
 
-Experimental Protocol:
-- **Materials**: Five pages of English-Polish vocabulary, each with 40 word pairs.
-- **Phase One**: Assiduous memorization of the entire five pages, deploying a method of visualizing the English word, recollecting the Polish equivalent, and validating accuracy.
-- **Initial Review**: A one-day interval was employed for the first review, influenced by Woz's past study habits.
+Here are the details about his experiment:
+
+**Materials**: Five pages of English-Polish vocabulary, each with 40 word pairs.
+
+**Initial Learning**: Memorize all 5 pages of material. The specific operation is: look at the English, recall the Polish, and then check whether the recall is correct. If the recall is correct, eliminate the word pair from this phase. If the recall fails, try to recall it later until all the memories are correct.
+
+**Initial Review**: A one-day interval was employed for the first review, based on Woz's previous review experience.
 
 The ensuing key phases—A, B, and C—revealed the following:
 
-**Phase A**: A seven-day interval was deemed optimal for the second review, informed by a forgetfulness rate of 0% to 17% over spans ranging from two to ten days.
+**Phase A**: Woz reviewed five pages of notes at intervals of 2, 4, 6, 8, and 10 days. The resulting forgetting rates were 0%, 0%, 0%, 1%, and 17%, respectively. He determined that a 7-day interval was optimal for the second review.
 
-**Phase B**: Employing a fresh set of vocabulary, Woz adopted a 16-day interval for the third review after observing forgetfulness rates as low as 0% to 3% over multiple timeframes.
+**Phase B**: A new set of five pages was reviewed after 1 day for the first time, and then after 7 days for the second time. For the third review, the intervals were 6, 8, 11, 13, and 16 days, with forgetting rates of 3%, 0%, 0%, 0%, and 1%. Wozniak selected a 16-day interval for the third review.
 
-**Phase C**: Yet another vocabulary set was subjected to intervals of 1, 7, and 16 days for the initial three reviews. The fourth review was carried out over intervals from 20 to 38 days, revealing minimal forgetfulness. Consequently, a 35-day interval was selected as optimal.
+**Phase C**: Another fresh set of five pages was reviewed at 1, 7, and 16-day intervals for the first three reviews. For the fourth review, the intervals were 20, 24, 28, 33, and 38 days, with forgetting rates of 0%, 3%, 5%, 3%, and 0%. Wozniak opted for a 35-day interval for the fourth review.
 
-Thus, Woz ingeniously navigated the complexities of memory retention, marking a seminal advancement in the science of spaced repetition.
+Subsequently, Woz conducted experiments to identify the optimal interval for the fifth review. However, the time required for each successive phase was approximately double that of the preceding one. Ultimately, he formalized the SM-0 algorithm on paper.
 
-Subsequently, Woz carried out additional studies to identify the optimal time span for a fifth review session, discovering that each stage demanded roughly twice the time as its predecessor. From these investigations, he formulated the SM-0 Algorithm, which was laid out as follows:
-
-- First Review: 1 day
-- Second Review: 7 days
-- Third Review: 16 days
-- Fourth Review: 35 days
-- For subsequent reviews: Double the previous interval
+- I(1) = 1 day
+- I(2) = 7 days
+- I(3) = 16 days
+- I(4) = 35 days
+- for i>4: I(i) = I(i-1) * 2
 - Words forgotten after the fourth review were moved to a new page and cycled back into repetition along with new material.
 
-The intervals in the algorithm served as guidelines for each subsequent review session. Woz validated the model through two years of meticulous data collection, confirming its efficacy and precision.
+In this context, $I(i)$ denotes the interval employed for the $i^{th}$ review. The interval for the fifth repetition was set to be twice that of the preceding one, a stipulation grounded in intuitive assumptions. Over the two years of utilizing the SM-0 algorithm, Woz collected sufficient data to corroborate the validity and accuracy of this hypothesis.
 
 The aim of the SM-0 Algorithm was clear-cut: to extend the review interval as much as possible while minimizing the rate of memory decay. Its limitations were evident as well, namely its inability to track memory retention at a granular level.
 
@@ -230,7 +233,7 @@ Invented in 1885, the Forgetting Curve illustrates the relationship between memo
 
 While empirical algorithms offer a valuable lens through which to understand Spaced Repetition, progress beyond this point is challenging without a systematic theoretical underpinning. Therefore, we will next delve into the theoretical aspects; please brace yourselves for a journey into more abstract concepts—acceleration is on the horizon.
 
-## Day 2: Theoretical Frameworks
+## Day 2: Understanding Theoretical Models
 
 Might memory algorithms seem purely academic? I've nevertheless allocated a significant portion of the discussion to empirical methodologies. Why so? Because memory algorithms reside at the intersection of natural phenomena and human-designed strategies. While memory itself is a physiological occurrence, regularized reviewing to enhance retention is an intentional human endeavor.
 
@@ -472,7 +475,7 @@ As complexity ascends beyond a certain threshold, the establishment of enduring 
 | What is the comparative magnitude between the stability $S$ of a composite memory and the stabilities $S_a, S_b$ of its constituent memories? | The stability of a composite memory is inferior to the stabilities of its individual components. |
 | How does the stability of a composite memory change as the number of its constituent memories increases? | It progressively diminishes, asymptotically approaching zero. |
 
-## Day 3: Cutting-Edge Developments on
+## Day 3: Following Latest Progresses
 
 Having delved into various theories of memory, it is high time to put these abstract concepts into pragmatic use. We have elucidated the rudimentary principles such as $1+1=2$; now let us collectively explore this infinite series.
 
