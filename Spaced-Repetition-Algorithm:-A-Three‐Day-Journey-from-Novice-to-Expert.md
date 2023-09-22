@@ -239,17 +239,21 @@ While empirical algorithms offer a valuable lens through which to understand Spa
 
 ## Day 2: Understanding Theoretical Models
 
-Might memory algorithms seem purely academic? I've nevertheless allocated a significant portion of the discussion to empirical methodologies. Why so? Because memory algorithms reside at the intersection of natural phenomena and human-designed strategies. While memory itself is a physiological occurrence, regularized reviewing to enhance retention is an intentional human endeavor.
+Memory algorithms sound like a theoretical study, but I've spent a lot of space on empirical algorithms. Why?
 
-Without the foundational support of empirical approaches, any theoretical discourse would be without merit. It is from the crucible of practical application that theoretical insights are forged. As we advance into the theoretical paradigms, our foundation remains empirical, averting the pitfall of building on unstable ground.
+Because memory algorithms are an artificial science. Although memory is a natural phenomenon of human physiology, regular review to enhance memory is a strategy constructed by humans ourselves.
+
+Without the foundational support of empirical approaches, any theoretical discourse would be without merit. The gut feelings we have about theory come from real-world experience.
+
+So, the theories we'll talk about next will also start from what we've learned by doing. No building castles on sand here!
 
 ### Two Components of Memory
 
-Consider this reflective question: When tasked with describing the status of a particular subject within your memory, what variables would you contemplate?
+Here's a question to think about: What factors would you consider when describing the state of something in your memory?
 
-Before the contributions of Robert A. Bjork, the notion of **memory strength** was commonly invoked to describe one's recollection of specific material.
+Before Robert A. Bjork, many researchers used **memory strength** to talk about how well people remembered something.
 
-Do you agree that the concept of memory strength offers a sufficiently nuanced portrayal of memory's state?
+Do you think **memory strength** is enough to describe how well you remember something?
 
 Let's revisit the Forgetting Curve for a moment:
 
@@ -257,17 +261,17 @@ Let's revisit the Forgetting Curve for a moment:
 
 First and foremost, **Memory Retention (Recall Probability)** clearly emerges as a pivotal variable in characterizing the state of one's memory. Derived from our quotidian experiences, forgetfulness often manifests as a stochastic phenomenon. No one can unequivocally assert that a word memorized today will be retained ten days hence or forgotten twenty days later.
 
-Is recall probability sufficient for our understanding? Imagine drawing a horizontal line across these Forgetting Curves; each curve will intersect at a point with identical recall probabilities. Have you noticed that recall probability alone seems insufficient for differentiating the conditions at these intersections?
+Is recall probability sufficient for description? Imagine drawing a horizontal line across these Forgetting Curves; each curve will intersect at a point with identical recall probabilities. Have you noticed that recall probability alone seems insufficient for differentiating the conditions at these intersections?
 
-Precisely, solely relying on recall probability does not allow us to distinguish the **rate of forgetting** associated with different materials. While this rate should certainly factor into our understanding of memory states, it's a variable that changes with time. Can we depict it through a temporal-independent metric?
+Precisely, solely relying on recall probability does not allow us to distinguish the **rate of forgetting** associated with different materials. While this rate should certainly be factored into the description of memory states, it's a variable that changes with time. Can we depict it through a temporal-independent metric?
 
-To address this quandary, we must delve into the mathematical properties of the forgetting curve—a task that necessitates the gathering of extensive data to plot the curve. The data, in this case, is sourced from an [open dataset](https://doi.org/10.7910/DVN/VAGUL0) associated with the vocabulary learning application MaiMemo.
+To address this quandary, we must delve into the mathematical properties of the forgetting curve—a task that necessitates the gathering of extensive data to plot the curve. The data, in this tutorial, is sourced from an [open dataset](https://doi.org/10.7910/DVN/VAGUL0) created from language learning application MaiMemo.
 
 ![](https://l-m-sherlock.github.io/thoughts-memo/311013%e9%81%97%e5%bf%98%e6%9b%b2%e7%ba%bf.png)
 
-From the graphical representation, it becomes evident that the forgetting curve can be closely approximated by a negative exponential function rooted in Euler's number. The rate at which memory decays is thereby captured by the corresponding decay constant of this function.
+From the figure above, we find that the forgetting curve approximates a negative exponential function with a base of $e$. The rate of forgetting can be captured by the corresponding decay constant of this function.
 
-Given the somewhat abstract nature of this decay constant in its direct graphical interpretation, it is conventional to undergo a transformation of this constant. The result is an elegant equation that offers a fitting approximation for the forgetting curve:
+Considering that this decay constant is difficult to relate to the function image, we tend to transform this decay constant to obtain a fitting formula for the forgetting curve:
 
 $$
 \begin{aligned}
@@ -275,9 +279,9 @@ R = \exp\left[\frac{t \ln{0.9}}{S}\right]
 \end{aligned}
 $$
 
-In this equation, $R$ symbolizes the 'Probability of Recall,' $S$ denotes the 'Stability of the Memory,' and $t$ accounts for the time that has transpired since the last review session.
+In this equation, $R$ symbolizes the **Probability of Recall**, $S$ denotes the **Memory Stability**, and $t$ accounts for the time that has elapsed since the last review.
 
-The correlation between the magnitude of $S$ and the forgetting curve can be discerned from the following graphical representation.
+The correlation between $S$ and the shape of forgetting curve is displayed in the following figure:
 
 ![](https://l-m-sherlock.github.io/thoughts-memo/three_forgetting_curves.png)
 
