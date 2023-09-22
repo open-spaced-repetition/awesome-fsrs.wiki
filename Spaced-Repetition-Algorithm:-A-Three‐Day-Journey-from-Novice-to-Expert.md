@@ -1,4 +1,4 @@
-I am Jarrett Ye, the principal author of the paper *[A Stochastic Shortest Path Algorithm for Optimizing Spaced Repetition Scheduling](https://www.maimemo.com/paper/)*, and I currently serve at MaiMemo Inc., where I am chiefly responsible for developing the spaced repetition algorithm within MaiMemo's language learning app. For a detailed account of my academic journey leading to the publication of this paper, please refer to: [How did I publish a paper in ACMKDD as an undergraduate?](https://medium.com/@JarrettYe/how-did-i-publish-a-paper-in-acmkdd-as-an-undergraduate-c0199baddf31)
+I am Jarrett Ye, the principal author of the paper *[A Stochastic Shortest Path Algorithm for Optimizing Spaced Repetition Scheduling](https://www.maimemo.com/paper/)* and the paper *[Optimizing Spaced Repetition Schedule by Capturing the Dynamics of Memory](https://ieeexplore.ieee.org/document/10059206)*. I currently serve at MaiMemo Inc., where I am chiefly responsible for developing the spaced repetition algorithm within MaiMemo's language learning app. For a detailed account of my academic journey leading to the publication of these papers, please refer to: [How did I publish a paper in ACMKDD as an undergraduate?](https://medium.com/@JarrettYe/how-did-i-publish-a-paper-in-acmkdd-as-an-undergraduate-c0199baddf31)
 
 This tutorial, "Spaced Repetition Algorithms: A Three-Day Journey from Novice to Expert," is adapted from the manuscript I initially prepared for internal presentations at MaiMemo. The objective is to elucidate what exactly spaced repetition algorithms are investigating, and to inspire a new cadre of researchers to contribute to this field and advance the progress of learning technology. Without further ado, let us embark on this intellectual journey.
 
@@ -259,7 +259,7 @@ Let's revisit the Forgetting Curve for a moment:
 
 ![image](https://github.com/open-spaced-repetition/fsrs4anki/assets/32575846/0bc2a613-73af-4f9a-b844-ab45018219a2)
 
-First and foremost, **Memory Retention (Recall Probability)** clearly emerges as a pivotal variable in characterizing the state of one's memory. Derived from our quotidian experiences, forgetfulness often manifests as a stochastic phenomenon. No one can unequivocally assert that a word memorized today will be retained ten days hence or forgotten twenty days later.
+First and foremost, **Memory Retention (Recall Probability)** clearly emerges as a pivotal variable in characterizing the state of one's memory. Derived from our quotidian experiences, forgetting often manifests as a stochastic phenomenon. No one can unequivocally assert that a word memorized today will be retained ten days hence or forgotten twenty days later.
 
 Is recall probability sufficient for description? Imagine drawing a horizontal line across these Forgetting Curves; each curve will intersect at a point with identical recall probabilities. Have you noticed that recall probability alone seems insufficient for differentiating the conditions at these intersections?
 
@@ -287,25 +287,27 @@ The correlation between $S$ and the shape of forgetting curve is displayed in th
 
 The notion of "Memory Stability," $S$, corresponds precisely to the duration required for the "Probability of Recall," $R$, to decline from 100% to 90%. (In alternative scholarly literature, a 50% benchmark is often employed, in which case the stability is referred to as the memory's half-life.)
 
-Bjork's conceptualization of memory as comprising two intensities—Retrieval Strength and Storage Strength—finds its analogue in our metrics of Probability of Recall and Memory Stability.
+The two strengths of memory proposed by Bjork's  - retrieval strength and storage strength - corresponds precisely to recall probability and memory stability.
 
 The equation embodies three distinct properties:
 
 1. When $t=0$, $R=100%$, signifying that upon immediate review, the process of forgetting has not yet been initiated, rendering the Probability of Recall at a maximal level.
   
-2. As $t$ approaches infinity, $R$ converges toward zero, indicating that perpetual neglect will culminate in the erasure of virtually all memorized content.
+2. As $t$ approaches infinity, $R$ converges toward zero, indicating that if you never review something, you will forget almost all of them.
 
-3. Concurrently, the first derivative of the negative exponential function is diminishing, aligning with the empirical observation that the pace of forgetting initially accelerates, subsequently to decelerate.
+3. The first derivative of the negative exponential function is diminishing, aligning with the empirical observation that forgetting is fast initially and slow down subsequently.
 
-Thus, we have delineated two integral components constituting memory, yet something seems amiss.
+Thus, we have delineated two integral components of memory, but seems like something's missing.
 
-The Probability of Recall quantifies the extent of forgetting, while Memory Stability characterizes the rate at which forgetting transpires; what element then remains conspicuously absent from our descriptive framework? It's the precise moment during review when the forgetting curve undergoes a metamorphosis! The fluctuation in Memory Stability is not solely contingent on the Probability of Recall and the existing Memory Stability at the time of review.
+The Probability of Recall quantifies the extent of forgetting, while Memory Stability characterizes the rate of forgetting; what else is not described?
 
-Is there evidence to substantiate this claim? Think about the first time you learn something: your memory stability and chance to remember are both zero. But after you learn it, you can remember it perfectly, and how stable that memory is can depend on what you're trying to remember.
+Well, the moment when the shape of forgetting curve changes! The memory stability changes, and it doesn't only rely on the Probability of Recall at review and its previous Memory Stability.
 
-Basically, the thing you're trying to remember itself has some features that can affect your memory. It seems like the difficulty of what you're learning is this missing factor.
+Is there evidence to substantiate this claim? Think about the first time you learn something: your memory stability and probability of recall are both zero. But after you learn it, your probability of recall is 100%, and the memory stability depends on a certain property of the stuff you just learned.
 
-With this idea of difficulty added, we now have a three-components model to describe memory.
+Basically, the thing you're trying to remember itself has some features that can affect your memory. Intuitively, this variable is the **difficulty** of material.
+
+With this variable of difficulty added, we now have a three-components model to describe memory.
 
 #### Review Section
 
