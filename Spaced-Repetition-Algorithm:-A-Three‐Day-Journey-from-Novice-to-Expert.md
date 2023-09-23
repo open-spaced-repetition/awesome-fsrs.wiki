@@ -316,51 +316,53 @@ With this variable of difficulty added, we now have a three-components model to 
 | Why can't a single variable of memory strength adequately describe the state of memory? | A single variable is insufficient because the forgetting curve encompasses both retention levels and the rate of forgetting. |
 | What variable measures the degree of memory retention?       | Recall Probability                                           |
 | Which function can approximate the forgetting curve?         | Exponential Function                                         |
-| What variable measures the speed of memory degradation?      | Decay Constant                                               |
+| What variable measures the speed of forgetting?              | Decay Constant                                               |
 | What is the practical implication of memory stability?       | The time required for the recall probability to decline from 100% to a predetermined percentage, often 90%. |
 
 ### The Three Component Model of Memory
 
-Let us delve directly into the terminological conventions:
+Let us delve directly into the terms:
 
 - Memory Stability: The duration required for the probability of recall for a particular memory to decline from 100% to 90%.
 - Memory Retrievability: The probability of recalling a specific memory at a given moment.
-- Intrinsic Memory Difficulty: The inherent complexity associated with a particular memory.
+- Memory Difficulty: The inherent complexity associated with a particular memory.
 
-It is prudent to delineate the distinction between Memory Retrievability and Memory Retention: the former pertains to the recall probability of a singular memory, whereas the latter refers to the average recall probability across multiple memories.
+The difference between Memory Retrievability and Memory Retention: the former pertains to the recall probability of a singular memory, whereas the latter refers to the average recall probability for a population of memories.
 
-Utilizing the aforementioned terms, one can define the retrievability of any given memory at time $t$ following $n$ successful revisions:
+With above terms, one can define the retrievability of any given memory at time $t$ following $n$ successful recall:
 
 $$
 R_n(t) = \exp\left[\cfrac{t\ln{0.9}}{S_n}\right]
 $$
 
-By transforming $S_n$ into the inter-revision interval, this equation bridges the gap between memory algorithms and memory models:
+By transforming $S_n$ into the inter-review interval, this equation bridges the interval between spaced repetition algorithms and memory models:
 
 $$
 R_n(t) = \exp\left[\cfrac{t\ln{0.9}}{I_1\prod\limits_{i=2}^{n}C_i}\right]
 $$
 
-Herein:
+Where:
 
-- $I_1$ denotes the interval prior to the first revision.
-- $C_i$ represents the ratio between the $i$-th revision interval and the preceding $i-1$ revision interval.
+- $I_1$ denotes the interval prior to the first review.
+- $C_i$ represents the ratio between the $i$-th review interval and the preceding $i-1$-th review interval.
 
-The objective of memory algorithms is to accurately compute $I_1$ and $C_i$, thereby ascertaining the stability of memory across varied students, materials, and revision cycles, which facilitates the optimization of revision intervals.
+The objective of spaced repetition algorithms is to accurately compute $I_1$ and $C_i$, thereby ascertaining the stability of memory across varied students, materials, and review schedules, which facilitates the optimization of review intervals.
 
-To recapitulate, both SM-0 and SM-2 algorithms have an $I_i$ of one day. In SM-0, $C_i$ is a predetermined constant, whereas in SM-2, $C_i$ is a variable Ease Factor (EF) that adjusts in response to user input. It is imperative to note that each card's $C_i$ is independent of others. SM-4 endeavored to disrupt this autonomy, an innovation which continues to be refined in SM-5 and subsequent algorithms.
+To recapitulate, both SM-0 and SM-2 algorithms have an $I_i$ of one day. In SM-0, $C_i$ is a predetermined constant, whereas in SM-2, $C_i$ is a variable Ease Factor (EF) that adjusts in response to user input. It is imperative to note that each card's $C_i$ is independent of others. SM-4 attempts to break through this independence, and has been continuously improved on SM-5 and subsequent algorithms.
 
-So the question that begs elucidation is, what is the relationship between $C_i$ and the tri-variable model of memory?
+The question is, what is the relationship between $C_i$ and the three-variable of memory?
 
-One could ponder this by examining how the state of memory updates during each review. Below are some empirical observations, corroborated by data from vocabulary learning platforms like Skritter:
+One could ponder this by thinking how the state of memory updates during each review. 
 
-- Impact on Memory Stability: A higher $S$ yields a smaller $C_i$. This signifies that as memory becomes more stable, its subsequent stabilization becomes increasingly arduous.
-- Influence on Memory Retrievability: A lower $R$ results in a larger $C_i$. This implies that a lower probability of recall leads to greater post-recall stability.
-- Ramifications of Memory Difficulty: A higher $D$ engenders a smaller $C_i$. Essentially, greater complexity in the material leads to a slower rate of stability enhancement.
+Below are some empirical observations of Woz, corroborated by data from vocabulary learning platforms like MaiMemo:
 
-Due to the multifarious factors at play, $C_i$ is complex to calculate. SuperMemo employs a multi-dimensional matrix to represent $C_i$ as a multivariable function and adjusts the matrix values during the user's learning journey to approximate real-world scenarios.
+- Impact of Memory Stability: A higher $S$ yields a smaller $C_i$. This signifies that as memory becomes more stable, its subsequent stabilization becomes increasingly hard.
+- Impact of Memory Retrievability: A lower $R$ results in a larger $C_i$. This implies that a lower probability of recall leads to greater post-recall stability.
+- Impact of Memory Difficulty: A higher $D$ engenders a smaller $C_i$. Essentially, greater complexity in the material leads to a smaller increment in stability.
 
-For the sake of subsequent discourse, we shall adopt SM-17's nomenclature for $C_i$: Stability Increase (SInc). The term implies that $C_i$ represents the multiplicative growth in memory stability before and after repetition.
+Due to the multifarious factors at play, $C_i$ is hard to calculate. SuperMemo employs a multi-dimensional matrix to represent $C_i$ as a multivariable function and adjusts the matrix values during the user's learning journey to approximate real-world scenarios.
+
+For the sake of subsequent discourse, we shall adopt SM-17's naming for $C_i$: Stability Increase (SInc). The term implies that $C_i$ represents the multiple in memory stability before and after review.
 
 Let us now delve into a more detailed exposition of Stability Increase.
 
@@ -368,52 +370,52 @@ Let us now delve into a more detailed exposition of Stability Increase.
 
 | Question                                                     | Answer                                                       |
 | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| Which three variables are encapsulated in the tri-variable model of memory? | Memory Stability, Memory Retrievability, and Memory Difficulty |
-| What differentiates Memory Retrievability from Memory Retention Rate? | The former pertains to the attributes of individual memories, whereas the latter refers to the general attributes of the entire set of memories. |
-| What two parameters serve as the linchpin connecting the tri-variable model of memory and memory algorithms? | The initial review interval $I_1$ and the ratio $C_i$ between successive intervals. |
-| What nomenclature is applied to $C_i$?                   | Stability Increase                                           |
+| Which three variables are encapsulated in the three-variable model of memory? | Memory Stability, Memory Retrievability, and Memory Difficulty |
+| What differentiates Memory Retrievability from Memory Retention Rate? | The former pertains to the attributes of individual memories, whereas the latter refers to the general attributes of the population of memories. |
+| What two parameters serve as the linchpin connecting the three-variable model of memory and memory algorithms? | The initial review interval $I_1$ and the ratio $C_i$ between successive intervals. |
+| What nomenclature is applied to $C_i$?                       | Stability Increase                                           |
 
 ### Memory Stability Increase 
 
-In this chapter, we momentarily set aside the influence of memory difficulty to focus on the intricate relationship between memory stability augmentation, stability, and retrievability. 
+In this chapter, we momentarily set aside the influence of memory difficulty to focus on the intricate relationship between memory stability increase, stability, and retrievability. 
 
-Data for the ensuing analysis is furnished by SuperMemo users and scrutinized by Wozniak through controlled variables and linear regression techniques. 
+Data for the ensuing analysis is collected from SuperMemo users and scrutinized by Woz through controlled variables and linear regression techniques. 
 
-#### The Correlation Between Stability Increase and Memory Stability 
+#### Dependence of stability increase on S
 
 Upon investigating the Stability Increase (SInc) matrix, it became evident that for a given level of Retrievability (R), the function of SInc with respect to Stability (S) can be aptly characterized by a negative power function.
 
 ![Dynamic Image Cover](https://supermemo.guru/images/0/0e/SInc-vs-S.gif)
 
-By taking the logarithm of both Stability Augmentation (Y-axis) and Stability (X-axis), the following graphical representation is attained:
+By taking the logarithm of both Stability Augmentation (Y-axis) and Stability (X-axis), the following curve is attained:
 
 ![Dynamic Image Cover](https://supermemo.guru/images/4/4e/Log%28SInc%29-vs-log%28S%29.gif)
 
 This corroborates our prior qualitative conclusion, "As S increases, $C_i$ decreases," and provides a more nuanced delineation of its functional properties.
 
-#### The Interrelationship Between Stability Increase and Memory Retrievability 
+#### Dependence of stability increase on R
 
 As predicted by the spacing effect, Stability Increase (SInc) is more pronounced when Retrievability (R) is low. After analyzing multiple datasets, it was observed that SInc demonstrates exponential growth as R diminishes—a surge that surpasses initial expectations, thereby further substantiating the spacing effect.
 
 ![Dynamic Image Cover](https://supermemo.guru/images/2/29/SInc-vs-R.gif)
 
-Upon logarithmically transforming Retrievability (X-axis), the following visual representation is achieved:
+Upon logarithmically transforming Retrievability (X-axis), the following curve is achieved:
 
 ![Dynamic Image Cover](https://supermemo.guru/images/b/b2/SInc-vs-log%28R%29.gif)
 
 Intriguingly, SInc may fall below one when R is at 100%. Molecular-level research suggests an increase in memory instability during review sessions, thereby corroborating once more that rote repetition not only squanders time but also impairs memory.
 
-#### Conclusions Drawn from the Stability Increase Function 
+#### Conclusions derived from stability increase formula 
 
 In light of the aforementioned fundamental laws, one can derive an array of compelling conclusions through varied perspectives and combinatorial approaches.
 
-##### Linear Relationship Between Stability Increase Coefficient and Interval
+##### Linear increase in value of review over time
 
 ![Dynamic Image Cover](https://supermemo.guru/images/d/d0/SInc-vs-time.gif)
 
-As time (t) increases, Retrievability (R) exponentially diminishes, while Stability Increase (SInc) conversely exhibits an exponential ascent. These two exponential behaviors counterbalance each other, yielding an approximately linear trajectory.
+As time (t) increases, Retrievability (R) exponentially diminishes, while Stability Increase (SInc) conversely exhibits an exponential ascent. These two exponents counterbalance each other, yielding an approximately linear trajectory.
 
-##### Expected Increase of Memory Stability
+##### Expected increase in memory stability
 
 Optimization in learning encompasses diverse benchmarks; one could tailor strategies for specific retention rates or aim to maximize memory stability. In either scenario, comprehending the anticipated stability augmentation proves advantageous. 
 
@@ -427,14 +429,14 @@ This equation divulges a startling revelation: the apex of anticipated stability
 
 ![Dynamic Image Cover](https://supermemo.guru/images/c/ca/Consolidation_curve_E%28Sinc%29%3Df%28R%29_%282005%29.gif)
 
-It's crucial to note that maximal anticipated stability augmentation does not necessarily equate to the swiftest learning velocity. For the most efficacious review strategy, refer to the forthcoming SSP-MMC algorithm.
+It's crucial to note that maximal expected stability increase does not necessarily equate to the swiftest learning velocity. For the most efficacious review schedule, refer to the forthcoming SSP-MMC algorithm.
 
 #### Review Section
 
 | Question                                                     | Answer                  |
 | ------------------------------------------------------------ | ----------------------- |
-| What mathematical function describes the relationship between stability augmentation and memory stability? | Negative power function |
-| What mathematical function describes the relationship between stability augmentation and memory retrievability? | Exponential function    |
+| What mathematical function describes the relationship between stability increase and memory stability? | Negative power function |
+| What mathematical function describes the relationship between stability increase and memory retrievability? | Exponential function    |
 
 ### Memory Complexity
 
@@ -487,91 +489,102 @@ As complexity ascends beyond a certain threshold, the establishment of enduring 
 
 ## Day 3: Following Latest Progresses
 
-Having delved into various theories of memory, it is high time to put these abstract concepts into pragmatic use. We have elucidated the rudimentary principles such as $1+1=2$; now let us collectively explore this infinite series.
+After learning some theories of memory, it's time to put them into practice (You've learned 1+1=2, now let's solve this infinite series together, XD). The upcoming advancements will introduce how MaiMemo applies these memory theories, develops its own spaced repetition algorithms, and improves users' memory efficiency.
 
-> Brace yourselves, as what follows dispenses with review sections and takes a precipitous climb in complexity.
+> There will be no review section next, and the difficulty will increase sharply, so be prepared!
 
-### Build Dataset
+### Collect Data
 
-Data serves as the lifeblood for any memory algorithm. Bereft of robust data, even the most skilled artisan would find herself constrained, akin to a cook without ingredients. The collation of pertinent, comprehensive, and precise data delineates the upper boundary of a memory algorithm's efficacy.
+Data is the lifeblood of memory algorithms. Without data, even the most skilled person cannot achieve anything. Collecting appropriate, comprehensive, and accurate data will determine the upper limit of spaced repetition algorithms.
 
-To capture a nuanced portrait of an individual's memory function, we must first articulate the fundamental tenets that define an act of memory. Consider, what key attributes constitute an episode of memory?
+To accurately depict a learner's memory states, we need to define the basic behavior of memory. Let's think about it: what are the important attributes of a memory behavior?
 
-At the most elemental level, the pillars are easily discernable: who (the subject), when (the temporal context), and what (the action) forms the memory. As for the domain of memory, we can delve deeper: what precisely was memorized (the content), how well was it retained (the feedback), and what was the temporal investment (the cost), among other variables.
+The most basic elements are easy to think of: who (the subject), when (time), and what (memory). For memory, we can further explore: what was remembered (content), how well it was remembered (response), and how long it took (cost), etc.
 
-Taking these attributes into consideration, we can encapsulate a singular episode of memory behavior within a tuple:
+Taking these attributes into consideration, we can use a tuple to record a memory behavior event:
 
 $$
 e := (\text{user}, \text{item}, \text{time}, \text{response}, \text{cost})
 $$
 
-For instance, the tuple:
+This event records a user's response and cost for a particular item at a certain time. For example: 
 
 $$
 e := (\text{Jarrett}, \text{apple}, \text{2022-04-01 12:00:01}, \text{Forgotten}, \text{5s})
 $$
 
-Serves to illustrate that Jarrett endeavored to memorize the word 'apple' at 12:00:01 on April 1, 2022, but regrettably, the endeavor concluded in forgetfulness after a temporal investment of 5 seconds.
+That is: Jarrett reviewed the word "apple" at 12:00:01 on April 1st, 2022, forgot it, and cost 5 seconds.
 
-Armed with this foundational construct of a memory behavior event, we can extrapolate a plethora of additional salient information.
+With the basic definition of memory behavior events, we can extract and calculate more information of interest based on this foundation.
 
-For example, in the context of spaced repetition, the interval between successive repetitions is of paramount importance. Utilizing the aforementioned tuple, one can collate the events by 'user' and 'item,' sequentially sort them by 'time,' and subsequently derive the interval by subtracting adjacent timestamps. Although this approach incurs a degree of storage redundancy, it mitigates computational overhead.
+For example, in spaced repetition, the interval between two repetitions is essential information. Using the memory behavior events mentioned above, we can group event data by user and item, sort by time, and then subtract the time of two adjacent events to obtain the interval. Generally, to save calculation steps, the interval can be directly recorded in the event. Although this causes storage redundancy, it saves computational resources.
 
-Beyond temporal intervals, both the historical sequences of 'responses' and 'intervals' represent crucial attributes. Sequences such as "Forgotten, Remembered, Remembered, Remembered" or "1 day, 3 days, 6 days, 10 days," offer a comprehensive reflection of an individual memory episode's longitudinal history and can also be incorporated directly into the event tuple:
+In addition to time intervals, the historical sequences of feedback and intervals are also important features. For example, "forgot, remembered, remembered, remembered" and "1 day, 3 days, 6 days, 10 days" can reflect a memory behavior's independent history more comprehensively and can be directly recorded in memory behavior events:
 
 $$
 e_{i} := (\text{user}, \text{item}, \boldsymbol{\Delta t_{1:i-1}}, \boldsymbol{r_{1:i-1}}, \Delta t_i, r_i)
 $$
 
-> For those intrigued by the data, you may download the open-source dataset of the MaiMemo vocabulary app [here](https://doi.org/10.7910/DVN/VAGUL0) for your own analysis.
+> If you are interested in the data, you can download the [open-source dataset](https://doi.org/10.7910/DVN/VAGUL0) from MaiMemo and analyze it yourself.
 
 ### The DSR Model
 
-With data at our disposal, how might we harness it effectively? Revisiting the tri-variable memory model elucidated on Day 2, we are primarily interested in discerning the various attributes of a memory state, which are conspicuously absent from the data we've presently aggregated. Consequently, our objective in this section is to delineate how raw memory data can be transmuted into discernible memory states and the corresponding state transition matrices.
+Now that we have the data, how can we use it? Reviewing the three-variable memory model from Day 2, what we want to know are the various attributes of memory states, which our current data collection does not include. Therefore, the goal of this section is to convert memory behavior data into memory states and their transition relationships.
 
 #### Memory States
 
-The acronym DSR delineates the tripartite elements of Difficulty, Stability, and Retrievability. Let us commence by focusing on Retrievability, which signifies the probability of successful recall at a given temporal juncture. However, the memory behavior events we've been recording are inherently post-recall outcomes. In the parlance of probability theory, each memory behavior is a singular Bernoulli trial with only two possible outcomes—success or failure—the probability of which equates to its Retrievability.
+The three letters in the DSR model correspond to difficulty, stability, and retrievability. Let's start with retrievability. Retrievability reflects the probability of recalling a memory at a certain moment, but memory behavior events are the results after recalling. In probabilistic terms, memory behavior is a single random experiment with only two possible outcomes, and its success probability equals retrievability.
 
-Hence, to precisely gauge Retrievability, the most straightforward methodology one might conceive of would be to subject a particular memory to an infinite array of independent trials, subsequently tallying the frequency of successful recalls. However, this approach is fundamentally infeasible in practical terms, as subjecting a memory to repeated trials alters its inherent state. We cannot act as mere passive observers; we inevitably induce perturbations in the memory state during measurement. (Note: Given the current state of neuroscience, we lack the capability to measure memory states at the neuronal level, rendering this approach currently unfeasible.)
+Therefore, the most straightforward method to measure retrievability is to perform countless independent experiments on the same memory and then count the frequency of successful recall. However, this method is infeasible in practice. Because experimenting with memory will change its state, we cannot act as an observer and measure memory without affecting it. (Note: With the current level of neuroscience, it is still impossible to measure memory states at the neural level, so this approach is also unavailable for now.)
 
-Are we, then, utterly incapacitated in our endeavors? There are, at present, two compromise methodologies for measurement: (1) Disregarding material-specific variances—both SuperMemo and Anki fall into this category; (2) Overlooking individual learner differences—MaiMemo exemplifies this approach. (Note: While these considerations are presently being integrated, they were initially absent when penning this passage, but such omissions should not impair the comprehension of the ensuing discourse.)
+So, are we out of options? Currently, there are two compromise measurement methods: (1) Ignore the differences in memory materials: SuperMemo and Anki both belong to this category; (2) Ignore the differences among learners: MaiMemo belongs to this category. (Note: This has been considered now, but it was not when I started writing this paragraph. However, it does not matter, as it will not affect the understanding of the following content.)
 
-Overlooking the idiosyncrasies of individual memory items means that when measuring Retrievability, one collates data that is identical in every attribute except for the memory item itself. While it is impractical to conduct multiple independent trials for a single learner and a single item, trials involving multiple items for one learner become viable. Conversely, ignoring learner-specific differences entails statistical analysis across multiple learners for a single item.
+Ignoring the differences in memory materials means that when measuring retrievability, we collect data with the same attributes except for the memory materials. Although it is impossible to perform multiple independent experiments on one learner and one material, it can be done with one learner and multiple materials. On the other hand, ignoring the differences among learners involves collecting data from multiple learners with the same material.
 
-Given the voluminous data set afforded by MaiMemo, this section exclusively focuses on measurement methodologies that eschew learner variability. Once this factor is discounted, we are enabled to aggregate a newly refined ensemble of memory behavior events:
+Considering the sufficient amount of data in MaiMemo, this section will only introduce the measurement method that ignores learner differences. After ignoring them, we can aggregate to obtain a new group of memory behavior events:
 
 $$
 e_{i} := (item, \boldsymbol{\Delta t_{1:i-1}}, \boldsymbol{r_{1:i-1}}, \Delta t_i, p_i, N)
 $$
 
-Herein, $N$ represents the number of learners with identical historical behaviors regarding the memory item in question. The Retrievability $p = \frac{n_{r=1}}{N}$ signifies the ratio of learners who have successfully recalled the item. When $N$ is sufficiently large, the ratio $\frac{n_{r=1}}{N}$ approximates true Retrievability.
+Here, N is the number of learners who have memorized the same material and have the same historical behavior. Retrievability $p=\frac{n_{r=1}}{N}$ is the proportion of successful recall among these learners. When $N$ is large enough, the ratio $n_{r=1}/N$ approaches the true retrievability.
 
-With Retrievability duly accounted for, the conundrum of Stability is correspondingly solved with relative ease. The method for measuring Stability is the Forgetting Curve. Utilizing the collected data, an exponential function can be employed for regression analysis to compute the Stability of memory behavior events with identical $(item, \boldsymbol{\Delta t_{1:i-1}}, \boldsymbol{r_{1:i-1}})$ attributes.
+After solving the retrievability issue, the stability can be easily addressed. The method to measure stability is the forgetting curve. Based on the collected data, an exponential function can be used to regress and calculate the stability of memory behavior event groups with the same $(item, \boldsymbol{\Delta t_{1:i-1}}, \boldsymbol{r_{1:i-1}})$.
 
 ![](https://l-m-sherlock.github.io/thoughts-memo/%e7%a8%b3%e5%ae%9a%e6%80%a7%e9%81%97%e5%bf%98%e6%9b%b2%e7%ba%bf.png)
 
-The scatter plot points within the graph have coordinates $(\Delta t_i , p_i)$, with their relative sizes proportional to $\log N$. The curve represents the fitted Forgetting Curve.
+The scatter plot coordinates are $(\Delta t_i , p_i)$, with relative size as $\log N$. The curve is the fitted forgetting curve.
 
-Lastly, the concept of difficulty merits our attention. How can one discern the level of difficulty from the gathered memory data? Let us commence with a rudimentary thought experiment. Suppose a cohort of learners is exposed for the first time to the words "apple" and "accelerate." How might one utilize memory behavior data to distinguish the relative difficulty of these two terms?
+Finally, it's time to tackle the difficulty. How can we derive the difficulty from memory data? Let's start with a simple thought experiment. Suppose a group of learners memorize the words apple and accelerate for the first time. How can we use memory behavior data to distinguish the difficulty of the two words?
 
-The most straightforward approach would be to administer an immediate test on the subsequent day, collate the memory behavior data, and statistically analyze which word boasts a higher rate of successful recollection. From this foundational observation, one could extrapolate that the Stability observed after the initial memorization event serves as a reliable indicator of difficulty.
+The simplest method is to test immediately the next day, record the memory behavior data, and see which word has a higher recall proportion. Based on this starting point, we can replace the recall proportion on the second day with the stability after the first memory.
 
-However, there is no universally agreed-upon standard for utilizing post-initial-memorization Stability to delineate varying degrees of difficulty. Furthermore, no definitive conclusion has been reached as to which method of classification is most efficacious. Given the introductory nature of this text, a detailed exposition on the topic shall be eschewed.
+That is to say, the stability after the first memory can reflect the difficulty. However, there is no unified standard for using the stability after the first memory to divide the difficulty. There is also no consensus on the best way to divide it. As an introductory material, this article will not discuss it in detail.
 
 #### State Transition
 
-Hitherto, we have been equipped to transform memory data into discernible memory states, denoted as $(D_i, S_i, R_i)$.
+So far, we can transform memory behavior data into memory states:
+$$
+(item, \boldsymbol{\Delta t_{1:i-1}}, \boldsymbol{r_{1:i-1}} , \Delta t_i , p_i, N) => (D_i, S_i, R_i)
+$$
 
-Our subsequent endeavor involves delineating the transitional relationships between these states. Specifically, if a review of the state $(D_i, S_i, R_i)$ occurs after a temporal interval $\Delta t$, resulting in a recollection outcome of $r$, a new memory state $(D_{i+1}, S_{i+1}, R_{i+1})$ is engendered. What, then, is the relational nexus among $(D_{i+1}, S_{i+1}, R_{i+1})$, $(D_i, S_i, R_i)$, $\Delta t$, and $r$?
+Next, we can start describing the transition relationship between states. What is the relationship between $(D_i, S_i, R_i)$ and $t$, $r$ after reviewing in $\Delta t$ days, with the recall result being $r$, and obtaining the new memory state $(D_{i+1}, S_{i+1}, R_{i+1})$?
 
-Initially, the data encapsulating these memory states must be meticulously organized to facilitate analytical scrutiny, denoted as $(D_i, S_i, R_i, \Delta t, r, D_{i+1}, S_{i+1}, R_{i+1})$.
+First, we still need to organize the memory state data into a form suitable for analysis:
 
-It should be noted that $R_{i+1}$ will invariably ascend to 100% immediately post-review, thus rendering it extraneous in the analytical process. Similarly, one can ascertain either $S_i$ or $\Delta t$ if $R_i$ is known, thereby making $\Delta t$ superfluous.
+$$
+(D_i, S_i, R_i, \Delta t, r, D_{i+1}, S_{i+1}, R_{i+1})
+$$
 
-Ultimately, the state transition data requiring analysis is represented as $(D_i, S_i, R_i, r, D_{i+1}, S_{i+1})$.
+Here, $R_{i+1}$ will immediately reach 100% after review, so it can be ignored during the analysis. Also, between $R_i$, $\Delta t$, and $S_i$, knowing two can help determine the other, so we can ignore $\Delta t$.
 
-In this context, the stability increment $\frac{S_{i+1}}{S_i} = SInc$ can be elucidated through certain axioms propounded in the chapter on memory stability growth, such as:
+In the end, the state transition data we need to analyze is as follows:
+
+$$
+(D_i, S_i, R_i, r, D_{i+1}, S_{i+1})
+$$
+
+And $\cfrac{S_{i+1}}{S_i}=SInc$, which can refer to the patterns we mentioned in the memory stability growth chapter:
 
 $$
 SInc = a S^{-b}
@@ -581,30 +594,30 @@ $$
 SInc = c e^{-d R}
 $$
 
-From the aforementioned formulae, where the impact of difficulty $D$ has been judiciously omitted for the purpose of this analysis, we can extrapolate the following equation for instances of successful recollection ($r = 1$):
+We can obtain the relationship formula (the influence of difficulty D is omitted here):
 
 $$
-S_{i+1} = S_{i} \cdot a S_{i}^{-b} e^{-c R_i}
+S_{i+1} = S_{i} \cdot a S_{i}^{-b} e^{-c R_i}\textrm{(if r = 1)}
 $$
 
-Based on this equation, we are empowered to prognosticate the learner's memory state $(D_{i+1}, S_{i+1})$ subsequent to each successful recollection. Analogously, instances of failed recall can be characterized by a disparate set of state transition equations.
+According to the above formula, we can predict the memory state $(D_{i+1}, S_{i+1})$ of learners after each successful recall. The feedback forgetting is the same, and it can be described by another set of state transition equations.
 
 ### Spaced Repetition System Simulation
 
-Armed with the DSR (Difficulty, Stability, Recallability) memory model, we are poised to simulate memory retention under an array of review strategies. How, precisely, can we construct such a simulation? Our point of departure must be an empirical understanding of how the average individual utilizes spaced repetition software.
+With the DSR memory model, we can simulate memory states under any review schedules. So, how should we simulate it specifically? We need to start from the perspective of how ordinary people use spaced repetition software in reality.
 
-Consider the hypothetical scenario where Xiao Ye endeavors to prepare for a graduate entrance English examination four months hence, employing spaced repetition techniques to commit the test's vocabulary to memory while simultaneously allocating time for other subjects.
+Suppose Jarrett needs to prepare for the GRE in four months and needs to use spaced repetition to memorize the English words in the exam syllabus. However, time must also be allocated to prepare for other subjects.
 
-In this construct, two salient constraints manifest: the length of the learning cycle in days and the daily allotment of study time. A Spaced Repetition System (SRS) simulator must incorporate both these parameters, thus bifurcating the simulation along two dimensions—diurnal (by day) and intraday (within the day). Moreover, the vocabulary set dictated by the examination syllabus is finite; hence, the SRS simulation includes a bounded set of flashcards from which the learner selects material for daily study and review. The sequencing of these review tasks is orchestrated by a spaced repetition scheduling algorithm. In summary, an SRS simulation necessitates:
+From the above sentence, there are two obvious constraints: the number of days before the deadline and daily learning time. The Spaced Repetition System (SRS) simulator needs to take these two constraints into consideration, and this also highlights the two dimensions of SRS simulation: by day and in day. In addition, the number of syllabus words is limited, so the SRS simulation also has a finite set of cards, from which learners select materials for learning and review every day. The arrangement of review tasks is managed by the spaced repetition scheduling algorithm. To sum up, SRS simulation requires:
 
-1. A corpus of study material
-2. A model learner
-3. A scheduling algorithm
-4. A specified simulation duration (both diurnal and intraday)
+1. Material set
+2. Learner
+3. Scheduler
+4. Simulation duration (in day + by day)
 
-The learner's behavior can be modeled via the DSR framework, offering feedback and memory states following each review. The scheduler may deploy algorithms like the SM-2 algorithm, the Leitner box system, or incrementally increasing interval tables, among other interval scheduling techniques. The simulation's duration and material set must be tailored to suit the scenario one wishes to model.
+The learner can be simulated using the DSR model, providing feedback and memory state for each review. The scheduler can be SM-2, Leitner System, or any other algorithm for scheduling reviews. The simulation duration and material set need to be set according to the situation to be simulated.
 
-To operationalize the simulation, we proceed by elucidating its two dimensions. Evidently, the simulation ought to unfold in a temporally sequential manner, progressing day-by-day into the future. Each simulated day comprises the learner's interactions with individual flashcards. Thus, an SRS simulation can be conceptualized as consisting of two nested loops: the outer loop signifying the current simulated date, and the inner loop representing the current flashcard under review. Within this internal loop, time expenditure for each review is stipulated; when cumulative time exceeds the daily study cap, the loop is automatically exited in preparation for the ensuing day's tasks.
+Then, we will design a specific simulation process based on the two dimensions of SRS simulation. Obviously, we need to simulate day by day into the future in chronological order, and the simulation of each day is composed of feedback from card by card. Therefore, the SRS simulation can consist of two loops: the outer loop represents the current simulated date, and the inner loop represents the current simulated card. In the inner loop, we need to specify the time spent on each review, and when the accumulated time exceeds the daily learning time limit, the loop is automatically exited, ready to enter the next day.
 
 Here is the pseudocode for SRS Simulation:
 
@@ -614,29 +627,29 @@ Here is the pseudocode for SRS Simulation:
 
 ### SSP-MMC Algorithm
 
-Having delineated both the DSR model and SRS simulations, we are well-equipped to forecast a learner's mnemonic state and memory retention under predefined review schedules. Nevertheless, we have yet to address the quintessential question: What constitutes the most efficacious review schedule? How does one ascertain the optimal study regimen? The SSP-MMC algorithm addresses this conundrum from the perspective of optimal control theory.
+Having discussed the DSR model and SRS simulation, we can now predict learners' memory states and memory situations under given review schedules, but we still haven't answered our ultimate question: What kind of review schedules is the most efficient? How to find the optimal review schedule? The SSP-MMC algorithm solves this problem from the perspective of optimal control.
 
 SSP-MMC is an acronym for Stochastic Shortest Path and Minimize Memorization Cost, encapsulating both the mathematical toolkit and the optimization objective underpinning the algorithm. The ensuing discourse is adapted from my graduate thesis, "Research on Review Scheduling Algorithms Based on LSTM and Spaced Repetition Models," and the conference paper *[A Stochastic Shortest Path Algorithm for Optimizing Spaced Repetition Scheduling](https://dl.acm.org/doi/10.1145/3534678.3539081)*.
 
 #### Problem Setup
 
-The objective of spaced repetition methodologies lies in aiding learners to efficiently cultivate enduring memories. Memory stability, thus, serves as an index for the robustness of long-term retention, while the frequency of reviews and the time expended during each session encapsulate the cost of memory. Consequently, the aim of optimizing spaced repetition scheduling can be articulated as follows: Within a given framework of memorization cost constraints, the goal is to enable as much learning material as possible to achieve a predetermined level of memory stability, or alternatively, to attain this level of stability for a specific body of material at the lowest possible cost. The latter challenge can be distilled down to the minimization of memorization cost (MMC).
+The purpose of the spaced repetition method is to help learners form long-term memory efficiently. Whereas the memory stability measures the storage strength of long-term memory, the number of repetitions and the time spent per repetition reflect the cost of memory. Therefore, the goal of spaced repetition scheduling optimization can be formulated as either getting as much material as possible to reach the target stability within a given memory cost constraint or getting a certain amount of memorized material to reach the target stability at minimal memory cost. Among them, the latter problem can be simplified as how to make one memory material reach the target stability at the minimum memory cost (MMC).
 
-Conforming to the Markovian nature, the DSR model posits that the status of each memory instance is influenced solely by its preceding status and the contemporaneous input and outcome of a review. The result of the recall follows a stochastic distribution that is correlated with the review interval. Given the stochastic nature of memory-state transitions, the number of reviews required for a piece of memory material to attain the target stability remains indeterminate. As such, the task of spaced repetition scheduling can be conceptualized as an infinite-horizon stochastic dynamic programming problem. Given that the optimization objective is to elevate memory stability to a pre-defined criterion, the problem converges to a terminal state and can thus be recast as a Stochastic Shortest Path (SSP) problem.
+The DSR model satisfies the Markov property. In DSR model, the state of each memory depends only on the last stability, the difficulty, the current review interval, and the result of the recall, which follows a random distribution relying on the review interval. Due to the randomness of stability state-transition, the number of reviews required for mem- orizing material to reach the target stability is uncertain. Therefore, the spaced repetition scheduling problem can be regarded as an infinite-time stochastic dynamic programming problem. In the case of forming the long-term memory, the problem has a termination state which is the target stability. So it is a Stochastic Shortest Path (SSP) problem.
 
 ![随机最短路径问题](https://l-m-sherlock.github.io/thoughts-memo/SSP-problem.png)
 
-As illustrated in the figure above, circles represent memory states while squares symbolize review actions—specifically, the intervals following the current review. Dashed arrows signify state transitions contingent on a given review interval, whereas solid edges depict the available review intervals within a given memory state. Within the realm of spaced repetition, the Stochastic Shortest Path problem is concerned with identifying the optimal review interval to minimize the expected cost incurred in reaching the target state.
+As shown in above figure, circles are memory states, squares are review action (i.e., the interval after the current review), dashed arrows indicate state transitions for a given review interval, and black edges represent review intervals avail- able in a given memory state. The stochastic shortest path problem in spaced repetition is to find the optimal review interval to minimize the expected review cost of reaching the target state.
 
 #### Formulation
 
-To address this quandary, one can employ a Markov Decision Process (MDP) to model the review process for each flashcard, incorporating a set of states $\mathcal{S}$, actions $\mathcal{A}$, state transition probabilities $\mathcal{P}$, and a cost function $\mathcal{J}$. The aim of the algorithm is to identify a policy $\pi$ that minimizes the anticipated review cost for reaching the target state $s_N$.
+To solve the problem, we can model the review process for each flashcard as a Markov Decision Process (MDP) with a set of states $\mathcal{S}$, actions $\mathcal{A}$, state-transition probabilities $\mathcal{P}$, and a cost function $\mathcal{J}$. The aim of the algorithm is to find a policy $\pi$ that minimizes the expected review cost for reaching the target state $s_N$.
 
 $$
 \pi^* = \underset{\pi \in \Pi}{\text{argmin}} \lim_{{N \to \infty}} \mathbb{E}_{s_{0}, a_{0}, \ldots} \left[ \sum_{t=0}^{N} \mathcal{J}(s_{t}, a_{t}) \mid \pi \right]
 $$
 
-The state space $S$ is contingent upon the dimensions of the memory model. In the DSR framework, there are merely two state variables, thus the state can be denoted as $ s = (D, S) $. The action space $\mathcal{A} = \{\Delta t_1, \Delta t_2, \ldots, \Delta t_n \}$ comprises $N$ intervals at which reviews can be scheduled. The state transition probability $\mathcal{P}_{s,a}(s')$ represents the likelihood of a flashcard being recalled under state $s$ and action $a$. The cost function $\mathcal{J}$ is defined as:
+The state-space $S$ depends on the state size of the memory model. In the DSR, there are merely two state variables, thus the state can be formulated as $ s = (D, S) $. The action space $\mathcal{A} = \{\Delta t_1, \Delta t_2, \ldots, \Delta t_n \}$ consists of $N$ intervals that can be scheduled. The state transition probability $\mathcal{P}_{s,a}(s')$ represents the likelihood of a flashcard being recalled under state $s$ and action $a$. The cost function $\mathcal{J}$ is defined as:
 
 $$
 \begin{aligned}
@@ -645,11 +658,11 @@ r_t &\sim \text{Bernoulli}(p_t)
 \end{aligned}
 $$
 
-Here, $g_t$ denotes the cost incurred during each review, while $r_t$ is the recall outcome, following a Bernoulli distribution. The target state $s_N$ corresponds to the desired level of memory stability.
+where the $g_t$ is the cost per stage and the $r_t$ is the result of recall which follows the Bernoulli distribution. The target state $s_N$ corresponds to the desired level of memory stability.
 
 #### Algorithm
 
-To resolve the Markov Decision Process $\text{MDP}(\mathcal{S}, \mathcal{A}, \mathcal{P}, \mathcal{J})$, one can leverage the Value Iteration method. The Bellman equation governing this method is expressed as:
+We solve the Markov Decision Process $\text{MDP}(\mathcal{S}, \mathcal{A}, \mathcal{P}, \mathcal{J})$, using value iteration method. The Bellman equation is:
 
 $$
 \begin{aligned}
@@ -658,27 +671,27 @@ s' &= \mathcal{F}(s,a,r,p)
 \end{aligned}
 $$
 
-Here, $\mathcal{J}^*$ signifies the optimal cost function, and $\mathcal{F}$ represents the state transition function, specifically within the context of the DSR model. For the sake of simplicity, the cost incurred during each review—affected solely by the outcome of recall—is delineated as: $g(r) = a \cdot r + b \cdot (1-r)$, where $a$ is the cost of successful recall and $b$ is the cost of failed recall.
+where the $\mathcal{J}^*$ is the optimal cost function, and $\mathcal{F}$ represents the state transition function, specifically within the context of the DSR model. For the sake of simplicity, we only consider the response of recall: $g(r) = a \cdot r + b \cdot (1-r)$, where $a$ is the cost of successful recall and $b$ is the cost of failed recall.
 
-In accordance with this Bellman equation, the Value Iteration algorithm employs a cost matrix to chronicle optimal costs and a policy matrix to retain the most favorable action for each state, as depicted in the following diagram.
+Based on above Bellman equation, the Value Iteration algorithm uses a cost matrix to record the optimal cost and a policy matrix to save the optimal action for each state during the iteration.
 
 ![](https://l-m-sherlock.github.io/thoughts-memo/SSP-MMC.png)
 
-The algorithm perpetually iterates through each available review interval for every memory state, contrasting the expected memory cost of the current review interval with the cost stored in the cost matrix. Should the current interval manifest a lower cost, the corresponding entries in both the cost and policy matrices are updated, eventually converging to the optimal intervals and costs for all memory states.
+Continuously iterate through each optional review interval for each memory state, compare the expected memory cost after selecting the current review interval with the memory cost in the cost matrix, and if the cost of the current review interval is lower, update the corresponding cost matrix and policy matrix. Eventually, the optimal intervals and costs for all memory states will converge.
 
-Thus, by amalgamating this optimal review strategy with the DSR model for predicting memory states, an efficacious review schedule can be orchestrated for each learner employing the SSP-MMC memory algorithm.
+In this way, we obtain the optimal review policy. Combined with the DSR model for predicting memory states, we can arrange the most efficient review schedule for each learner using the SSP-MMC algorithm.
 
 > This algorithm has been open-sourced in MaiMemo's GitHub repository: [maimemo/SSP-MMC: A Stochastic Shortest Path Algorithm for Optimizing Spaced Repetition Scheduling (github.com)](https://github.com/maimemo/SSP-MMC). Readers interested in an in-depth examination are encouraged to fork a copy for local exploration.
 
 ## **Conclusion**
 
-Congratulations on reaching the end! Should you not yet be six feet under, you have successfully gained an introductory understanding of spaced repetition memory algorithms!
+Congratulations on reaching the end! If you haven't given up, you've already entered the world of spaced repetition algorithms!
 
-You may still harbor myriad questions—some of which may already have answers, while many undoubtedly pertain to as-yet unexplored terrains.
+You may still have many questions, some of which may have answers, but many more are unexplored areas.
 
 My capacity to address these questions is decidedly limited, yet I am committed to dedicating a lifetime to advancing the frontiers of spaced repetition algorithms.
 
-With this in mind, I extend an invitation to join me in unraveling the enigma of memory. Will you be willing to accompany me on this intellectual odyssey?
+I invite you to join me in unraveling the mystery of memory. Are you willing to walk this path with me?
 
 ***
 
