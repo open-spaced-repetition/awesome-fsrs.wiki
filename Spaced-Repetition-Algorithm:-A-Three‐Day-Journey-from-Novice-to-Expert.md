@@ -197,22 +197,22 @@ Later Woz developed more empirical algorithms, such as SM-4, but I won't discuss
 
 ### SM-4
 
-The primary objective of SM-4 is to address the shortcomings in adaptability found within its predecessor, the SM-2 algorithm. While SM-2 has the capacity to tune review schedules for individual flashcards based on ease factors and recall grades, these adjustments are made in isolation, without regard to prior alterations made to other cards. 
+The primary objective of SM-4 is to address the shortcomings in adaptability found in its predecessor, the SM-2 algorithm. While SM-2 has the capacity to tune review schedules for individual flashcards based on ease factors and recall grades, these adjustments are made in isolation, without regard to prior alterations made to other cards. 
 
-In other words, each flashcard is treated as an independent entity in SM-2, leaving the algorithm perpetually uninformed about the user's overall learning process, regardless of the quantity of cards reviewed. To overcome this, SM-4 introduces an Optimal Interval Matrix, replacing the existing formulae used for interval calculations:
+In other words, each flashcard is treated as an independent entity in SM-2, leaving the algorithm perpetually uninformed about the user's overall learning process, regardless of the quantity of cards reviewed. To overcome this, SM-4 introduces an Optimal Interval Matrix, replacing the existing formulas used for interval calculations:
 
 ![](https://supermemo.guru/images/thumb/0/0c/Matrix_of_optimum_intervals_in_SuperMemo_5.jpg/746px-Matrix_of_optimum_intervals_in_SuperMemo_5.jpg)
 
-The matrix above is called the Optimal Interval (OI) matrix. It has rows for how easy stuff is and columns for how many times you've seen it. It starts the same as SM-2, using the same formulas to decide how long to wait before looking at a card again.
+The matrix above is called the Optimal Interval (OI) matrix. It has rows for how easy the material is and columns for how many times you've seen it. It starts the same as SM-2, using the same formulas to decide how long to wait before looking at a card again.
 
-To make new cards learn from what happened with old cards, the OI matrix keeps changing as the learner reviews. The main idea is: if the OI matrix says to wait X days and the learner actually waits X+Y days and still remembers with a high grade, then the OI value should be changed to something between X and X+Y.
+To make new cards learn from what happened with old cards, the OI matrix keeps changing as the learner reviews. The main idea is that if the OI matrix says to wait X days and the learner actually waits X+Y days and still remembers with a high grade, then the OI value should be changed to something between X and X+Y.
 
 The reason for this is simple: if the learner can remember something after waiting X+Y days and get a good score, then the old OI value was probably too short. Why not make it longer?
 
-This naive idea allows SM-4 to be the first algorithm capable of making holistic adjustments based on the learner's experience. But, it didn't work as well as hoped. The reasons are simple:
+This naive idea allows SM-4 to be the first algorithm capable of making holistic adjustments based on the learner's experience. But it didn't work as well Woz had hoped, for the following reasons:
 
-1. Each review only changes one entry of the matrix, so it takes too long to really make the OI matrix better.
-2. For longer review interval, it takes a long time to make them stable.
+1. Each review only changes one entry of the matrix, so it takes too long to improve the entire OI matrix.
+2. For longer review intervals, it takes a long time to gatehr enough data to fill the corresponding matrix entry.
 
 To address these issues, the SM-5 algorithm was designed. But I won't go into details here because of space limits.
 
