@@ -693,6 +693,14 @@ My capacity to address these questions is decidedly limited, yet I am committed 
 
 I invite you to join me in unraveling the mystery of memory. Are you willing to walk this path with me?
 
+## References
+
+[History of spaced repetition - supermemo.guru](https://supermemo.guru/wiki/History_of_spaced_repetition)
+
+[A Stochastic Shortest Path Algorithm for Optimizing Spaced Repetition Scheduling | Proceedings of the 28th ACM SIGKDD Conference on Knowledge Discovery and Data Mining](https://dl.acm.org/doi/10.1145/3534678.3539081)
+
+[Optimizing Spaced Repetition Schedule by Capturing the Dynamics of Memory | IEEE Journals & Magazine | IEEE Xplore](https://ieeexplore.ieee.org/document/10059206)
+
 ***
 
 Original link: https://l-m-sherlock.github.io/thoughts-memo/post/srs_algorithm_introduction/
