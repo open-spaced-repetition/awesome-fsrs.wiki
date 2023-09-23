@@ -212,7 +212,7 @@ The reason for this is simple: if the learner can remember something after waiti
 This naive idea allows SM-4 to be the first algorithm capable of making holistic adjustments based on the learner's experience. But it didn't work as well Woz had hoped, for the following reasons:
 
 1. Each review only changes one entry of the matrix, so it takes too long to improve the entire OI matrix.
-2. For longer review intervals, it takes a long time to gatehr enough data to fill the corresponding matrix entry.
+2. For longer review intervals, it takes a long time to gather enough data to fill the corresponding matrix entry.
 
 To address these issues, the SM-5 algorithm was designed. But I won't go into details here because of space limits.
 
