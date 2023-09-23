@@ -635,7 +635,7 @@ To solve the problem, we can model the review process for each flashcard as a Ma
 
 $$
 \begin{aligned}
-\pi^* = \arg\min_{\pi \in \Pi} \lim_{{N \to \infty}} \mathbb{E}_{s_{0}, a_{0}, \ldots} \left[ \sum_{t=0}^{N} \mathcal{J}(s_{t}, a_{t}) \mid \pi \right]
+\pi^* = \arg\min_{\pi \in \Pi} \lim_{{N \to \infty}} \mathbb{E}\_{s_{0}, a_{0}, \ldots} \left[ \sum_{t=0}^{N} \mathcal{J}(s_{t}, a_{t}) \mid \pi \right]
 \end{aligned}
 $$
 
@@ -656,12 +656,9 @@ We solve the Markov Decision Process $\text{MDP}(\mathcal{S}, \mathcal{A}, \math
 
 $$
 \begin{aligned}
-\mathcal{J}^*(s) = \min_{a \in \mathcal{A}(s)} \left[ \sum_{s'} \mathcal{P}_{s,a}(s') \left( g(r) + \mathcal{J}^*(s') \right) \right]
+\mathcal{J}^\*(s) &= \min\_{a \in \mathcal{A}(s)} \left[ \sum\_{s'} \mathcal{P}\_{s,a}(s') \left( g(r) + \mathcal{J}^\*(s') \right) \right]\\
+s' &= \mathcal{F}(s,a,r,p)
 \end{aligned}
-$$
-
-$$
-s' = \mathcal{F}(s,a,r,p)
 $$
 
 where the $\mathcal{J}^*$ is the optimal cost function, and $\mathcal{F}$ represents the state transition function, specifically within the context of the DSR model. For the sake of simplicity, we only consider the response of recall: $g(r) = a \cdot r + b \cdot (1-r)$, where $a$ is the cost of successful recall and $b$ is the cost of failed recall.
