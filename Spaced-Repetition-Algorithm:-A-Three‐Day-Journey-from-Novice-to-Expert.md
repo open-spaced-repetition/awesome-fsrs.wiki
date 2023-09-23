@@ -157,7 +157,7 @@ The first finding made him realize that reviewing doesn't always make him more f
 
 The second finding made him see that not all material is equally hard. Different difficulty levels should have different review gaps.
 
-Consequently, in 1987, armed with his initial personal computer, Wozniak utilized his two-year record and insights from the SM-0 algorithm to craft the SM-2 algorithm.
+Consequently, in 1987, armed with his initial personal computer, Wozniak utilized his two-year record and insights from the SM-0 algorithm to craft the SM-2 algorithm. Anki's built-in algorithm is a variation of SM-2.
 
 The details about SM-2:
 
