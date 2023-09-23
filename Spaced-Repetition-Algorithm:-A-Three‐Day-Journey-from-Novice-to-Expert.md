@@ -209,7 +209,7 @@ To make new cards learn from what happened with old cards, the OI matrix keeps c
 
 The reason for this is simple: if the learner can remember something after waiting X+Y days and get a good score, then the old OI value was probably too short. Why not make it longer?
 
-This naive idea allows SM-4 to be the first algorithm capable of making holistic adjustments based on the learner's experience. But it didn't work as well Woz had hoped, for the following reasons:
+This naive idea allows SM-4 to be the first algorithm capable of making holistic adjustments based on the learner's experience. But it didn't work as well as Woz had hoped, for the following reasons:
 
 1. Each review only changes one entry of the matrix, so it takes too long to improve the entire OI matrix.
 2. For longer review intervals, it takes a long time to gather enough data to fill the corresponding matrix entry.
