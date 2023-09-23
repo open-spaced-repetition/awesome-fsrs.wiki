@@ -105,7 +105,7 @@ Here are the details about his experiment:
 
 **Material**: Five pages of English-Polish vocabulary, each with 40 word pairs.
 
-**Initial learning**: Memorize all 5 pages of material. Look at the English word, recall the Polish translation, and then check whether the answer is correct. If the answer is correct, eliminate the word pair from this phase. If the answer if incorrect, try to recall it later. Kepp doing this until all the answers are correct.
+**Initial learning**: Memorize all 5 pages of material. Look at the English word, recall the Polish translation, and then check whether the answer is correct. If the answer is correct, eliminate the word pair from this phase. If the answer if incorrect, try to recall it later. Keep doing this until all the answers are correct.
 
 **Initial review**: A one-day interval was employed for the first review, based on Wozniak's previous review experience.
 
@@ -189,7 +189,7 @@ The SM-2 algorithm still relies on Wozniak's own experimental data, but two main
 | Why shouldn't we set a longer interval for material we forgot during a review? | The speed of forgetting doesn't slow down for that material; in other words, the forgetting curve doesn't get flatter. |
 | What shows that some material is harder to remember than others? | The pages with material that was forgotten had a higher chance of being forgotten again. |
 | What is the practical purpose of incorporating an "Ease Factor" and grades into the SM-2 algorithm? | This enables the algorithm to dynamically adjust future review intervals based on user performance. |
-| What are the advantages of breaking material down into smaller parts for review? | It lets the algorithm separate the easiy material from the harder material sooner. |
+| What are the advantages of breaking material down into smaller parts for review? | It lets the algorithm separate the easy material from the hard material sooner. |
 
 ### SM-4
 
@@ -224,7 +224,7 @@ To address these issues, the SM-5 algorithm was designed. But I won't go into de
 
 First discovered in 1885, the forgetting curve shows how we remember and forget. Fast-forward to 1985, when the first computer algorithm for spaced repetition aimed at finding the optimal review schedule was developed. This section has outlined the developmental progression of empirically based algorithms:
 
-- SM-0 gathered experimental data to determine the best review intervals for a given individual and a specific type of material  (Wozniak defined what "best" means here).
+- SM-0 gathered experimental data to determine the best review intervals for a given individual and a specific type of material (Wozniak defined what "best" means here).
 - SM-2 digitalized the algorithm for computer applications, introducing a more granular card level and incorporating adaptive ease factors and grades.
 - SM-4 further enhanced the adaptability of the algorithm for a diverse range of learners, introducing the Optimal Interval Matrix along with rules for adjusting the intervals.
 
@@ -341,7 +341,7 @@ Below are some empirical observations from Wozniak, corroborated by data from vo
 
 - Impact of stability: A higher $S$ results in a smaller $C_i$. This means that as memory becomes more stable, its subsequent stabilization becomes increasingly hard.
 - Impact of retrievability: A lower $R$ results in a larger $C_i$. This means that a successful recall at a low probability of recall leads to greater stability.
-- Impact of difficulty: A higher $D$ results in a smaller $C_i$. THis means that greater complexity of the material leads to a smaller increase in stability after each review.
+- Impact of difficulty: A higher $D$ results in a smaller $C_i$. This means that greater complexity of the material leads to a smaller increase in stability after each review.
 
 Due to the multifarious factors at play, $C_i$ is hard to calculate. SuperMemo employs a multi-dimensional matrix to represent $C_i$ as a multivariable function and adjusts the matrix values during the user's learning journey to approximate real-world data.
 
