@@ -51,9 +51,15 @@ So how should one optimize these review intervals for enhanced memory retention?
 
 Notice the varying lengths of the review intervals? Shorter intervals are used for unfamiliar content, while longer ones are employed for more familiar material, which scatters reviews over different timings in the future. This tactic, known as spaced repetition, augments the formation of long-term memories.
 
-But how effective is it? Let's examine some stats from medical students.
+But how effective is it? Here are some studies finding benefits to spaced repetition ([source](https://gwern.net/spaced-repetition#distributed)):
 
-![Medical Student Data](https://l-m-sherlock.github.io/thoughts-memo/%e6%8f%90%e9%ab%98%e6%95%88%e7%8e%87.jpg)
+- Rea & Modigliani 1985, [“The effect of expanded versus massed practice on the retention of multiplication facts and spelling lists”](https://github.com/doc/psychology/spaced-repetition/1985-rea.pdf):
+
+> A test immediately following the training showed superior performance for the distributed group (70% correct) compared to the massed group (53% correct). These results seem to show that the spacing effect applies to school-age children and to at least some types of materials that are typically taught in school.
+
+- Donovan & Radosevich 1999, [“A meta-analytic review of the distribution of practice effect: Now you see it, now you don’t”](https://gwern.net/doc/psychology/spaced-repetition/1999-donovan.pdf):
+
+> According to Donovan & Radosevich’s meta-analysis of spacing studies, the effect size for the spacing effect is d = 0.42. This means that the average person getting distributed training remembers better than about 67% of the people getting massed training. This effect size is nothing to sneeze at-in education research, effect sizes as low as d = 0.2 are considered “practically significant”, while effect sizes above d = 1 are rare.
 
 If spaced repetition is so effective, why hasn't it gained mass adoption?
 
