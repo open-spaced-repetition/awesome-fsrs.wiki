@@ -3,7 +3,7 @@ In spaced repetition, the purpose of a scheduling algorithm is to determine opti
 
 FSRS uses what's known as the "Three Components Model of Memory":
 
-**R**, or **R**etrievability, is the probability that a user will recall a particular card on a particular day, given that card's repetition history. It depends on how many days have passed since the last review and on memory **S**tability, **S**.
+**R** is **R**etrievability, the probability that a user will recall a particular card on a particular day, given that card's repetition history. It depends on how many days have passed since the last review and on memory **S**tability, **S**.
 
 **S** is memory **S**tability, it is defined as the amount of time, in days, during which R decreases from 100% to 90%. For example, S=365 means that an entire year will pass before the probability of recalling a particular card drops to 90%. Estimating S from the user's review history is a very difficult task, but FSRS can do it quite accurately.
 
