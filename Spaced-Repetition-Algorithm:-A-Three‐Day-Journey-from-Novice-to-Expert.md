@@ -51,7 +51,7 @@ Did you notice the varying lengths of the review intervals? Shorter intervals ar
 
 But how effective is it? Here are some studies that show the benefits of spaced repetition ([source](https://gwern.net/spaced-repetition#distributed)):
 
-- Rea & Modigliani 1985, [“The effect of expanded versus massed practice on the retention of multiplication facts and spelling lists”](https://github.com/doc/psychology/spaced-repetition/1985-rea.pdf):
+- Rea & Modigliani 1985, [“The effect of expanded versus massed practice on the retention of multiplication facts and spelling lists”](https://gwern.net/doc/psychology/spaced-repetition/1985-rea.pdf):
 
 > A test immediately following the training showed superior performance for the distributed group (70% correct) compared to the massed group (53% correct). These results seem to show that the spacing effect applies to school-age children and to at least some types of materials that are typically taught in school.
 
