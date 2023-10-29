@@ -325,7 +325,7 @@ $$
 R_n(t) = \exp\left[\cfrac{t\ln{0.9}}{S_n}\right]
 $$
 
-By transforming $S_n$ into the inter-review interval, this equation bridges the gap between spaced repetition algorithms and memory models:
+If $S_n$ is used as an interval between reviews, this equation can bridge the gap between spaced repetition algorithms and memory models:
 
 $$
 R_n(t) = \exp\left[\cfrac{t\ln{0.9}}{S_1\prod\limits_{i=2}^{n}C_i}\right]
