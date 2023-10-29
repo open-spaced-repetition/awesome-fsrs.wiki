@@ -57,7 +57,9 @@ But how effective is it? Here are some studies that show the benefits of spaced 
 
 - Donovan & Radosevich 1999, [“A meta-analytic review of the distribution of practice effect: Now you see it, now you don’t”](https://gwern.net/doc/psychology/spaced-repetition/1999-donovan.pdf):
 
-> According to Donovan & Radosevich’s meta-analysis of spacing studies, the effect size for the spacing effect is d = 0.42. This means that the average person getting distributed training remembers better than about 67% of the people getting massed training. This effect size is nothing to sneeze at-in education research, effect sizes as low as d = 0.2 are considered “practically significant”, while effect sizes above d = 1 are rare.
+> The overall mean weighted effect size was 0.46, with a 95% confidence interval that extended from 0.42 to 0.50. ...the 95% confidence interval for this effect size does not contain zero, indicating that spaced practice was significantly superior to massed practice in terms of task performance.
+
+In simple terms, it means that between 62% and 64% of people who use spaced repetition will get better results than people who use massed repetition. This effect isn't as big as some other studies report, but it's still significant, both in the statistical sense and in the practical sense.
 
 You might be thinking that if spaced repetition is so effective, why isn't it more popular?
 
