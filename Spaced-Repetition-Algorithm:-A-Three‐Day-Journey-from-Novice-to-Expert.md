@@ -1,21 +1,21 @@
 I am Jarrett Ye, the principal author of the papers *[A Stochastic Shortest Path Algorithm for Optimizing Spaced Repetition Scheduling](https://www.maimemo.com/paper/)* and *[Optimizing Spaced Repetition Schedule by Capturing the Dynamics of Memory](https://ieeexplore.ieee.org/document/10059206)*. I am currently working at MaiMemo Inc., where I am chiefly responsible for developing the spaced repetition algorithm within MaiMemo's language learning app. For a detailed account of my academic journey leading to the publication of these papers, please refer to [How did I publish a paper in ACMKDD as an undergraduate?](https://medium.com/@JarrettYe/how-did-i-publish-a-paper-in-acmkdd-as-an-undergraduate-c0199baddf31)
 
-This tutorial, "Spaced Repetition Algorithm: A Three-Day Journey from Novice to Expert," is adapted from the manuscript I initially prepared for internal presentations at MaiMemo. The objective is to elucidate what exactly spaced repetition algorithms are investigating and to inspire new researchers to contribute to this field and advance the progress of learning technology. Without further ado, let us embark on this intellectual journey.
+This tutorial, "Spaced Repetition Algorithm: A Three-Day Journey from Novice to Expert," is adapted from a preport I initially prepared for internal presentations at MaiMemo. The goal of this article is to explain how exactly spaced repetition algorithms work and to inspire new researchers to contribute to this field and advance the progress of learning technology. Without further ado, let us embark on this intellectual journey!
 
 ## Preface
 
 Since their school days, most students intuitively know the following two facts:
 
 1. Reviewing information multiple times helps us remember it better.
-2. Different memories fade at different rates, not all at once.
+2. Different memories fade at different rates, we don't forget everything all at once.
 
 These insights raise further questions:
 
-1. How much knowledge have we already forgotten?
+1. Can we estimate how much knowledge we have already forgotten?
 2. How quickly are we forgetting it?
 3. What is the best way to schedule reviews to minimize forgetting?
 
-In the past, very few people have measured these factors or used them to optimize their review schedules. The focus of spaced repetition algorithms is to understand and predict how we remember things and to schedule our reviews accordingly.
+In the past, very few people have tried to answer these questions. Developing spaced repetition algorithms requires finding the answers.
 
 In the next three days, we will delve into spaced repetition algorithms from three perspectives:
 
@@ -25,7 +25,7 @@ In the next three days, we will delve into spaced repetition algorithms from thr
 
 ## Day 1: Exploring Empirical Algorithms
 
-Today, we begin our journey by diving into the simplest yet impactful empirical algorithms. We'll uncover the details and the ideas that guide them. But first, let's trace the roots of a term that pervades this field — spaced repetition.
+Today, we begin our journey by diving into the simplest yet impactful empirical algorithms. We'll uncover the details and the ideas that guide them. But first, let's trace the roots of a term "spaced repetition".
 
 ### Spaced Repetition
 
@@ -33,7 +33,7 @@ For readers new to the subject of spaced repetition, let's learn about the conce
 
 ![image](https://github.com/open-spaced-repetition/fsrs4anki/assets/32575846/a10e912d-0795-4113-925e-ea48f8689c28)
 
-After we learn something, whether from a book or a class, we start to forget it. This happens gradually, just like the forgetting curve that slopes downward.
+After we learn something, whether from a book or via other means, we start to forget it. This happens gradually.
 
 The forgetting curve illustrates the way our memory retains knowledge. It exhibits a unique trajectory: in the absence of active review, memory decay is initially rapid and slows down over time.
 
@@ -41,13 +41,13 @@ How can we counteract this natural tendency to forget? Let's consider the effect
 
 ![image](https://github.com/open-spaced-repetition/fsrs4anki/assets/32575846/0bc2a613-73af-4f9a-b844-ab45018219a2)
 
-Introducing periodic reviews flattens the forgetting curve, indicating a slower memory decay over time. In other words, it slows down the rate at which we forget information.
+Periodically reviewing the material flattens the forgetting curve. In other words, it decreases the rate at which we forget information.
 
-Now, a question arises: How can these review intervals be optimized for efficient memory retention?
+Now, a question arises: how can these review intervals be optimized for efficient memory retention?
 
 ![image](https://github.com/open-spaced-repetition/fsrs4anki/assets/32575846/5364fbbd-e070-4cbe-95d8-f9dc2420f9a9)
 
-Did you notice the varying lengths of the review intervals? Shorter intervals are used for unfamiliar content, while longer ones are employed for more familiar material, which scatters reviews over different timings in the future. This tactic, known as spaced repetition, augments the formation of long-term memories.
+Did you notice that after each review, the interval that corresponds to a certain level of retention increases? Shorter intervals are better suited for unfamiliar content, while longer ones should be employed for more familiar material. This method, known as spaced repetition, augments the formation of long-term memories.
 
 But how effective is it? Here are some studies that show the benefits of spaced repetition ([source](https://gwern.net/spaced-repetition#distributed)):
 
@@ -61,25 +61,25 @@ But how effective is it? Here are some studies that show the benefits of spaced 
 
 In simple terms, it means that between 62% and 64% of people who use spaced repetition will get better results than people who use massed repetition. This effect isn't as big as some other studies report, but it's still significant, both in the statistical sense and in the practical sense.
 
-You might be thinking that if spaced repetition is so effective, why isn't it more popular?
+You might be thinking "If spaced repetition is so effective, why isn't it more popular?"
 
 ![Challenges](https://l-m-sherlock.github.io/thoughts-memo/%e5%a4%a7%e9%87%8f%e5%8d%a1%e7%89%87.jpg)
 
 The main obstacle is the overwhelming volume of knowledge that must be learned. Each piece of knowledge has its unique forgetting curve, which makes manual tracking and scheduling an impossible task.
 
-This introduces the role of spaced repetition algorithms: automating the tracking of memory states and arranging efficient review schedules.
+This is the role of spaced repetition algorithms: automating the tracking of memory states and finding efficient review schedules.
 
-By now, you should have a basic understanding of spaced repetition. But some questions likely still linger, such as the calculation of optimal review timing and best practices for efficient spaced repetition. These questions will be answered in the coming chapters.
+By now, you should have a basic understanding of spaced repetition. But some questions likely still linger, such as the calculation of optimal intervals and best practices for efficient spaced repetition. These questions will be answered in the upcoming chapters.
 
 #### Review Section
 
 | Question                                                     | Answer                                                       |
 | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| What aspect of memory does the forgetting curve capture?     | The curve describes how knowledge retention decays over time in our memory. |
-| How does memory retention decline in the absence of review? | It initially decreases rapidly and then slowly.          |
+| What aspect of memory does the forgetting curve capture?     | The curve describes how knowledge retention decays over time. |
+| How does memory retention decline in the absence of review? | Initially it declines rapidly and then slowly.          |
 | How does the forgetting curve change after a successful review? | The new curve is flatter, indicating a slower rate of forgetting. |
-| How does spaced repetition accommodate the content with different familiarity levels? | Shorter intervals are applied for unfamiliar content, while longer ones are set for familiar material. |
-| What is the role of algorithms in spaced repetition?      | They automate the tracking of memory states and the arrangement of efficient review schedules. |
+| How does spaced repetition accommodate different material? | Shorter intervals are used for unfamiliar material, while longer ones are used for familiar material. |
+| What is the role of algorithms in spaced repetition?      | They automate the tracking of memory states and the efficient scheduling of reviews. |
 
 ---
 
@@ -89,11 +89,11 @@ Having delved into the concept of spaced repetition, you may find yourself ponde
 
 What exactly defines these 'short' or 'long' intervals? Furthermore, how can one distinguish between material that is 'familiar' and that which is 'unfamiliar'?
 
-Intuitively, we know that the slower we forget the material, the more familiar it is, and so we can use longer intervals for more familiar material. But the less we want to forget, the shorter the interval should be. The shorter the interval, the higher the frequency of reviews.
+Intuitively, we know that the more familiar the material is, the slower we forget it, and so we can use longer intervals for more familiar material. But the less we want to forget, the shorter the interval should be. The shorter the interval, the higher the frequency of reviews.
 
-It seems that there's an inherent contradiction between the frequency of reviews and the rate of forgetting. On the one hand, we want to do more reviews to remember more. On the other hand, we don't need to review familiar material very often. How do we solve this dilemma?
+It seems that there's an inherent contradiction between the frequency of reviews and the rate of forgetting. On the one hand, we want to do more reviews to remember more. On the other hand, we don't need to review familiar material very often. How do we resolve this contradiction?
 
-Let's take a look at how the creator of the first computational spaced repetition algorithm set out on his journey in the exploration of memory.
+Let's take a look at how the creator of the first computerized spaced repetition algorithm set out on his journey in the exploration of memory.
 
 ### SM-0
 
@@ -103,7 +103,7 @@ In 1985, a young college student named Piotr Woźniak was struggling with the pr
 
 The above image shows a page from his vocabulary notebook, which contained 2,794 words spread across 79 pages. Each page had about 40 pairs of English-Polish words. Managing all those reviews was a headache for Wozniak. At first, he didn't have a systematic plan for reviewing the words; he just reviewed whatever he had time for. But he did something crucial: he kept track of when he reviewed and how many words he forgot, allowing him to measure his progress.
 
-He compiled a year's worth of review data and discovered that his rate of forgetting ranged between 40% and 60%. This was unacceptable to him. He needed a reasonable study schedule that would lower his forgetting rate without overwhelming him with reviews. To find an optimal review interval, he commenced his memory experiments.
+He compiled a year's worth of review data and discovered that his rate of forgetting ranged between 40% and 60%. This was unacceptable to him. He needed a reasonable study schedule that would lower his forgetting rate without overwhelming him with reviews. To find the optimal intervals for his reviews, he commenced his memory experiments.
 
 Wozniak wanted to find the longest possible time between reviews while keeping the forgetting rate under 5%.
 
@@ -132,14 +132,14 @@ During his experiments, he noticed that the subsequent optimal interval was appr
 - for i>4: I(i) = I(i-1) * 2
 - Words forgotten in the first four reviews were moved to a new page and cycled back into repetition along with new materials.
 
-Here, $I(i)$ denotes the interval employed for the $i^{th}$ review. The interval for the fifth repetition was set to be twice that of the preceding one, a decision grounded in intuitive assumptions. Over the two years of utilizing the SM-0 algorithm, Wozniak collected sufficient data to confirm the plausibility and accuracy of this hypothesis.
+Here, $I(i)$ denotes the interval employed for the $i^{th}$ review. The interval for the fifth repetition was set to be twice that of the preceding one, a decision grounded in intuitive assumptions. Over the two years of utilizing the SM-0 algorithm, Wozniak collected sufficient data to confirm the plausibility of this hypothesis.
 
 The goal of the SM-0 algorithm was clear: to extend the review interval as much as possible while minimizing the rate of memory decay. Its limitations were evident as well, namely its inability to track memory retention at a granular level.
 
 Nonetheless, the effectiveness of the SM-0 algorithm was evident. With the acquisition of his first computer in 1986, Wozniak simulated the model and drew two key conclusions:
 
 - Over time, the total amount of knowledge increased instead of decreasing
-- In the long run, the knowledge acquisition rate remained almost unchanged
+- In the long run, the knowledge acquisition rate remained relatively constant
 
 These insights proved that the algorithm can achieve a compromise between memory retention and the frequency of review. Wozniak realized that spaced repetition didn't have to drown learners in an endless sea of reviews. This realization inspired him to continue refining spaced repetition algorithms.
 
@@ -148,7 +148,7 @@ These insights proved that the algorithm can achieve a compromise between memory
 | Questions                                                    | Answers                                                      |
 | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | Which two factors did Wozniak consider for determining optimal review intervals? | Interval length and the rate of memory decay, associated with memory retention. |
-| Why did Wozniak use new materials each time he sought to establish a new review interval in his experiments? | To ensure uniformity in the intervals of prior reviews, thus controlling for variables. |
+| Why did Wozniak use new materials each time he sought to establish a new review interval in his experiments? | To ensure uniformity in the intervals of prior reviews. |
 | What is the primary limitation of the SM-0 Algorithm?        | It uses a page of notes as the unit for review, making it unsuitable for tracking memory retention at a more granular level. |
 
 ### SM-2
@@ -159,9 +159,7 @@ Though the SM-0 algorithm proved to be beneficial to Wozniak's learning, several
   
 2. New note pages composed of forgotten words have a higher chance of being forgotten even when the review schedule is the same.
 
-The first observation made him realize that reviewing doesn't always make him more familiar with the material, and the speed of forgetting doesn't slow down. If he keeps reviewing these words with longer gaps like the rest on the same note page, it won't work well.
-
-The second observation made him realize that not all material is equally hard. Materials with different difficulty levels should have different review intervals.
+These observations made him realize that not all material is equally hard. Materials with different difficulty levels should have different review intervals.
 
 Consequently, in 1987, after getting his first computer, Wozniak utilized his two-year record and insights from the SM-0 algorithm to develop the SM-2 algorithm. Anki's built-in algorithm is a variation of the SM-2 algorithm.
 
@@ -179,14 +177,17 @@ The details about SM-2:
 
   - If the learner forgets, the interval for the question-answer pair will be reset to $I(1)$ with the same EF.
   
+It's worth mentioning that Anki's algorithm isn't quite the same, and has some modifications.
 
 The SM-2 algorithm adds the review feedback to how often you review the question-answer pairs. The lower the EF, the smaller the interval multiplier factor; in other words, the slower the intervals grow.
 
-The SM-2 algorithm was still based on Wozniak's experimental data, but it has two main strengths that make it a popular spaced repetition algorithm even today:
+The SM-2 algorithm has three main strengths that make it a popular spaced repetition algorithm even today:
 
-1. It breaks the material down into small question-answer pairs. This lets the review schedule be super specific to each pair and separates the review schedules of hard and easy material sooner.
+1. It breaks the material down into small question-answer pairs. This makes it possible to create individual schedules for every single piece of material.
   
-2. It uses an "Ease Factor" and grades. So, the algorithm can modify the learner's future reviews based on how well the learner remembers the material.
+2. It uses an "Ease Factor" and grades. This allows the algorithm to separate easy and difficult material and schedule them differently.
+
+3. It's relatively simple and computationally inexpensive, making it easy to implement on any device.
 
 #### Review Section
 
@@ -194,27 +195,27 @@ The SM-2 algorithm was still based on Wozniak's experimental data, but it has tw
 | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | Why shouldn't we set a longer interval for material we forgot during a review? | The speed of forgetting doesn't slow down for that material; in other words, the forgetting curve doesn't get flatter. |
 | What shows that some material is harder to remember than others? | The pages with material that was forgotten had a higher chance of being forgotten again. |
-| What is the practical purpose of incorporating an "Ease Factor" and grades into the SM-2 algorithm? | This enables the algorithm to dynamically adjust future review intervals based on user performance. |
-| What are the advantages of breaking material down into smaller parts for review? | It lets the algorithm separate the easy material from the hard material sooner. |
+| What is the practical purpose of incorporating an "Ease Factor" and grades into the SM-2 algorithm? | This enables the algorithm to adjust future review intervals based on user performance, separating easy and difficult material. |
+| What are the advantages of breaking material down into smaller parts? | It allows the algorithm to find the right schedule for each individual piece of information. |
 
 ### SM-4
 
-The primary objective of SM-4 is to improve the adaptability of its predecessor, the SM-2 algorithm. Although SM-2 can fine-tune the review schedules for individual flashcards based on ease factors and grades, these adjustments are made in isolation, without regard to prior changes made to other cards. 
+The primary objective of SM-4 is to improve the adaptability of its predecessor, the SM-2 algorithm. Although SM-2 can fine-tune the review schedules for individual flashcards based on ease factors and grades, these adjustments are made in isolation, without regard to the overall learning process. 
 
-In other words, SM-2 treats each flashcard as an independent entity, remaining uninformed about the user's overall learning process. To overcome this, SM-4 introduces an Optimal Interval (OI) Matrix, replacing the existing formulas used for interval calculations:
+In other words, SM-2 treats each flashcard as an independent entity. To overcome this, SM-4 introduces an Optimal Interval (OI) Matrix, replacing the existing formulas used for interval calculations:
 
 ![](https://supermemo.guru/images/thumb/0/0c/Matrix_of_optimum_intervals_in_SuperMemo_5.jpg/746px-Matrix_of_optimum_intervals_in_SuperMemo_5.jpg)
 
 In the Optimal Interval (OI) matrix, the rows depict how easy the material is and the columns depict how many times you've seen it. Initially, the entries in the matrix are filled using the SM-2 formulas that decide how long to wait before reviewing a card again.
 
-To allow new cards to benefit from the adjustment experience with old cards, the OI matrix is continuously updated during the reviews. The main idea is that if the OI matrix says to wait X days and the learner actually waits X+Y days and still remembers with a high grade, then the OI value should be changed to something between X and X+Y.
+To allow new cards to benefit from the adjustment of the old cards, the OI matrix is continuously updated during the reviews. The main idea is that if the OI matrix says to wait X days and the learner actually waits X+Y days and still remembers with a high grade, then the OI value should be changed to something between X and X+Y.
 
 The reason for this is simple: if the learner can remember something after waiting X+Y days and get a good score, then the old OI value was probably too short. Let's make it longer!
 
-This simple idea allowed SM-4 to become the first algorithm capable of making adjustments based on the learner's experience. But it didn't work as well as Wozniak had hoped, for the following reasons:
+This idea allowed SM-4 to become the first algorithm capable of making adjustments to a card's schedule based on information from other similar cards. But it didn't work as well as Wozniak had hoped, for the following reasons:
 
-1. Each review only changes one entry of the matrix, so it takes too long to improve the entire OI matrix.
-2. For longer review intervals, gathering enough data to fill the corresponding matrix entry takes a long time.
+1. Each review only changes one entry of the matrix, so it takes a lot of time to improve the entire OI matrix.
+2. For longer review intervals (many years or even decades), gathering enough data to fill the corresponding matrix entry takes too long.
 
 To address these issues, the SM-5 algorithm was designed. But I won't go into details here because of space limits.
 
@@ -254,9 +255,7 @@ Let's revisit the forgetting curve for a moment:
 
 Firstly, **memory retention (recall probability)** emerges as a pivotal variable in characterizing the state of one's memory. In our everyday life, forgetting often manifests as a stochastic phenomenon. No one can unequivocally assert that a word memorized today will be recalled ten days later or forgotten twenty days later.
 
-Is recall probability sufficient to describe the state of memory? Imagine drawing a horizontal line through the forgetting curves above; each curve will be intersected by the horizontal line at a point with the same probability of recall, yet the curves are different.
-
-Relying solely on recall probability does not allow us to distinguish the **rate of forgetting** associated with different materials. However, this rate should certainly be factored into the description of memory states.
+Is recall probability sufficient to describe the state of memory? Imagine drawing a horizontal line through the forgetting curves above; each curve will be intersected by the horizontal line at a point with the same probability of recall, yet the curves are different. The **rate of forgetting** should certainly be factored into the description of memory states.
 
 To address this problem, we must delve into the mathematical properties of the forgetting curve — a task that requires a large amount of data for plotting the curve. The data in this tutorial is sourced from an [open dataset](https://doi.org/10.7910/DVN/VAGUL0) created by the language learning application MaiMemo.
 
@@ -274,7 +273,7 @@ $$
 
 In this equation, $R$ denotes the **probability of recall**, $S$ denotes the **memory stability (or memory strength)**, and $t$ denotes the time elapsed since the last review.
 
-The relationship between $S$ and the shape of the forgetting curve is displayed in the following figure:
+The relationship between $S$ and the shape of the forgetting curve can be seen in the following figure:
 
 ![](https://l-m-sherlock.github.io/thoughts-memo/three_forgetting_curves.png)
 
@@ -304,11 +303,11 @@ After including the difficulty of the material, we have a three-component model 
 
 | Question                                                     | Answer                                                       |
 | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| Why can't a single variable of memory strength adequately describe the state of memory? | A single variable is insufficient because the forgetting curve encompasses both retention levels and the rate of forgetting. |
-| What variable measures the degree of memory retention?       | Recall probability                                           |
-| Which function can approximate the forgetting curve?         | Exponential function                                         |
-| What variable measures the speed of forgetting?              | Decay constant                                               |
-| What is the definition of memory stability?       | The time required for the recall probability to decline from 100% to a predetermined percentage, often 90%. |
+| Why can't a single variable of memory strength adequately describe the state of memory? | A single variable is insufficient because the forgetting curve encompasses both the retention level and the rate of forgetting. |
+| What variable measures the degree of memory retention?       | Recall probability.                                           |
+| Which function can approximate the forgetting curve?         | Exponential function.                                         |
+| What variable measures the speed of forgetting?              | Decay constant.                                               |
+| What is the definition of memory stability?       | The time required for the recall probability to decline from 100% to a predetermined percentage, usually 90%. |
 
 ### The Three-Component Model of Memory
 
@@ -318,9 +317,9 @@ Let us delve into the terms:
 - Retrievability (probability of recall): The probability of recalling a specific memory at a given moment.
 - Difficulty: The inherent complexity associated with a particular memory.
 
-The difference between retrievability and retention is that the former refers to the probability of recalling a particular memory, whereas the latter refers to the average recall probability for a population of memories.
+The difference between retrievability and retention is that the former refers to the probability of recalling a particular memory, whereas the latter refers to the average recall probability for a population of memories. This terminology is not universally adopted by all researchers, but I will use it in this article.
 
-With the above terms, one can define the retrievability of any given memory at time $t$ following $n$ successful recall:
+One can define the retrievability of any given memory at time $t$ following $n$ successful recall:
 
 $$
 R_n(t) = \exp\left[\cfrac{t\ln{0.9}}{S_n}\right]
@@ -329,21 +328,21 @@ $$
 By transforming $S_n$ into the inter-review interval, this equation bridges the gap between spaced repetition algorithms and memory models:
 
 $$
-R_n(t) = \exp\left[\cfrac{t\ln{0.9}}{I_1\prod\limits_{i=2}^{n}C_i}\right]
+R_n(t) = \exp\left[\cfrac{t\ln{0.9}}{S_1\prod\limits_{i=2}^{n}C_i}\right]
 $$
 
 Where:
 
-- $I_1$ denotes the interval before the first review.
-- $C_i$ represents the ratio between the $i$-th review interval and the preceding $i-1$-th review interval.
+- $S_1$ denotes the initial stability (after the first review).
+- $C_i$ represents the ratio of the $i$-th value of stability and the preceding $i-1$-th value.
 
-The objective of spaced repetition algorithms is to accurately compute $I_1$ and $C_i$, thereby determining the stability of memory across different students, materials, and review schedules.
+The objective of spaced repetition algorithms is to accurately compute $S_1$ and $C_i$, thereby determining the stability of memory across different students, materials, and review schedules.
 
-To recap, both SM-0 and SM-2 algorithms have an $I_i$ of one day. In SM-0, $C_i$ is a predetermined constant, whereas, in SM-2, $C_i$ is a variable Ease Factor (EF) that adjusts in response to the ratings given to the card during each review.
+In SM-0, $C_i$ is a predetermined constant, whereas, in SM-2, $C_i$ is a variable Ease Factor (EF) that adjusts in response to the ratings given to the card during each review.
 
 A question to ponder is: what is the relationship between $C_i$ and the three components of memory?
 
-Below are some empirical observations from Wozniak, corroborated by data from vocabulary learning platforms like MaiMemo:
+Below are some empirical observations from Wozniak, corroborated by data from language learning platforms like MaiMemo:
 
 - Impact of stability: A higher $S$ results in a smaller $C_i$. This means that as memory becomes more stable, its subsequent stabilization becomes increasingly hard.
 - Impact of retrievability: A lower $R$ results in a larger $C_i$. This means that a successful recall at a low probability of recall leads to a greater increase in stability.
@@ -359,10 +358,10 @@ Let us now delve into a more detailed discussion of stability increase.
 
 | Question                                                     | Answer                                                       |
 | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| Which variables are encapsulated in the three-component model of memory? | Memory stability, memory retrievability, and memory difficulty. |
+| Which variables are encapsulated in the three-component model of memory? | Memory stability, memory retrievability, and memory complexity. |
 | What differentiates retrievability from retention rate? | The former pertains to individual memories, whereas the latter refers to large populations of memories. |
-| What two values connect the three-component model of memory and spaced repetition algorithms? | The initial review interval $I_1$ and the ratio $C_i$ between successive intervals. |
-| What is $C_i$ called?                       | Stability increase                                           |
+| What two values connect the three-component model of memory and spaced repetition algorithms? | The initial stability $S_1$ and the ratio $C_i$ of successive stabilities. |
+| What is $C_i$ called?                       | Stability increase.                                           |
 
 ### Memory Stability Increase 
 
@@ -394,10 +393,6 @@ Upon taking the logarithm of retrievability (X-axis), the following curve is obt
 
 Surprisingly, SInc may fall below 1 when R is 100%. Molecular-level research suggests that memory instability increases during review. This once again proves that reviewing material too often is not beneficial to the learner.
 
-#### Conclusions drawn from the above functions
-
-Based on the above observations, we can deduce more interesting conclusions through combinations, changing perspectives, etc.
-
 ##### Linear increase in the value of SInc over time
 
 ![Dynamic Image Cover](https://supermemo.guru/images/d/d0/SInc-vs-time.gif)
@@ -406,7 +401,7 @@ As time (t) increases, retrievability (R) decreases exponentially, while Stabili
 
 ##### Expected increase in memory stability
 
-There are several criteria for the optimization of learning. One can target specific retention rates or aim to maximize memory stability. In either case, comprehending the expected stability increase proves advantageous. 
+There are several criteria for the optimization of learning. One can target specific retention rates or aim to maximize memory stability. In either case, understanding the expected stability increase proves advantageous. 
 
 We define the expected stability increase as:
 
@@ -424,14 +419,16 @@ It's crucial to note that the maximum expected stability increase does not neces
 
 | Question                                                     | Answer                  |
 | ------------------------------------------------------------ | ----------------------- |
-| What mathematical function describes the relationship between stability increase and memory stability? | Negative power function |
-| What mathematical function describes the relationship between stability increase and memory retrievability? | Exponential function    |
+| What mathematical function describes the relationship between stability increase and memory stability? | Negative power function. |
+| What mathematical function describes the relationship between stability increase and memory retrievability? | Exponential function.    |
 
 ### Memory Complexity
 
 Memory stability also depends on the quality of memory, termed here as memory complexity. For efficient review sessions, knowledge associations must be simple, even if the knowledge itself is complex. Flashcards can encapsulate complex knowledge architectures, yet individual flashcards should be atomic.
 
-In 2005, Wozniak formulated an equation to describe the review of composite memories. He observed that the stability of a composite memory behaves similarly to resistance in a circuit. (*Note: Composite is used instead of complex to emphasize its composed nature of simpler elements.)
+In 2005, Wozniak formulated an equation to describe the review of composite memories. He observed that the stability of a composite* memory behaves similarly to resistance in a circuit.
+
+*Note: Composite is used instead of complex to emphasize that it is composed of simpler elements)
 
 ![Image](https://supermemo.guru/images/thumb/f/f5/Memory_complexity.png/450px-Memory_complexity.png)
 
@@ -440,13 +437,13 @@ Composite knowledge yields two primary conclusions:
 - Additional information fragments lead to interference. In other words, sub-memory A destabilizes sub-memory B, and vice versa.
 - Uniformly stimulating the sub-components of the memory during review is very difficult.
 
-Suppose we have a composite flashcard that requires the memorization of two fill-in-the-blank fields. Assume both blanks are equally challenging to remember. Hence, the retrievability of the composite memory is the product of the retrievabilities of its sub-memories.
+Suppose we have a composite flashcard that requires the memorization of two fill-in-the-blank fields. Assume both blanks are equally challenging to remember. Hence, the retrievability of the composite memory is the product of the retrievabilities of its sub-memories:
 
 $$
 R = R_a \times R_b
 $$
 
-Plugging this into the decay curve equation, we get
+Plugging this into the forgetting curve equation, we get:
 
 $$
 R = e^{ \frac{t \ln 0.9}{S_a}} \times e^{ \frac{t \ln 0.9}{S_b}} = e^{ \frac{t \ln 0.9}{S}}
@@ -458,7 +455,7 @@ $$
 \frac{t \ln 0.9}{S} = \frac{t \ln 0.9}{S_a} + \frac{t \ln 0.9}{S_b}
 $$
 
-Leading to,
+Leading to:
 
 $$
 S = \frac{S_a \times S_b}{S_a + S_b}
@@ -524,11 +521,12 @@ Now that we have the data, how can we use it? Reviewing the three-component memo
 
 The three letters in the DSR model correspond to difficulty, stability, and retrievability. Retrievability reflects the probability of recalling a memory at a certain moment. In probabilistic terms, a memory event is a single random experiment with only two possible outcomes, and its success probability equals retrievability.
 
-Therefore, the most straightforward method to measure retrievability is to perform countless independent experiments on the same memory and then count the frequency of successful recall. However, this method is infeasible in practice because experimenting with memory will change its state, we cannot act as an observer and measure memory without affecting it. (Note: At the current level of neuroscience, it is impossible to measure the memory states at the neural level, so this approach is also unavailable.)
+Therefore, the most straightforward method to measure retrievability is to perform countless independent experiments on the same memory and then count the frequency of successful recall. However, this method is infeasible in practice because experimenting with memory will change its state, we cannot act as an observer and measure memory without affecting it.
+Note: At the current level of neuroscience, it is impossible to measure the memory states at the neural level, so this approach is also unavailable.
 
 So, are we out of options? Currently, there are two compromise measurement methods: (1) Ignore the differences in the learning material: Both SuperMemo and Anki use this approach; (2) Ignore the differences between learners: MaiMemo uses this approach.
 
-Ignoring the differences in the learning material means that when measuring retrievability, we collect data with the same attributes from the same user, except for the content that the user is learning. While we can't perform multiple independent experiments on one learner and one material, we can do so with one learner and multiple materials. On the other hand, ignoring the differences between learners involves collecting data from multiple learners who are studying the same material.
+Ignoring the differences in the learning material means that when measuring retrievability, we collect data with the same attributes from the same user, except for the content that the user is learning. While we can't perform multiple independent experiments on one learner and one material, we can do so with one learner and multiple materials (such as flashcards). On the other hand, ignoring the differences between learners involves collecting data from multiple learners who are studying the same material.
 
 Considering that the amount of data in MaiMemo is sufficient, this section will only introduce the measurement method that ignores learner differences. After ignoring them, we can obtain a new group of memory events:
 
