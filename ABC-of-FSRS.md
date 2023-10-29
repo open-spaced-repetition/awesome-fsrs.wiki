@@ -9,6 +9,8 @@ FSRS uses what's known as the "Three Components Model of Memory":
 
 **D** is **D**ifficulty. Unlike the two previous components, it doesn't have a rigorous definition. Loosely speaking, difficulty is a number that determines how much S increases after a review. The higher the difficulty, the smaller the increase in S, and the slower the card's intervals grow.
 
+In FSRS, the combination of these three values is called "memory state". Every time the user reviews the card, their memory state changes, unless it was a same-day review (FSRS only takes into account one review per day). Each card has its own respective DSR values, in other words, each card has its own memory state.
+
 FSRS analyzes the user's review history and determines the optimal parameters that provide the best fit. If you are interested in the details, please read the following wiki entries: [The Algorithm](https://github.com/open-spaced-repetition/fsrs4anki/wiki/The-Algorithm) and [The mechanism of optimization](https://github.com/open-spaced-repetition/fsrs4anki/wiki/The-mechanism-of-optimization).
 
 Users don't have to tweak parameters manually, what they need to do instead is choose the value of their desired retention. Values between 70% and 97% are considered reasonable. In other words, with FSRS, users can target a specific value of retention, allowing them to balance how much they remember and how many reviews they have to do (higher retention leads to more reviews per day).
