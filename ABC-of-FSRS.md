@@ -1,4 +1,5 @@
 FSRS is a scheduling algorithm based on machine learning and universal long-term memory formulas. It is more flexible and accurate than Anki's default algorithm.
+
 In spaced repetition, the purpose of a scheduling algorithm is to determine optimal intervals between reviews. But what makes an interval "optimal"? In FSRS, an interval is considered optimal if it corresponds to a specific probability of recalling a card. For example, if you want to be 90% sure that you will successfully recall this card next time you see it, an interval that ensures that the probability of recall is 90% is optimal.
 
 FSRS uses what's known as the "Three Components Model of Memory":
