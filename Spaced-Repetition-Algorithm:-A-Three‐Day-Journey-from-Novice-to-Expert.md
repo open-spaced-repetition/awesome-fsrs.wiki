@@ -328,17 +328,17 @@ $$
 If $S_n$ is used as an interval between reviews, this equation can bridge the gap between spaced repetition algorithms and memory models:
 
 $$
-R_n(t) = \exp\left[\cfrac{t\ln{0.9}}{S_1\prod\limits_{i=2}^{n}C_i}\right]
+R_n(t) = \exp\left[\cfrac{t\ln{0.9}}{I_1\prod\limits_{i=2}^{n}C_i}\right]
 $$
 
 Where:
 
-- $S_1$ denotes the initial stability (after the first review).
+- $I_1$ denotes the initial interval after the first review.
 - $C_i$ represents the ratio of the $i$-th value of stability and the preceding $i-1$-th value.
 
-The objective of spaced repetition algorithms is to accurately compute $S_1$ and $C_i$, thereby determining the stability of memory across different students, materials, and review schedules.
+The objective of spaced repetition algorithms is to accurately compute $I_1$ and $C_i$, thereby determining the stability of memory across different students, materials, and review schedules.
 
-In SM-0, $C_i$ is a predetermined constant, whereas, in SM-2, $C_i$ is a variable Ease Factor (EF) that adjusts in response to the ratings given to the card during each review.
+In both SM-0 and SM-2 algorithms, $I_1$ is equal to one day.In SM-0, $C_i$ is a predetermined constant, whereas in SM-2, $C_i$ is a variable Ease Factor (EF) that adjusts in response to the ratings given to the card during each review.
 
 A question to ponder is: what is the relationship between $C_i$ and the three components of memory?
 
