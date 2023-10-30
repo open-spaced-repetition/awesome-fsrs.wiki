@@ -350,7 +350,7 @@ Below are some empirical observations from Wozniak, corroborated by data from la
 
 Due to the involvement of multiple factors, $C_i$ is hard to calculate. SuperMemo employs a multi-dimensional matrix to represent $C_i$ as a multivariable function and adjusts the matrix values during the user's learning journey to approximate real-world data.
 
-For the sake of subsequent discourse, we shall adopt SM-17's terminology for $C_i$: stability increase (SInc). The term implies that $C_i$ represents the _relative_ increase in memory stability before and after review.
+In the equations above, $C_i$ denotes the ratio of subsequent intervals. In the algorithm itself, $C_i$ is an increase in stability. To disambiguate, we shall adopt SuperMemo terminology: stability increase (SInc). It represents the _relative_ increase in memory stability before and after review.
 
 Let us now delve into a more detailed discussion of stability increase.
 
