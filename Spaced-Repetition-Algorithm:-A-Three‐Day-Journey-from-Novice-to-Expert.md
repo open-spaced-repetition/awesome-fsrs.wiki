@@ -334,7 +334,7 @@ $$
 Where:
 
 - $I_1$ denotes the initial interval after the first review.
-- $C_i$ represents the ratio of the $i$-th value of stability and the preceding $i-1$-th value.
+- $C_i$ represents the ratio of the $i$-th interval and the preceding $i-1$-th interval.
 
 The objective of spaced repetition algorithms is to accurately compute $I_1$ and $C_i$, thereby determining the stability of memory across different students, materials, and review schedules.
 
@@ -360,7 +360,7 @@ Let us now delve into a more detailed discussion of stability increase.
 | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | Which variables are encapsulated in the three-component model of memory? | Memory stability, memory retrievability, and memory complexity. |
 | What differentiates retrievability from retention rate? | The former pertains to individual memories, whereas the latter refers to large populations of memories. |
-| What two values connect the three-component model of memory and spaced repetition algorithms? | The initial stability $S_1$ and the ratio $C_i$ of successive stabilities. |
+| What two values connect the three-component model of memory and spaced repetition algorithms? | The initial interval $I_1$ and the ratio $C_i$ of successive intervals. |
 | What is $C_i$ called?                       | Stability increase.                                           |
 
 ### Memory Stability Increase 
