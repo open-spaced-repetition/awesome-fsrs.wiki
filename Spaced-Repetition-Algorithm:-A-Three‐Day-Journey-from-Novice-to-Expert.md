@@ -287,7 +287,8 @@ The equation yields the following observations:
   
 2. As $t$ approaches infinity, $R$ approaches zero, meaning that if you never review something, you will eventually forget it.
 
-3. The first derivative of the negative exponential function is decreasing (i.e., the second derivative is negative). This is consistent with the empirical observation that forgetting is fast initially and slows down subsequently.
+3. The first derivative of the negative exponential function is negative and its absolute value is decreasing (i.e., the second derivative is positive). This is consistent with the empirical observation that forgetting is fast initially and slows down subsequently.
+
 
 Thus, we have defined two components of memory, but something seems to be missing.
 
