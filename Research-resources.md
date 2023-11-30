@@ -30,6 +30,10 @@ https://github.com/open-spaced-repetition/short-term-memory-research
 
 https://github.com/open-spaced-repetition/heterogeneous-memory-research
 
+# Ebisu
+
+https://github.com/fasiha/ebisu
+
 ## MaiMemo
 
 https://github.com/maimemo/SSP-MMC
