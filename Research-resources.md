@@ -24,6 +24,12 @@ https://www.dropbox.com/sh/epx7hzezh1ok6qe/AAAh6rUIVvyt7TRmlyxuaOUMa/data
 
 # Code
 
+## FSRS
+
+https://github.com/open-spaced-repetition/short-term-memory-research
+
+https://github.com/open-spaced-repetition/heterogeneous-memory-research
+
 ## MaiMemo
 
 https://github.com/maimemo/SSP-MMC
