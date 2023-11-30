@@ -30,7 +30,7 @@ https://github.com/open-spaced-repetition/short-term-memory-research
 
 https://github.com/open-spaced-repetition/heterogeneous-memory-research
 
-# Ebisu
+## Ebisu
 
 https://github.com/fasiha/ebisu
 
