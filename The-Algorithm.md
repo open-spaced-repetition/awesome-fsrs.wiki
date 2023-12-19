@@ -13,6 +13,28 @@ The FSRS (Free Spaced Repetition Scheduler) algorithm is based on a variant of t
   - $3$: `good`
   - $4$: `easy`
 
+# FSRS-4.5
+
+The formula of forgetting curve is changed in this update.
+
+The retrievability after $t$ days since the last review:
+
+$$R(t,S) = \left(1 + FACTOR \cdot \cfrac{t}{S}\right)^{DECAY},$$
+
+where $R(t,S)=0.9$ when $t=S$.
+
+The next interval can be calculated by solving for t in the above equation after putting the request retention in place of R:
+
+$$I(r,S) = \cfrac{S}{FACTOR} \cdot \left(r^\cfrac{1}{DECAY} - 1\right),$$
+
+where $I(r,S)=S$ when $r=0.9$.
+
+In FSRS v4, $DECAY=-1$ and $FACTOR=\cfrac{1}{9}$
+
+In FSRS-4.5, $DECAY=-0.5$ and $FACTOR=\cfrac{19}{81}$
+
+The new forgetting curve drops sharply before $S$ and flatly after $S$.
+
 # FSRS v4
 
 ## Default Parameters
