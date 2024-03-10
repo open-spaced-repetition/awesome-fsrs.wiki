@@ -28,7 +28,7 @@ Bin 1 average (real) = mean([0, 1, 1, 1, 1, 1, 1]) = 0.86
 
 6) Repeat steps 1-5 for each bin. The choice of the number of bins is arbitrary. The number of reviews in each bin will be used for weighting.
 
-7) Calculate the final value using the following formula: $\sqrt{a/b}$
+7) Calculate the final value using the following formula: $\sqrt{\frac{a}{b}}$
 
 
 ## How it could be cheated
