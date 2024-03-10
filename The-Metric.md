@@ -37,9 +37,9 @@ If an algorithm always outputs a constant that is precisely equal to the average
 
 The first image is a calibration graph of an algorithm that doesn't cheat. The second image is a calibration graph of a cheating algorithm.
 
-![image](https://github.com/open-spaced-repetition/fsrs4anki/assets/83031600/d670b054-ab2a-4207-8bd5-d4a1bd1a48e1)
+![image](https://github.com/open-spaced-repetition/fsrs4anki/assets/83031600/2ebaa668-0d68-4395-a9d8-264ea1a13db2)
 
-![image](https://github.com/open-spaced-repetition/fsrs4anki/assets/83031600/a7c6ad47-3b1e-4bb9-9f65-f0877c082d62)
+![image](https://github.com/open-spaced-repetition/fsrs4anki/assets/83031600/47f7ef52-9da9-41f8-80aa-083000da5fe2)
 
 
 ## New definition
