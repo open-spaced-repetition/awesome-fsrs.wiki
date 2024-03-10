@@ -32,7 +32,7 @@ Bin 1 average (real) = mean([0, 1, 1, 1, 1, 1, 1]) = 0.86
 
 $$RMSE=\sqrt\frac{\sum\limits_{i=1}^{n} w\_{i} \cdot (\overline{R}\_{i}^{predicted}-\overline{R}\_{i}^{measured})^2}{\sum\limits_{i=1}^{n} w\_{i}}$$
 
-where $\overline{R}^{predicted}$ is the average of predicted probabilities, w is the number of reviews within a bin and n is the number of bins.
+where $\overline{R}^{predicted}$ is the average of predicted probabilities within a given bin, $\overline{R}^{measured}$ is the average of real review outcomes within a given bin, w is the number of reviews within a given bin, and n is the number of bins.
 
 
 ## How it could be cheated
