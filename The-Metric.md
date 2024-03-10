@@ -49,5 +49,7 @@ The main difference is the binning method. Instead of grouping the predictions a
 Below is pseudocode for rounding functions:
 
 `delta_t = round(2.48 * power(2.57, floor(log(x)/log(2.57))), 2))`
+
 `n_reviews = round(1.52 * power(1.58, floor(log(x)/log(1.58))), 0))`
+
 `n_lapses = round(1.4 * power(1.48, floor(log(x)/log(1.48))), 0) if x != 0 else 0)`
