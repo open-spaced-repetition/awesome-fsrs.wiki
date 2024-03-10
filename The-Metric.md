@@ -6,29 +6,29 @@ In our recent algorithm comparison experiment, we found that the RMSE (bins) met
 
 ## Old definition
 
-​1​​)​ ​Group all predicted values of R into bins. For example, between 1.0 and 0.95, between 0.95 and 0.90, etc.
+​1​​. ​Group all predicted values of R into bins. For example, between 1.0 and 0.95, between 0.95 and 0.90, etc.
 
 In the following example, let's group together all predictions between 0.8 and 0.9:
 
 Bin 1 (predictions): [0.81, 0.85, 0.87, 0.87, 0.89]
 
-2) For each bin, record the real outcome of a review, either 1 or 0. Again = 0. Hard/Good/Easy = 1.
+2. For each bin, record the real outcome of a review, either 1 or 0. Again = 0. Hard/Good/Easy = 1.
 
 Bin 1 (real): [0, 1, 1, 1, 1, 1, 1]
 
-3) Calculate the average of all predictions within a bin.
+3. Calculate the average of all predictions within a bin.
 
 Bin 1 average (predictions) = mean([0.81, 0.85, 0.87, 0.87, 0.89]) = 0.86
 
-4) Calculate the average of all real outcomes.
+4. Calculate the average of all real outcomes.
 
 Bin 1 average (real) = mean([0, 1, 1, 1, 1, 1, 1]) = 0.86
 
-5) Calculate the squared difference between the average of predictions and the average of real review outcomes.
+5. Calculate the squared difference between the average of predictions and the average of real review outcomes.
 
-6) Repeat steps 1-5 for each bin. The choice of the number of bins is arbitrary. The number of reviews in each bin will be used for weighting.
+6. Repeat steps 1-5 for each bin. The choice of the number of bins is arbitrary. The number of reviews in each bin will be used for weighting.
 
-7) Calculate the final value using the following formula: 
+7. Calculate the final value using the following formula: 
 
 $$RMSE=\sqrt\frac{\sum\limits_{i=1}^{n} w \cdot (\overline{R}\_{predicted}-\overline{R}\_{measured})^2}{\sum\limits_{i=1}^{n} w}$$
 
