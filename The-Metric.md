@@ -35,6 +35,13 @@ Bin 1 average (real) = mean([0, 1, 1, 1, 1, 1, 1]) = 0.86
 
 If an algorithm always outputs a constant that is precisely equal to the average retention in this dataset, it will achieve RMSE = 0%. This is the most extreme example. However, even an algorithm that doesn't cheat so blatantly can still cheat subtly by decreasing the variance of its predictions.
 
+The first image is a calibration graph of an algorithm that doesn't cheat. The second image is a calibration graph of a cheating algorithm.
+
+![image](https://github.com/open-spaced-repetition/fsrs4anki/assets/83031600/d670b054-ab2a-4207-8bd5-d4a1bd1a48e1)
+
+![image](https://github.com/open-spaced-repetition/fsrs4anki/assets/83031600/a7c6ad47-3b1e-4bb9-9f65-f0877c082d62)
+
+
 ## New definition
 
 The main difference is the binning method. Instead of grouping the predictions and review outcomes by the predicted probability, the new method groups them based on three features: the interval length, the number of reviews, and the number of lapses. The values of these three features are rounded using rounding formulas specifically designed for this metric; said formulas are mostly arbitrary and can be adjusted. Then, reviews are grouped into bins based on the rounded values. For example, reviews with interval length = 100, n(reviews) = 7, n(lapses) = 0 and reviews with interval length = 101, n(reviews) = 7, n(lapses) = 0 would both fall into the same bin. Previously, the value of the predicted R could affect which bin it would fall into, meaning that binning depended on the distribution of R. Now binning does not depend on the distribution of predicted probabilities anymore.
