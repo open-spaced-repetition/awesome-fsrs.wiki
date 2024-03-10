@@ -8,7 +8,7 @@ In our recent algorithm comparison experiment, we found that the RMSE (bins) met
 
 ​1​​)​ ​Group all predicted values of R into bins. For example, between 1.0 and 0.95, between 0.95 and 0.90, etc.
 
-In the following example, let's group all predictions between 0.8 and 0.9:
+In the following example, let's group together all predictions between 0.8 and 0.9:
 
 Bin 1 (predictions): [0.81, 0.85, 0.87, 0.87, 0.89]
 
