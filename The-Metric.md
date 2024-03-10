@@ -4,12 +4,6 @@ Weighted Root Mean Square Error in Bins (RMSE (bins)) is a metric designed to ev
 
 In our recent algorithm comparison experiment, we found that the RMSE (bins) metric can be "cheated" in certain cases. To prevent cheating algorithms from obtaining artificially low scores, we modified the binning method.
 
-This article contains three parts:
-
-1. The old definition of RMSE (bins)
-2. How it could be cheated
-3. The new definition
-
 ## Old definition
 
 ​1​​)​ ​Group all predicted values of R into bins. For example, between 1.0 and 0.95, between 0.95 and 0.90, etc.
@@ -32,9 +26,9 @@ Bin 1 average (real) = mean([0, 1, 1, 1, 1, 1, 1]) = 0.86
 
 5) Calculate the squared difference between the average of predictions and the average of real review outcomes.
 
-6) Repeat steps 1-5 for each bin. The choice of the number of bins is arbitrary.
+6) Repeat steps 1-5 for each bin. The choice of the number of bins is arbitrary. The number of reviews in each bin will be used for weighting.
 
-7) Calculate the final values using the following formula:
+7) Calculate the final value using the following formula: $\sqrt{\sum_{k=1}^n a / \sum_{k=1}^n b}$
 
 
 ## How it could be cheated
