@@ -30,7 +30,7 @@ Bin 1 average (real) = mean([0, 1, 1, 1, 1, 1, 1]) = 0.86
 
 7\) Calculate the final value using the following formula: 
 
-$$RMSE=\sqrt\frac{\sum\limits_{i=1}^{n} {w}\_{i} \cdot (\overline{R}_{i}^{predicted}-\overline{R}_{i}^{measured})^2}{\sum\limits_{i=1}^{n} {w}\_{i}}$$
+$$RMSE=\sqrt\frac{\sum\limits_{i=1}^{n} w \cdot (\overline{R}\_{predicted}-\overline{R}\_{measured})^2}{\sum\limits_{i=1}^{n} w}$$
 
 where w is the number of reviews within a bin and n is the number of bins.
 
