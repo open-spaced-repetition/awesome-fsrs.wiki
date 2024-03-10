@@ -39,11 +39,9 @@ where $\overline{R}^{predicted}$ is the average of predicted probabilities of re
 
 If an algorithm always outputs a constant that is precisely equal to the average retention in this dataset, it will achieve RMSE = 0%. This is the most extreme example. However, even an algorithm that doesn't cheat so blatantly can still cheat subtly by decreasing the variance of its predictions.
 
-The first image is a calibration graph of an algorithm that doesn't cheat. The second image is a calibration graph of a cheating algorithm.
+The image on the left is a calibration graph of an algorithm that doesn't cheat; the image on the right is a calibration graph of a cheating algorithm.
 
-![image](https://github.com/open-spaced-repetition/fsrs4anki/assets/83031600/948f32d0-a1f9-4b4e-b0be-0964105bb284)
-
-![image](https://github.com/open-spaced-repetition/fsrs4anki/assets/83031600/7ac2e981-49bc-4915-8d56-6d0c9169c3c0)
+![311506217-948f32d0-a1f9-4b4e-b0be-0964105bb284](https://github.com/open-spaced-repetition/fsrs4anki/assets/83031600/338d8d81-9389-4d91-9cca-5b9b6551d548)
 
 
 ## New definition
