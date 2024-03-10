@@ -1,6 +1,6 @@
 # Introduction
 
-Weighted Root Mean Square Error in Bins (RMSE (bins)) is a metric designed to evaluate how well FSRS and other spaced repetition algorithms can predict the probability of recall (R).
+Root Mean Square Error in Bins (RMSE (bins)) is a metric designed to evaluate how well FSRS and other spaced repetition algorithms can predict the probability of recall (R).
 
 In our recent algorithm comparison experiment, we found that the RMSE (bins) metric can be "cheated" in certain cases. To prevent cheating algorithms from obtaining artificially low scores, we modified the binning method.
 
