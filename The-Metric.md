@@ -28,7 +28,7 @@ In our benchmark experiment, we discovered that the RMSE (bins) metric can somet
 
 7\) Calculate the final value using the following formula: 
 
-$$RMSE=\sqrt\frac{\sum\limits\_{i=1}^{n} w\_{i} \cdot ({\overline{R}\_{i}}\_{\text{predicted}}-{\overline{R}\_{i}}\_{\text{measured}})^2}{\sum\limits_{i=1}^{n} w\_{i}}$$
+$$RMSE(bins)=\sqrt\frac{\sum\limits\_{i=1}^{n} w\_{i} \cdot ({\overline{R}\_{i}}\_{\text{predicted}}-{\overline{R}\_{i}}\_{\text{measured}})^2}{\sum\limits_{i=1}^{n} w\_{i}}$$
 
 where,
 - $\overline{R}\_{\text{predicted}}$ is the average of predicted probabilities of recall within a given bin,
@@ -39,7 +39,7 @@ $\overline{R}\_{\text{measured}}$ is the average of actual review outcomes withi
 
 ## How it could be cheated
 
-If an algorithm bets a constant number on each review that is precisely equal to the average retention in the dataset, it will achieve an RMSE of 0. This is an extreme example, but even an algorithm that does not cheat so blatantly can still cheat subtly by reducing the variance of its predictions.
+If an algorithm bets a constant number on each review that is precisely equal to the average retention in the dataset, it will achieve an RMSE (bins) of 0. This is an extreme example, but even an algorithm that does not cheat so blatantly can still cheat subtly by reducing the variance of its predictions.
 
 The calibration graph on the left is from an algorithm that doesn't cheat; the calibration graph on the right is from a cheating algorithm.
 
