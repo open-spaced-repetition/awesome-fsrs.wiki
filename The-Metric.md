@@ -6,7 +6,7 @@ In our benchmark experiment, we discovered that the RMSE (bins) metric can somet
 
 ## Old method of calculating RMSE (bins)
 
-​1​​\) ​Group the predicted values of R into bins. For example, let's group all the predictions between 0.8 and 0.9 in the bin 1:
+​1​​\) ​Group the predicted values of R into bins. For example, let's group some predictions between 0.8 and 0.9 in the bin 1:
 
     Bin 1 (predictions): [0.81, 0.82, 0.83, 0.84, 0.85, 0.86]
 
