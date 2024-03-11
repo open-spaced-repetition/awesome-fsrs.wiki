@@ -8,19 +8,19 @@ In our benchmark experiment, we discovered that the RMSE (bins) metric can somet
 
 ​1​​\) ​Group the predicted values of R into bins. For example, let's group all the predictions between 0.8 and 0.9 in the bin 1:
 
-    Bin 1 (predictions): [0.81, 0.85, 0.87, 0.87, 0.89]
+    Bin 1 (predictions): [0.81, 0.82, 0.83, 0.84, 0.85, 0.86]
 
 2\) For each bin, record the actual outcome of a review, either 1 or 0. Again = 0. Hard/Good/Easy = 1.
 
-    Bin 1 (actual): [0, 1, 1, 1, 1, 1, 1]
+    Bin 1 (actual): [0, 1, 1, 1, 1, 1]
 
 3\) Calculate the average of all predictions within a bin.
 
-    Bin 1 average (predictions) = mean([0.81, 0.85, 0.87, 0.87, 0.89]) = 0.86
+    Bin 1 average (predictions) = mean([0.81, 0.82, 0.83, 0.84, 0.85, 0.86]) = 0.835
 
 4\) Calculate the average of all actual outcomes.
 
-    Bin 1 average (actual) = mean([0, 1, 1, 1, 1, 1, 1]) = 0.86
+    Bin 1 average (actual) = mean([0, 1, 1, 1, 1, 1]) = 0.833
 
 5\) Calculate the squared difference between the average of the predictions and the average of the actual review outcomes.
 
