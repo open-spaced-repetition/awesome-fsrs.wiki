@@ -43,7 +43,7 @@ For more details about the FSRS algorithm, read this wiki page: [The Algorithm](
 
 Total number of users: 19,990.
 
-Total number of reviews for evaluation: 708,151,820.
+Total number of reviews for evaluation: 707,964,360.
 
 The following tables represent the weighted means and the 99% confidence intervals. The best result is highlighted in **bold**. The metrics are weighted by the logarithm of the number of reviews in each collection.
 
