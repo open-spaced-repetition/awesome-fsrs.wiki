@@ -47,17 +47,23 @@ Total number of reviews for evaluation: 708,151,820.
 
 The following tables represent the weighted means and the 99% confidence intervals. The best result is highlighted in **bold**. The metrics are weighted by the logarithm of the number of reviews in each collection.
 
-| Algorithm | Log Loss | RMSE (bins) |
-| --- | --- | --- |
-| **FSRS-4.5** | **0.346±0.0030** | **0.063±0.0008** |
-| FSRS rs | 0.350±0.0031 | 0.066±0.0008 |
-| FSRS v4 | 0.354±0.0033 | 0.074±0.0009 |
-| FSRS-4.5 (only pretrain) | 0.361±0.0032 | 0.079±0.0009 |
-| FSRS-4.5 (default parameters) | 0.376±0.0033 | 0.095±0.0011 |
-| FSRS v3 | 0.416±0.0043 | 0.104±0.0014 |
-| LSTM | 0.50±0.007 | 0.137±0.0018 |
-| SM-2 | 0.68±0.011 | 0.210±0.0020 |
-| HLR | 2.03±0.045 | 0.391±0.0040 |
+| Algorithm | Log Loss | RMSE (bins) | Parameters |
+| --- | --- | --- | --- |
+| **FSRS-4.5** | **0.349±0.0031** | **0.073±0.0008** | 17 |
+| FSRS-rs | 0.349±0.0030 | 0.074±0.0009 | 17 |
+| FSRS v4 | 0.358±0.0032 | 0.080±0.0009 | 17 |
+| DASH | 0.355±0.0030 | 0.082±0.0009 | 9 |
+| DASH[MCM] | 0.355±0.0031 | 0.084±0.0009 | 9 |
+| DASH[ACT-R] | 0.358±0.0032 | 0.087±0.0010 | 5 |
+| FSRS-4.5 (only pretrain) | 0.360±0.0031 | 0.088±0.0009 | 4 |
+| FSRS v3 | 0.413±0.0043 | 0.103±0.0013 | 13 |
+| NN-17 | 0.375±0.0034 | 0.105±0.0012 | 39 |
+| FSRS-4.5 (default parameters) | 0.375±0.0032 | 0.105±0.0011 | 0 |
+| GRU | 0.431±0.0049 | 0.107±0.0012 | 36 |
+| ACT-R | 0.389±0.0036 | 0.112±0.0012 | 5 |
+| HLR | 0.448±0.0049 | 0.125±0.0013 | 3 |
+| Transformer | 0.55±0.006 | 0.191±0.0018 | 127 |
+| SM-2 | 0.68±0.011 | 0.195±0.0021 | 0 |
 
 # Comparisons with SuperMemo 15/16/17
 
