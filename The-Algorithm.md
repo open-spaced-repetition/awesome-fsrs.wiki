@@ -1,5 +1,7 @@
 The FSRS (Free Spaced Repetition Scheduler) algorithm is based on a variant of the DSR (Difficulty, Stability, Retrievability) model, which is used to predict memory states.
 
+Here is a visualizer to preview the interval with specific parameters and review history: [Anki FSRS Visualizer (open-spaced-repetition.github.io)](https://open-spaced-repetition.github.io/anki_fsrs_visualizer/)
+
 # Symbol
 
 - $R$: Retrievability (probability of recall)
