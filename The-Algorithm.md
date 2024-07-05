@@ -19,7 +19,7 @@ Here is a visualizer to preview the interval with specific parameters and review
 
 For short-term memory, the formula of stability is:
 
-$$S^\prime(S,G) = S \cdot e^{w_{17} * (G - 3 + w_{18}}$$
+$$S^\prime(S,G) = S \cdot e^{w_{17} \cdot (G - 3 + w_{18})}$$
 
 
 ***
@@ -30,6 +30,8 @@ The initial difficulty after the first rating:
 $$D_0(G) = w_4 - e^{w_5 \cdot (G - 1)} + 1,$$
 
 where the $D_0(1)=w_4$ when the first rating is `again`.
+
+It is noteworthy that the target for mean reversion is also adjusted to $D_0(1)$. Consequently, it is possible to observe an increase in difficulty for cards with low initial difficulty even when the user gives the `good` grade.
 
 # FSRS-4.5
 
