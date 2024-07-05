@@ -15,6 +15,22 @@ Here is a visualizer to preview the interval with specific parameters and review
   - $3$: `good`
   - $4$: `easy`
 
+# FSRS-5 (Draft)
+
+For short-term memory, the formula of stability is:
+
+$$S^\prime(S,G) = S \cdot e^{w_{17} * (G - 3 + w_{18}}$$
+
+
+***
+
+
+The initial difficulty after the first rating: 
+
+$$D_0(G) = w_4 - e^{w_5 \cdot (G - 1)} + 1,$$
+
+where the $D_0(1)=w_4$ when the first rating is `again`.
+
 # FSRS-4.5
 
 The formula of forgetting curve is changed in this update.
