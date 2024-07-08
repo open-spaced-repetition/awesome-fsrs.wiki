@@ -35,6 +35,15 @@ It is noteworthy that the target for mean reversion is also adjusted to $D_0(1)$
 
 # FSRS-4.5
 
+
+## Default parameters
+
+```python
+[0.4872, 1.4003, 3.7145, 13.8206, 5.1618, 1.2298, 0.8975, 0.031, 1.6474, 0.1367, 1.0461, 2.1072, 0.0793, 0.3246, 1.587, 0.2272, 2.8755]
+```
+
+## Formula
+
 The formula of forgetting curve is changed in this update.
 
 The retrievability after $t$ days since the last review:
@@ -56,6 +65,12 @@ In FSRS-4.5, $DECAY=-0.5$ and $FACTOR=\cfrac{19}{81}$
 The new forgetting curve drops sharply before $S$ and flatly after $S$.
 
 # FSRS v4
+
+## Default parameters
+
+```python
+[0.4, 0.6, 2.4, 5.8, 4.93, 0.94, 0.86, 0.01, 1.49, 0.14, 0.94, 2.18, 0.05, 0.34, 1.26, 0.29, 2.61]
+```
 
 ## Formula
 
@@ -127,6 +142,12 @@ $$S^\prime_f(D,S,R) = w_{11}\cdot D^{-w_{12}}\cdot ((S+1)^{w_{13}} - 1)\cdot e^{
 For example, if $D=2$ and $R=0.9$, with default parameters, $S^\prime_f(S=100) = 2\cdot 2^{-0.2} \cdot ((100+1)^{0.2}-1) \cdot e^{1(1-0.9)} \approx 3$ and $S^\prime_f(S=1) \approx 0.3$.
 
 # FSRS v3
+
+## Default parameters
+
+```python
+[0.9605, 1.7234, 4.8527, -1.1917, -1.2956, 0.0573, 1.7352, -0.1673, 1.065, 1.8907, -0.3832, 0.5867, 1.0721]
+```
 
 ## Formula
 
