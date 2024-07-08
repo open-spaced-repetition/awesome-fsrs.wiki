@@ -57,12 +57,6 @@ The new forgetting curve drops sharply before $S$ and flatly after $S$.
 
 # FSRS v4
 
-## Default Parameters
-
-```javascript
-[0.4, 0.6, 2.4, 5.8, 4.93, 0.94, 0.86, 0.01, 1.49, 0.14, 0.94, 2.18, 0.05, 0.34, 1.26, 0.29, 2.61]
-```
-
 ## Formula
 
 > The $w_i$ denotes w[i].
@@ -133,12 +127,6 @@ $$S^\prime_f(D,S,R) = w_{11}\cdot D^{-w_{12}}\cdot ((S+1)^{w_{13}} - 1)\cdot e^{
 For example, if $D=2$ and $R=0.9$, with default parameters, $S^\prime_f(S=100) = 2\cdot 2^{-0.2} \cdot ((100+1)^{0.2}-1) \cdot e^{1(1-0.9)} \approx 3$ and $S^\prime_f(S=1) \approx 0.3$.
 
 # FSRS v3
-
-## Default Parameters
-
-```javascript
-var w = [1, 1, 5, -1, -1, 0.1, 1.5, -0.2, 0.8, 2, -0.2, 0.2, 1];
-```
 
 ## Formula
 
