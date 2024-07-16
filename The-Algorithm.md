@@ -17,6 +17,14 @@ Here is a visualizer to preview the interval with specific parameters and review
 
 # FSRS-5 (Draft)
 
+## Default parameters
+
+```python
+[0.4197, 1.1869, 3.0412, 15.2441, 7.1434, 0.6477, 1.0007, 0.0674, 1.6597, 0.1712, 1.1178, 2.0225, 0.0904, 0.3025, 2.1214, 0.2498, 2.9466, 0.4891, 0.6468]
+```
+
+## Formula
+
 For short-term memory, the formula of stability is:
 
 $$S^\prime(S,G) = S \cdot e^{w_{17} \cdot (G - 3 + w_{18})}$$
