@@ -15,12 +15,12 @@ Here is a visualizer to preview the interval with specific parameters and review
   - $3$: `good`
   - $4$: `easy`
 
-# FSRS-5 (Draft)
+# FSRS-5
 
 ## Default parameters
 
 ```python
-[0.4197, 1.1869, 3.0412, 15.2441, 7.1434, 0.6477, 1.0007, 0.0674, 1.6597, 0.1712, 1.1178, 2.0225, 0.0904, 0.3025, 2.1214, 0.2498, 2.9466, 0.4891, 0.6468]
+[0.4072, 1.1829, 3.1262, 15.4722, 7.2102, 0.5316, 1.0651, 0.0234, 1.616, 0.1544, 1.0824, 1.9813, 0.0953, 0.2975, 2.2042, 0.2407, 2.9466, 0.5034, 0.6567]
 ```
 
 ## Formula
@@ -29,9 +29,7 @@ For short-term memory, the formula of stability is:
 
 $$S^\prime(S,G) = S \cdot e^{w_{17} \cdot (G - 3 + w_{18})}$$
 
-
 ***
-
 
 The initial difficulty after the first rating: 
 
@@ -39,10 +37,7 @@ $$D_0(G) = w_4 - e^{w_5 \cdot (G - 1)} + 1,$$
 
 where the $D_0(1)=w_4$ when the first rating is `again`.
 
-It is noteworthy that the target for mean reversion is also adjusted to $D_0(1)$. Consequently, it is possible to observe an increase in difficulty for cards with low initial difficulty even when the user gives the `good` grade.
-
 # FSRS-4.5
-
 
 ## Default parameters
 
