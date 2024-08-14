@@ -37,6 +37,12 @@ $$D_0(G) = w_4 - e^{w_5 \cdot (G - 1)} + 1,$$
 
 where the $D_0(1)=w_4$ when the first rating is `again`.
 
+***
+
+The target of mean reversion is updated:
+
+$$D^{\prime\prime} = w_7 \cdot D_0(4) + (1 - w_7) \cdot D^\prime$$
+
 # FSRS-4.5
 
 ## Default parameters
