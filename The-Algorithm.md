@@ -25,7 +25,7 @@ Here is a visualizer to preview the interval with specific parameters and review
 
 ## Formula
 
-For short-term memory, the formula of stability is:
+The stability after a same-day review:
 
 $$S^\prime(S,G) = S \cdot e^{w_{17} \cdot (G - 3 + w_{18})}$$
 
@@ -35,13 +35,15 @@ The initial difficulty after the first rating:
 
 $$D_0(G) = w_4 - e^{w_5 \cdot (G - 1)} + 1,$$
 
-where the $D_0(1)=w_4$ when the first rating is `again`.
+where $w_4 = D_0(1)$, i.e., the initial difficulty when the first rating is `Again`.
 
 ***
 
-The target of mean reversion is updated:
+In FSRS 5, $D_0(4)$ is the target of mean reversion. Earlier versions had $D_0(3)$ as the target.
 
 $$D^{\prime\prime} = w_7 \cdot D_0(4) + (1 - w_7) \cdot D^\prime$$
+
+The other formulas are the same as FSRS 4.5.
 
 # FSRS-4.5
 
