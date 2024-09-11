@@ -234,3 +234,7 @@ For example, if $D=2$ and $R=0.9$, with default parameters, $S^\prime_f(S=100) =
 You can play the function in [post-lapse stability - GeoGebra](https://www.geogebra.org/calculator/dzwn2zwh).
 
 ![image](https://user-images.githubusercontent.com/32575846/192935271-3b868490-b893-41bd-873c-2a0cf9d96bb1.png)
+
+***
+
+If you found this article difficult to understand, perhaps you will like this more: [https://expertium.github.io/Algorithm.html.](https://expertium.github.io/Algorithm.html)
