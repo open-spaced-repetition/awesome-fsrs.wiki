@@ -18,7 +18,7 @@ Note that the users should not tweak the parameters manually. If you want to adj
 
 Aside from allowing the users to easily control their retention, FSRS has some other advantages when compared to Anki's default algorithm. With FSRS, users have to do 20–30% fewer reviews than with Anki's default algorithm to achieve the same retention level. FSRS is also much better at scheduling cards that have been reviewed with a delay, for example, if the user took a break from Anki for a few weeks or months. In addition, the [FSRS4Anki Helper add-on](https://github.com/open-spaced-repetition/fsrs4anki-helper) provides some useful features that are not available otherwise.
 
-If your Anki version is 23.10 or newer, read [this guide](https://github.com/open-spaced-repetition/fsrs4anki/blob/main/docs/tutorial.md). If your Anki version is older than 23.10, then you can use the standalone version of FSRS, please read [this guide](https://github.com/open-spaced-repetition/fsrs4anki#how-to-get-started) to learn how to install it.
+If your Anki version is 23.10 or newer, read [this guide](https://github.com/open-spaced-repetition/fsrs4anki/blob/main/docs/tutorial.md) or [the official Anki manual](https://docs.ankiweb.net/deck-options.html#fsrs). If your Anki version is older than 23.10, then you can use the standalone version of FSRS, please read [this guide](https://github.com/open-spaced-repetition/fsrs4anki#how-to-get-started) to learn how to install it.
 
 If you want to see how FSRS performs in comparison to other algorithms, read these pages: [Benchmark](https://github.com/open-spaced-repetition/fsrs-benchmark) and [FSRS vs SM-17](https://github.com/open-spaced-repetition/fsrs-vs-sm17), one of the most recent SuperMemo algorithms.
 
