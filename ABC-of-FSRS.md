@@ -25,3 +25,7 @@ If you want to see how FSRS performs in comparison to other algorithms, read the
 If you have any further questions about FSRS, check the [FAQ](https://github.com/open-spaced-repetition/fsrs4anki/wiki/FAQ).
 
 If you want to learn more about spaced repetition algorithms, you can check out [Spaced Repetition Algorithm: A Three‐Day Journey from Novice to Expert](https://github.com/open-spaced-repetition/fsrs4anki/wiki/Spaced-Repetition-Algorithm:-A-Three%E2%80%90Day-Journey-from-Novice-to-Expert).
+
+If you find this introduction helpful, I'd be grateful if you could give it a star:
+
+[![Star on GitHub](https://img.shields.io/github/stars/open-spaced-repetition/fsrs4anki.svg?style=social)](https://github.com/open-spaced-repetition/fsrs4anki)
