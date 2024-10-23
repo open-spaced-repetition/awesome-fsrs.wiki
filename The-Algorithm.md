@@ -41,9 +41,17 @@ where $w_4 = D_0(1)$, i.e., the initial difficulty when the first rating is `Aga
 
 ***
 
+Linear Damping for the new difficulty after review:
+
+$$\Delta D(G) = - w_6 \cdot (G - 3)$$
+
+$$D^\prime = D + \Delta D \cdot \cfrac{10 - D}{9}$$
+
+***
+
 In FSRS 5, $D_0(4)$ is the target of mean reversion. Earlier versions had $D_0(3)$ as the target.
 
-$$D^{\prime\prime} = w_7 \cdot D_0(4) + (1 - w_7) \cdot D^\prime$$
+$$D^{\prime\prime} = w_7 \cdot D_0(4) + (1 - w_7) \cdot D^\prime.$$
 
 The other formulas are the same as FSRS 4.5.
 
