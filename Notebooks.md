@@ -1,5 +1,11 @@
 Here are some tiny research notebooks based on FSRS:
 
+[easy-days-simulator](https://github.com/open-spaced-repetition/easy-days-simulator)
+
+[load-balance-simulator](https://github.com/open-spaced-repetition/load-balance-simulator)
+
+[Anki-button-usage](https://github.com/open-spaced-repetition/Anki-button-usage)
+
 [real-spaced-repetition-curve](https://github.com/open-spaced-repetition/real-spaced-repetition-curve)
 
 [7-repetitions-are-not-enough](https://github.com/open-spaced-repetition/7-repetitions-are-not-enough)
