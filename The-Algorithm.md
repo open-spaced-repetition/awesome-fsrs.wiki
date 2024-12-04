@@ -7,7 +7,7 @@ In case you find this article difficult to understand, perhaps you will like thi
 # Symbol
 
 - $R$: Retrievability (probability of recall)
-- $S$: Stability (interval when R=90%)
+- $S$: Stability (interval when $R=90%$)
   - $S^\prime_r$: new stability after recall
   - $S^\prime_f$: new stability after forgetting
 - $D$: Difficulty ( $D \in [1, 10]$ )
@@ -53,7 +53,7 @@ In FSRS 5, $D_0(4)$ is the target of mean reversion. Earlier versions had $D_0(3
 
 $$D^{\prime\prime} = w_7 \cdot D_0(4) + (1 - w_7) \cdot D^\prime.$$
 
-The other formulas are the same as FSRS 4.5.
+The other formulas are the same as FSRS-4.5.
 
 # FSRS-4.5
 
@@ -73,7 +73,7 @@ $$R(t,S) = \left(1 + FACTOR \cdot \cfrac{t}{S}\right)^{DECAY},$$
 
 where $R(t,S)=0.9$ when $t=S$.
 
-The next interval can be calculated by solving for t in the above equation after putting the request retention in place of R:
+The next interval can be calculated by solving for $t$ in the above equation after putting the request retention in place of $R$:
 
 $$I(r,S) = \cfrac{S}{FACTOR} \cdot \left(r^\cfrac{1}{DECAY} - 1\right),$$
 
@@ -127,7 +127,7 @@ $$R(t,S) = \left(1 + \cfrac{t}{9 \cdot S}\right)^{-1},$$
 
 where $R(t,S)=0.9$ when $t=S$.
 
-The next interval can be calculated by solving for t in the above equation after putting the request retention in place of R:
+The next interval can be calculated by solving for $t$ in the above equation after putting the request retention in place of $R$:
 
 $$I(r,S) = 9 \cdot S \cdot \left(\cfrac{1}{r} - 1\right),$$
 
@@ -141,10 +141,10 @@ $$S^\prime_r(D,S,R,G) = S\cdot(e^{w_8} \cdot (11-D) \cdot S^{-w_9} \cdot (e^{w_{
 
 Let $SInc$ (the increase in stability) denotes $\cfrac{S^\prime_r(D,S,R,G)}{S}$, which is equivalent to Anki's factor.
 
-1. The larger the value of D, the smaller the SInc value. This means that the increase in memory stability for difficult material is smaller than for easy material.
-2. The larger the value of S, the smaller the SInc value. This means that the higher the stability of the memory, the harder it becomes to make the memory even more stable.
-3. The smaller the value of R, the larger the SInc value. This means that the best time to review your material is when you almost forgot it (provided that you succeeded in recalling it).
-4. The value of SInc is always greater than or equal to 1 if the review was successful.
+1. The larger the value of $D$, the smaller the $SInc$ value. This means that the increase in memory stability for difficult material is smaller than for easy material.
+2. The larger the value of $S$, the smaller the $SInc$ value. This means that the higher the stability of the memory, the harder it becomes to make the memory even more stable.
+3. The smaller the value of $R$, the larger the $SInc$ value. This means that the [spacing effect](https://en.wikipedia.org/wiki/Spacing_effect) accumulates over time.
+4. The value of $SInc$ is always greater than or equal to 1 if the review was successful.
 
 In FSRS, a delay in reviewing (i.e., overdue reviews) affects the next interval as follows:
 
@@ -204,7 +204,7 @@ $$R(t,S) = 0.9^{\frac{t}{S}},$$
 
 where $R(t,S)=0.9$ when $t=S$.
 
-The next interval can be calculated by solving for t in the above equation after putting the request retention in place of R.
+The next interval can be calculated by solving for $t$ in the above equation after putting the request retention in place of $R$.
 
 $$I(r,S) = S \cdot \cfrac{\ln(r)}{\ln(0.9)},$$
 
@@ -220,9 +220,9 @@ $$S^\prime_r(D,S,R) = S\cdot(e^{w_6}\cdot (11-D)\cdot S^{w_7}\cdot(e^{w_8\cdot(1
 
 Let $SInc$ (the increase in stability) denotes $\cfrac{S^\prime_r(D,S,R)}{S}$, which is equivalent to Anki's factor.
 
-1. The larger the value of D, the smaller the $SInc$ value. This means that the increase in memory stability for difficult material is smaller than for easy material.
-2. The larger the value of S, the smaller the $SInc$ value. This means that the higher the stability of the memory, the harder it becomes to make the memory even more stable.
-3. The smaller the value of R, the larger the $SInc$ value. This means that the [spacing effect](https://en.wikipedia.org/wiki/Spacing_effect) accumulates over time.
+1. The larger the value of $D$, the smaller the $SInc$ value. This means that the increase in memory stability for difficult material is smaller than for easy material.
+2. The larger the value of $S$, the smaller the $SInc$ value. This means that the higher the stability of the memory, the harder it becomes to make the memory even more stable.
+3. The smaller the value of $R4, the larger the $SInc$ value. This means that the [spacing effect](https://en.wikipedia.org/wiki/Spacing_effect) accumulates over time.
 4. The value of $SInc$ is always greater than or equal to 1 if the review was successful.
 
 The following 3D visualization could help understand.
