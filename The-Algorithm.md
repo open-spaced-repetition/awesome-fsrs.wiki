@@ -222,7 +222,7 @@ Let $SInc$ (the increase in stability) denotes $\cfrac{S^\prime_r(D,S,R)}{S}$, w
 
 1. The larger the value of D, the smaller the SInc value. This means that the increase in memory stability for difficult material is smaller than for easy material.
 2. The larger the value of S, the smaller the SInc value. This means that the higher the stability of the memory, the harder it becomes to make the memory even more stable.
-3. The smaller the value of R, the larger the SInc value. This means that the best time to review your material is when you almost forgot it (provided that you succeeded in recalling it).
+3. The smaller the value of R, the larger the SInc value. This means that the [spacing effect](https://en.wikipedia.org/wiki/Spacing_effect) accumulates over time.
 4. The value of SInc is always greater than or equal to 1 if the review was successful.
 
 The following 3D visualization could help understand.
