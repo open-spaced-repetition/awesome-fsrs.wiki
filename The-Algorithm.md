@@ -218,12 +218,12 @@ The new stability after recall:
 
 $$S^\prime_r(D,S,R) = S\cdot(e^{w_6}\cdot (11-D)\cdot S^{w_7}\cdot(e^{w_8\cdot(1-R)}-1)+1).$$
 
-Let $SInc$ (the increase in stability) denotes $\cfrac{S^\prime_r(D,S,R)}{S}$, which is equivalent to Anki's factor..
+Let $SInc$ (the increase in stability) denotes $\cfrac{S^\prime_r(D,S,R)}{S}$, which is equivalent to Anki's factor.
 
-1. The larger the value of D, the smaller the SInc value. This means that the increase in memory stability for difficult material is smaller than for easy material.
-2. The larger the value of S, the smaller the SInc value. This means that the higher the stability of the memory, the harder it becomes to make the memory even more stable.
-3. The smaller the value of R, the larger the SInc value. This means that the [spacing effect](https://en.wikipedia.org/wiki/Spacing_effect) accumulates over time.
-4. The value of SInc is always greater than or equal to 1 if the review was successful.
+1. The larger the value of D, the smaller the $SInc$ value. This means that the increase in memory stability for difficult material is smaller than for easy material.
+2. The larger the value of S, the smaller the $SInc$ value. This means that the higher the stability of the memory, the harder it becomes to make the memory even more stable.
+3. The smaller the value of R, the larger the $SInc$ value. This means that the [spacing effect](https://en.wikipedia.org/wiki/Spacing_effect) accumulates over time.
+4. The value of $SInc$ is always greater than or equal to 1 if the review was successful.
 
 The following 3D visualization could help understand.
 
