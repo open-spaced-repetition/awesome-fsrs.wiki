@@ -45,7 +45,6 @@ The calibration graph on the left is from an algorithm that doesn't cheat; the c
 
 ![311506217-948f32d0-a1f9-4b4e-b0be-0964105bb284](https://github.com/open-spaced-repetition/fsrs4anki/assets/83031600/338d8d81-9389-4d91-9cca-5b9b6551d548)
 
-
 ## New method of calculating RMSE (bins)
 
 The main difference is the binning method. Instead of grouping algorithmic predictions and the review outcomes based on the predicted R, the new method groups them based on three features: the interval length, the number of reviews, and the number of lapses (instances when the user pressed Again). The values of these three features are rounded using formulas designed for this metric. These formulas are arbitrary and can be adjusted. Then, reviews are grouped into bins based on the rounded values. For example, reviews with interval length = 100, n(reviews) = 7, n(lapses) = 0 and reviews with interval length = 101, n(reviews) = 7, n(lapses) = 0 would both fall into the same bin. Previously, the bin into which the value of predicted R would fall was determined by its distribution. Binning is now independent of the distribution of predicted R.
@@ -59,3 +58,7 @@ n_reviews = round(1.52 * power(1.58, floor(log(x)/log(1.58))), 0)
 
 n_lapses = round(1.4 * power(1.48, floor(log(x)/log(1.48))), 0) if x != 0 else 0
 ```
+
+# What about MAE or AUC?
+
+They are bad metrics for spaced repetition algorithms. For details, please see: https://github.com/open-spaced-repetition/spaced-repetition-algorithm-metric
