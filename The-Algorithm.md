@@ -137,7 +137,18 @@ where $I(r,S)=S$ when $r=0.9$.
 
 The new stability after a successful review (the user pressed "Hard", "Good" or "Easy"):
 
-$$S^\prime_r(D,S,R,G) = S\cdot(e^{w_8} \cdot (11-D) \cdot S^{-w_9} \cdot (e^{w_{10}\cdot(1-R)}-1) \cdot w_{15}(\textrm{if G = 2}) \cdot w_{16}(\textrm{if G = 4}) + 1).$$
+$$
+\begin{align*}
+S^\prime_r(D,S,R,G) = & S \\
+& \cdot (e^{w_8} \\
+& \cdot (11-D) \\
+& \cdot S^{-w_9} \\
+& \cdot (e^{w_{10}\cdot(1-R)}-1) \\
+& \cdot w_{15}(\textrm{if G = 2}) \\
+& \cdot w_{16}(\textrm{if G = 4}) \\
+& + 1).
+\end{align*}
+$$
 
 Let $SInc$ (the increase in stability) denotes $\cfrac{S^\prime_r(D,S,R,G)}{S}$, which is equivalent to Anki's factor.
 
@@ -158,7 +169,14 @@ You can modify them in this playground: https://www.geogebra.org/calculator/ahqm
 
 The stability after forgetting (i.e., post-lapse stability):
 
-$$S^\prime_f(D,S,R) = w_{11}\cdot D^{-w_{12}}\cdot ((S+1)^{w_{13}} - 1)\cdot e^{w_{14}\cdot(1-R)}.$$
+$$
+\begin{align*}
+S^\prime_f(D,S,R) =  & w_{11} \\
+& \cdot D^{-w_{12}} \\
+& \cdot ((S+1)^{w_{13}} - 1) \\
+& \cdot e^{w_{14} \cdot (1-R)}.
+\end{align*}
+$$
 
 For example, if $D=2$ and $R=0.9$, with default parameters, $S^\prime_f(S=100) = 2\cdot 2^{-0.2} \cdot ((100+1)^{0.2}-1) \cdot e^{1(1-0.9)} \approx 3$ and $S^\prime_f(S=1) \approx 0.3$.
 
