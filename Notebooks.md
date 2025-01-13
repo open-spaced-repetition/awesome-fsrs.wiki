@@ -1,5 +1,9 @@
 Here are some tiny research notebooks based on FSRS:
 
+[visualize-loss-landscape-of-fsrs](https://github.com/open-spaced-repetition/visualize-loss-landscape-of-fsrs)
+
+[fsrs-trained-on-simulated-data](https://github.com/open-spaced-repetition/fsrs-trained-on-simulated-data)
+
 [easy-days-simulator](https://github.com/open-spaced-repetition/easy-days-simulator)
 
 [load-balance-simulator](https://github.com/open-spaced-repetition/load-balance-simulator)
