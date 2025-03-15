@@ -431,7 +431,7 @@ Memory stability also depends on the quality of memory, termed here as memory co
 
 In 2005, Wozniak formulated an equation to describe the review of composite memories. He observed that the stability of a composite* memory behaves similarly to resistance in a circuit.
 
-*Note: Composite is used instead of complex to emphasize that it is composed of simpler elements)
+*Note: Composite is used instead of complex to emphasize that it is composed of simpler elements.
 
 ![Image](https://supermemo.guru/images/thumb/f/f5/Memory_complexity.png/450px-Memory_complexity.png)
 
