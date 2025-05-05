@@ -17,12 +17,34 @@ In case you find this article difficult to understand, perhaps you will like thi
   - $3$: `good`
   - $4$: `easy`
 
-# FSRS-5
+# FSRS-6
 
 ## Default parameters
 
 ```python
 [0.40255, 1.18385, 3.173, 15.69105, 7.1949, 0.5345, 1.4604, 0.0046, 1.54575, 0.1192, 1.01925, 1.9395, 0.11, 0.29605, 2.2698, 0.2315, 2.9898, 0.51655, 0.6621]
+```
+
+## Formula
+
+The formula of stability after a same-day review is changed in this update:
+
+$$S^\prime(S,G) = S \cdot e^{w_{17} \cdot (G - 3 + w_{18})} \cdot S^{-w_{19}}.$$
+
+So the S increases faster when it's small and slower when it's large. S will converge when $$e^{w_{17} \cdot (G - 3 + w_{18})} \cdot S^{-w_{19}} = 1$$.
+
+And the forgetting curve's decay is trainable:
+
+$$R(t,S) = \left(1 + factor \cdot \cfrac{t}{S}\right)^{-w_{20}},$$
+
+where $$factor = 0.9 ^ {-\cfrac{1}{w_{20}}} - 1$$ to ensure $$R(S,S) = 90\\%.$$
+
+# FSRS-5
+
+## Default parameters
+
+```python
+[0.2172, 1.1771, 3.2602, 16.1507, 7.0114, 0.57, 2.0966, 0.0069, 1.5261, 0.112, 1.0178, 1.849, 0.1133, 0.3127, 2.2934, 0.2191, 3.0004, 0.7536, 0.3332, 0.1437, 0.2]
 ```
 
 ## Formula
