@@ -33,7 +33,9 @@ $$S^\prime(S,G) = S \cdot e^{w_{17} \cdot (G - 3 + w_{18})} \cdot S^{-w_{19}}.$$
 
 So the S increases faster when it's small and slower when it's large. S will converge when $$e^{w_{17} \cdot (G - 3 + w_{18})} \cdot S^{-w_{19}} = 1$$.
 
-And the forgetting curve's decay is trainable:
+***
+
+The forgetting curve's decay is trainable:
 
 $$R(t,S) = \left(1 + factor \cdot \cfrac{t}{S}\right)^{-w_{20}},$$
 
