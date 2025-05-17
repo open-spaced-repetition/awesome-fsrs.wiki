@@ -8,7 +8,7 @@ FSRS is based on the "Three Component Model of Memory". The model asserts that t
 
 * Stability (S): The time, in days, required for R to decrease from 100% to 90%. For example, S = 365 means that an entire year will pass before the probability of recalling a particular card drops to 90%.
 
-* Difficulty (D): The inherent complexity of a particular information. It represents how difficult it is to increase memory stability after a review. In FSRS, it affects how fast stability (and hence intervals) grows.
+* Difficulty (D): The inherent complexity of a particular information. It represents how difficult it is to increase memory stability after a review. In FSRS, it affects how fast stability (and hence intervals) grows after each review.
 
 In FSRS, these three values are collectively called the "memory state". The value of R changes daily, while D and S change only after a card has been reviewed. Older versions of FSRS take into account only the first review of the day, FSRS-5 uses all reviews. Each card has its own DSR values, in other words, each card has its own memory state.
 
