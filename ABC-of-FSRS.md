@@ -1,4 +1,4 @@
-FSRS is a modern [spaced repetition](https://en.wikipedia.org/wiki/Spaced_repetition) algorithm that was developed by Jarrett Ye. It aims to learn your memory patterns and schedule reviews more efficiently than Anki's legacy SM-2 algorithm. 
+FSRS (Free Spaced Repetition Scheduler) is a modern [spaced repetition](https://en.wikipedia.org/wiki/Spaced_repetition) algorithm that was developed by Jarrett Ye. It aims to learn your memory patterns and schedule reviews more efficiently than Anki's legacy SM-2 algorithm. 
 
 The goal of a spaced repetition algorithm is to calculate the optimal intervals between reviews. But what makes an interval "optimal"? In FSRS, an interval is considered optimal if it corresponds to a specific probability of recalling a card. For example, if you want to be 90% sure that you will successfully recall a card the next time you see it, the optimal interval is the one at which the probability of recall is 90%.
 
