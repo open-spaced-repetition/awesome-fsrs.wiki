@@ -31,7 +31,9 @@ The formula of stability after a same-day review is changed in this update:
 
 $$S^\prime(S,G) = S \cdot e^{w_{17} \cdot (G - 3 + w_{18})} \cdot S^{-w_{19}}.$$
 
-So the S increases faster when it's small and slower when it's large. S will converge when $$e^{w_{17} \cdot (G - 3 + w_{18})} \cdot S^{-w_{19}} = 1$$.
+So the S increases faster when it's small and slower when it's large. S will converge when $$SInc = e^{w_{17} \cdot (G - 3 + w_{18})} \cdot S^{-w_{19}} = 1$$.
+
+In practice, we should ensure that $$SInc \geq 1$$ when $$G \geq 3$$.
 
 ***
 
