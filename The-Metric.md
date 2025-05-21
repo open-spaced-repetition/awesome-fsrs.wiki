@@ -2,7 +2,7 @@
 
 Root Mean Square Error in Bins (RMSE (bins)) is a metric designed to measure how well FSRS and other spaced repetition algorithms can predict the probability of recall (R).
 
-In our benchmark experiment, we discovered that the RMSE (bins) metric can sometimes be cheated. So, we modified the binning method to prevent algorithms from obtaining artificially low RMSE (bins).
+In our benchmark experiment, we discovered that the RMSE (bins) metric can easily be cheated. So, we modified the binning method to prevent algorithms to guard against certain methods of cheating.
 
 ## Old method of calculating RMSE (bins)
 
@@ -58,7 +58,3 @@ n_reviews = round(1.52 * power(1.58, floor(log(x)/log(1.58))), 0)
 
 n_lapses = round(1.4 * power(1.48, floor(log(x)/log(1.48))), 0) if x != 0 else 0
 ```
-
-# What about MAE or AUC?
-
-They are bad metrics for spaced repetition algorithms. For details, please see: https://github.com/open-spaced-repetition/spaced-repetition-algorithm-metric
