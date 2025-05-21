@@ -58,3 +58,8 @@ n_reviews = round(1.52 * power(1.58, floor(log(x)/log(1.58))), 0)
 
 n_lapses = round(1.4 * power(1.48, floor(log(x)/log(1.48))), 0) if x != 0 else 0
 ```
+
+## How it could still be cheated
+
+The new method for calculating RMSE (bins) is still cheatable. A cheating algorithm that is aware of the RMSE (bins) metric can explicitly keep track of $${\overline{R}\_{i}}\_{\text{measured}}$$ and craft $${\overline{R}\_{i}}\_{\text{predicted}}$$ through its predictions, in order to minimize
+$$({\overline{R}\_{i}}\_{\text{predicted}}-{\overline{R}\_{i}}\_{\text{measured}})^2$$.
