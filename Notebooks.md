@@ -33,3 +33,5 @@ Here are some tiny research notebooks based on FSRS:
 [spaced-repetition-algorithm-metric](https://github.com/open-spaced-repetition/spaced-repetition-algorithm-metric)
 
 [SSP-MMC-FSRS](https://github.com/open-spaced-repetition/SSP-MMC-FSRS)
+
+[expected-workload](https://github.com/open-spaced-repetition/expected-workload)
