@@ -27,6 +27,8 @@ In case you find this article difficult to understand, perhaps you will like thi
 
 ## Formula
 
+> The $w_i$ denotes w[i]. This version uses 21 parameters. The memory state is represented by Stability (S) and Difficulty (D).
+
 The formula of stability after a same-day review is changed in this update:
 
 $$S^\prime(S,G) = S \cdot e^{w_{17} \cdot (G - 3 + w_{18})} \cdot S^{-w_{19}}.$$
@@ -52,6 +54,8 @@ where $$factor = 0.9 ^ {-\cfrac{1}{w_{20}}} - 1$$ to ensure $$R(S,S) = 90\\%.$$
 ```
 
 ## Formula
+
+> The $w_i$ denotes w[i]. This version uses 19 parameters. The memory state is represented by Stability (S) and Difficulty (D).
 
 The stability after a same-day review:
 
@@ -91,6 +95,8 @@ The other formulas are the same as FSRS-4.5.
 
 ## Formula
 
+> The $w_i$ denotes w[i]. This version uses 17 parameters. The memory state is represented by Stability (S) and Difficulty (D).
+
 The formula of forgetting curve is changed in this update.
 
 The retrievability after $t$ days since the last review:
@@ -121,7 +127,7 @@ The new forgetting curve drops sharply before $S$ and flatly after $S$.
 
 ## Formula
 
-> The $w_i$ denotes w[i].
+> The $w_i$ denotes w[i]. This version uses 17 parameters. The memory state is represented by Stability (S) and Difficulty (D).
 
 The initial stability after the first rating: 
 
@@ -216,7 +222,7 @@ For example, if $D=2$ and $R=0.9$, with default parameters, $S^\prime_f(S=100) =
 
 ## Formula
 
-> The $w_i$ denotes w[i].
+> The $w_i$ denotes w[i]. This version uses 13 parameters. The memory state is represented by Stability (S) and Difficulty (D).
 
 The initial stability after the first rating: 
 
@@ -288,6 +294,120 @@ For example, if $D=2$ and $R=0.9$, with default parameters, $S^\prime_f(S=100) =
 You can play the function in [post-lapse stability - GeoGebra](https://www.geogebra.org/calculator/dzwn2zwh).
 
 ![image](https://user-images.githubusercontent.com/32575846/192935271-3b868490-b893-41bd-873c-2a0cf9d96bb1.png)
+
+***
+
+# FSRS v2
+
+## Default parameters
+
+```python
+[1, 1, 1, -1, -1, 0.2, 3, -0.8, -0.2, 1.3, 2.6, -0.2, 0.6, 1.5]
+```
+
+## Formula
+
+> The $w_i$ denotes w[i]. This version uses 14 parameters. The memory state is represented by Stability (S) and Difficulty (D).
+
+***
+
+The initial stability after the first rating:
+
+$$S_0(G) = w_0 \cdot (w_1 \cdot (G - 1) + 1)$$
+
+***
+
+The initial difficulty after the first rating:
+
+$$D_0(G) = w_2 \cdot (w_3 \cdot (G - 4) + 1)$$
+
+The difficulty is clamped within the range $[1, 10]$.
+
+***
+
+The new difficulty after review:
+
+$$D^\prime(D,G) = w_5 \cdot D_0(3) + (1 - w_5) \cdot (D + w_4 \cdot (G - 3))$$
+
+This formula is similar to FSRS v3's. It first computes a temporary new difficulty, then applies mean reversion towards $D_0(3) = w_2 \cdot (-w_3 + 1)$ to prevent "ease hell". The new difficulty is also clamped within $[1, 10]$.
+
+***
+
+The retrievability after $t$ days since the last review:
+
+$$R(t,S) = 0.9^{\frac{t}{S}}$$
+
+This is the same as the forgetting curve in FSRS v3.
+
+***
+
+The new stability after a successful review (the user pressed "Hard", "Good" or "Easy"):
+
+$$S^\prime_r(S, D', R) = S \cdot \left(1 + e^{w_6} \cdot (D')^{w_7} \cdot S^{w_8} \cdot (e^{(1-R) \cdot w_9}-1)\right)$$
+
+***
+
+The new stability after forgetting (the user pressed "Again"):
+
+$$S^\prime_f(S, D', R) = w_{10} \cdot (D')^{w_{11}} \cdot S^{w_{12}} \cdot (e^{(1-R) \cdot w_{13}}-1)$$
+
+# FSRS v1
+
+## Default parameters
+
+```python
+[2, 5, 3, -0.7, -0.2, 1, -0.3]
+```
+
+## Formula
+
+> The $w_i$ denotes w[i]. This version uses 7 parameters. The memory state is represented by Stability (S), Difficulty (D), and Lapses (L), the total number of times the card has been forgotten.
+
+***
+
+The retrievability of $t$ days since the last review:
+
+$$R(t,S) = 0.9^{\frac{t}{S}}$$
+
+This is the same as the forgetting curve in FSRS v2 and v3.
+
+***
+
+The initial state after the first rating:
+- Initial Stability: $$S_0(G) = w_0 \cdot 0.25 \cdot 2^{G-1}$$
+- Initial Difficulty: $$D_0(G) = w_1 - (G - 3)$$
+- Initial Lapses: $$L_0(G) = \max(0, 2-G)$$
+  (This means $L_0$ is 1 if the first rating is `Again`, and 0 otherwise.)
+
+***
+
+The new difficulty after review:
+
+$$D^\prime(D, R, G) = \max(0, D + R - 0.25 \cdot 2^{G-1} + 0.1)$$
+
+***
+
+The new stability after a successful review (the user pressed "Hard", "Good" or "Easy"):
+
+$$S^\prime_r(S, D', R) = S \cdot \left(1 + e^{w_2} \cdot (D'+0.1)^{w_3} \cdot S^{w_4} \cdot (e^{(1-R) \cdot w_5}-1)\right)$$
+
+***
+
+The new stability after forgetting (the user pressed "Again"):
+
+$$S^\prime_f(L) = w_0 \cdot e^{w_6 \cdot L}$$
+
+In this version, the post-lapse stability only depends on the total number of lapses.
+
+***
+
+Updating lapses after review:
+
+$$L' = L + \max(0, 2-G)$$
+
+The lapse count is incremented by 1 each time the user presses `Again`.
+
+***
 
 If you find this introduction helpful, I'd be grateful if you could give it a star:
 
