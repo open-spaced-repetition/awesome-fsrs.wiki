@@ -29,6 +29,8 @@ In case you find this article difficult to understand, perhaps you will like thi
 
 > The $w_i$ denotes w[i]. This version uses 21 parameters. The memory state is represented by Stability (S) and Difficulty (D).
 
+***
+
 The formula of stability after a same-day review is changed in this update:
 
 $$S^\prime(S,G) = S \cdot e^{w_{17} \cdot (G - 3 + w_{18})} \cdot S^{-w_{19}}.$$
@@ -56,6 +58,8 @@ where $$factor = 0.9 ^ {-\cfrac{1}{w_{20}}} - 1$$ to ensure $$R(S,S) = 90\\%.$$
 ## Formula
 
 > The $w_i$ denotes w[i]. This version uses 19 parameters. The memory state is represented by Stability (S) and Difficulty (D).
+
+***
 
 The stability after a same-day review:
 
@@ -97,6 +101,8 @@ The other formulas are the same as FSRS-4.5.
 
 > The $w_i$ denotes w[i]. This version uses 17 parameters. The memory state is represented by Stability (S) and Difficulty (D).
 
+***
+
 The formula of forgetting curve is changed in this update.
 
 The retrievability after $t$ days since the last review:
@@ -128,6 +134,8 @@ The new forgetting curve drops sharply before $S$ and flatly after $S$.
 ## Formula
 
 > The $w_i$ denotes w[i]. This version uses 17 parameters. The memory state is represented by Stability (S) and Difficulty (D).
+
+***
 
 The initial stability after the first rating: 
 
@@ -223,6 +231,8 @@ For example, if $D=2$ and $R=0.9$, with default parameters, $S^\prime_f(S=100) =
 ## Formula
 
 > The $w_i$ denotes w[i]. This version uses 13 parameters. The memory state is represented by Stability (S) and Difficulty (D).
+
+***
 
 The initial stability after the first rating: 
 
@@ -329,15 +339,7 @@ The new difficulty after review:
 
 $$D^\prime(D,G) = w_5 \cdot D_0(3) + (1 - w_5) \cdot (D + w_4 \cdot (G - 3))$$
 
-This formula is similar to FSRS v3's. It first computes a temporary new difficulty, then applies mean reversion towards $D_0(3) = w_2 \cdot (-w_3 + 1)$ to prevent "ease hell". The new difficulty is also clamped within $[1, 10]$.
-
-***
-
-The retrievability after $t$ days since the last review:
-
-$$R(t,S) = 0.9^{\frac{t}{S}}$$
-
-This is the same as the forgetting curve in FSRS v3.
+It first computes a temporary new difficulty, then applies mean reversion towards $D_0(3) = w_2 \cdot (-w_3 + 1)$ to prevent "ease hell". The new difficulty is also clamped within $[1, 10]$.
 
 ***
 
@@ -368,8 +370,6 @@ $$S^\prime_f(S, D', R) = w_{10} \cdot (D')^{w_{11}} \cdot S^{w_{12}} \cdot (e^{(
 The retrievability of $t$ days since the last review:
 
 $$R(t,S) = 0.9^{\frac{t}{S}}$$
-
-This is the same as the forgetting curve in FSRS v2 and v3.
 
 ***
 
