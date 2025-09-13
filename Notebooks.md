@@ -35,3 +35,5 @@ Here are some tiny research notebooks based on FSRS:
 [SSP-MMC-FSRS](https://github.com/open-spaced-repetition/SSP-MMC-FSRS)
 
 [expected-workload](https://github.com/open-spaced-repetition/expected-workload)
+
+[fsrs-simplified-optimization](https://github.com/open-spaced-repetition/fsrs-simplified-optimization)
