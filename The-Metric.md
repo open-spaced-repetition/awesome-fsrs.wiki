@@ -1,7 +1,7 @@
 ## Introduction
 Root Mean Square Error in Bins (RMSE (bins)), Log Loss, and Area Under the Receiver Operating Characteristic Curve (AUC) are the three primary metrics used in the SRS Benchmark to judge how well an algorithm predicts recall probability. Together they cover calibration (how close predicted probabilities are to what actually happens) and discrimination (whether higher scores really mean higher success rates).
 
-This page explains each metric, how RMSE (bins) evolved, and why the Spaced Repetition Benchmark does **not** adopt the Universal Metric (UM) proposed by the SuperMemo team.
+This page explains each metric, how RMSE (bins) evolved, and why the SRS Benchmark does **not** adopt the Universal Metric (UM) proposed by the SuperMemo team.
 
 ## Log Loss
 Log Loss tells us how “surprised” the model should be when the real outcome shows up. Imagine the model places a probability bet on each review being remembered: if it says “90 % chance of success” and the learner succeeds, it earns a small penalty; if the learner fails, it pays a large penalty because it was confidently wrong. The only way to keep the average penalty low is to state honest probabilities that match reality.
@@ -12,8 +12,8 @@ $$
 \text{LogLoss} = - \frac{1}{N} \sum_{i=1}^{N} \left(y_i \log p_i + (1 - y_i)\log(1 - p_i)\right)
 $$
 
-* \(y_i\) is the observed outcome (Again = 0, Hard/Good/Easy = 1).
-* \(p_i\) is the algorithm’s predicted chance of success.
+* $y_i$ is the observed outcome (Again = 0, Hard/Good/Easy = 1).
+* $p_i$ is the algorithm’s predicted chance of success.
 
 **Intuition**
 
@@ -81,11 +81,6 @@ The Universal Metric (UM) compares algorithms by letting each “referee” bin 
 For these reasons the SRS Benchmark emphasises metrics that:
 - Depend only on the evaluated algorithm’s predictions and the observed outcomes (Log Loss, AUC).
 - Use review context instead of other models’ outputs to build bins (RMSE (bins)).
-
-## See also
-- Calibration plots
-- Benchmark dataset
-- FSRS optimisation pipeline
 
 ## References
 - SuperMemo, “[Universal metric for cross-comparison of spaced repetition algorithms](https://supermemo.guru/wiki/Universal_metric_for_cross-comparison_of_spaced_repetition_algorithms).”
