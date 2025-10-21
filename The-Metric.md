@@ -1,65 +1,92 @@
-# Introduction
+## Introduction
+Root Mean Square Error in Bins (RMSE (bins)), Log Loss, and Area Under the Receiver Operating Characteristic Curve (AUC) are the three primary metrics used in the SRS Benchmark to judge how well an algorithm predicts recall probability. Together they cover calibration (how close predicted probabilities are to what actually happens) and discrimination (whether higher scores really mean higher success rates).
 
-Root Mean Square Error in Bins (RMSE (bins)) is a metric designed to measure how well FSRS and other spaced repetition algorithms can predict the probability of recall (R).
+This page explains each metric, how RMSE (bins) evolved, and why the Spaced Repetition Benchmark does **not** adopt the Universal Metric (UM) proposed by the SuperMemo team.
 
-In our benchmark experiment, we discovered that the RMSE (bins) metric can be easily cheated. So, we modified the binning method to guard against certain methods of cheating.
+## Log Loss
+Log Loss tells us how “surprised” the model should be when the real outcome shows up. Imagine the model places a probability bet on each review being remembered: if it says “90 % chance of success” and the learner succeeds, it earns a small penalty; if the learner fails, it pays a large penalty because it was confidently wrong. The only way to keep the average penalty low is to state honest probabilities that match reality.
 
-## Old method of calculating RMSE (bins)
+Log Loss is also the negative log-likelihood of the data under a Bernoulli model. Minimising Log Loss is therefore equivalent to finding the probabilities that make the observed review sequence most likely.
 
-​1​​\) ​Group the predicted values of R into bins. For example, let's group some predictions between 0.8 and 0.9 in the bin 1:
+$$
+\text{LogLoss} = - \frac{1}{N} \sum_{i=1}^{N} \left(y_i \log p_i + (1 - y_i)\log(1 - p_i)\right)
+$$
 
-    Bin 1 (predictions): [0.81, 0.82, 0.83, 0.84, 0.85, 0.86]
+* \(y_i\) is the observed outcome (Again = 0, Hard/Good/Easy = 1).
+* \(p_i\) is the algorithm’s predicted chance of success.
 
-2\) For each bin, record the actual outcome of a review, either 1 or 0. Again = 0. Hard/Good/Easy = 1.
+**Intuition**
 
-    Bin 1 (actual): [0, 1, 1, 1, 1, 1]
+- Keep betting high when you’re right and low when you’re wrong; that keeps the “surprise bill” small.
+- Confident mistakes explode the bill, so the best strategy is to express genuine probabilities.
+- The score depends only on the model’s own predictions and the observed outcomes, so other algorithms cannot distort it.
 
-3\) Calculate the average of all predictions within a bin.
+## AUC
+The Area Under the ROC Curve measures how well an algorithm orders cards from easiest to hardest.
 
-    Bin 1 average (predictions) = mean([0.81, 0.82, 0.83, 0.84, 0.85, 0.86]) = 0.835
+1. Sweep a decision threshold across 0–1 and plot True Positive Rate vs. False Positive Rate.
+2. Compute the area under that curve: perfect ordering yields 1.0, random ordering ~0.5.
 
-4\) Calculate the average of all actual outcomes.
+**Intuition**
 
-    Bin 1 average (actual) = mean([0, 1, 1, 1, 1, 1]) = 0.833
+- Threshold-free: it evaluates ranking quality across all cut-offs.
+- Robust to class imbalance: useful when review decks are biased toward success or failure.
+- Complements Log Loss: a model can rank cards well yet be poorly calibrated, so we track both.
 
-5\) Calculate the squared difference between the average of the predictions and the average of the actual review outcomes.
+## RMSE (bins)
+RMSE (bins) measures calibration across regions of the review feature space instead of individual reviews.
 
-6\) Repeat steps 2-5 for each bin. The number of bins is arbitrary. The number of reviews in each bin is used for weighting.
+### Old method
+1. Group predicted probabilities into bins (e.g., 0.8–0.9).
+2. Gather actual outcomes for each bin.
+3. Compare the bin averages of prediction vs. outcome.
+4. Weight by the number of reviews in each bin and compute:
 
-7\) Calculate the final value using the following formula: 
+$$
+RMSE(bins) = \sqrt{\frac{\sum_{i=1}^{n} w_i \left(\overline{R}_{\text{predicted}, i} - \overline{R}_{\text{measured}, i}\right)^2}{\sum_{i=1}^{n} w_i}}
+$$
 
-$$RMSE(bins)=\sqrt\frac{\sum\limits\_{i=1}^{n} w\_{i} \cdot ({\overline{R}\_{i}}\_{\text{predicted}}-{\overline{R}\_{i}}\_{\text{measured}})^2}{\sum\limits_{i=1}^{n} w\_{i}}$$
+### How it could be cheated (old method)
+An algorithm could push most predictions into a single bin and output the dataset’s average recall rate. RMSE (bins) would then approach zero even though the model learned nothing. Reducing prediction variance similarly hides miscalibration.
 
-where,
-- $\overline{R}\_{\text{predicted}}$ is the average of predicted probabilities of recall within a given bin,
-$\overline{R}\_{\text{measured}}$ is the average of actual review outcomes within a given bin,
-- $w$ is the number of reviews within a given bin, and
-- $n$ is the number of bins.
+![Calibration comparison](https://github.com/open-spaced-repetition/fsrs4anki/assets/83031600/338d8d81-9389-4d91-9cca-5b9b6551d548)
 
+### New method
+To resist gaming, bins are now defined by features independent of the algorithm’s predictions:
 
-## How it could be cheated
+- Interval length
+- Number of prior reviews
+- Number of lapses
 
-If an algorithm bets a constant number on each review that is precisely equal to the average retention in the dataset, it will achieve an RMSE (bins) of 0. This is an extreme example, but even an algorithm that does not cheat so blatantly can still cheat subtly by reducing the variance of its predictions.
+Each feature is rounded with fixed schedules; reviews sharing the same rounded tuple fall into the same bin.
 
-The calibration graph on the left is from an algorithm that doesn't cheat; the calibration graph on the right is from a cheating algorithm.
-
-![311506217-948f32d0-a1f9-4b4e-b0be-0964105bb284](https://github.com/open-spaced-repetition/fsrs4anki/assets/83031600/338d8d81-9389-4d91-9cca-5b9b6551d548)
-
-## New method of calculating RMSE (bins)
-
-The main difference is the binning method. Instead of grouping algorithmic predictions and the review outcomes based on the predicted R, the new method groups them based on three features: the interval length, the number of reviews, and the number of lapses (instances when the user pressed Again). The values of these three features are rounded using formulas designed for this metric. These formulas are arbitrary and can be adjusted. Then, reviews are grouped into bins based on the rounded values. For example, reviews with interval length = 100, n(reviews) = 7, n(lapses) = 0 and reviews with interval length = 101, n(reviews) = 7, n(lapses) = 0 would both fall into the same bin *after rounding*. Previously, the bin into which the value of predicted R would fall was determined by its distribution. Binning is now independent of the distribution of predicted R.
-
-Below is the pseudocode for rounding functions:
-
-```py
+```python
 delta_t = round(2.48 * power(2.57, floor(log(x)/log(2.57))), 2)
-
 n_reviews = round(1.52 * power(1.58, floor(log(x)/log(1.58))), 0)
-
 n_lapses = round(1.4 * power(1.48, floor(log(x)/log(1.48))), 0) if x != 0 else 0
 ```
 
-## How it could still be cheated
+### Remaining weakness
+The revised method can still be gamed if an adversarial algorithm records \(\overline{R}_{\text{measured}}\) for each bin and deliberately sets predictions to keep \(\overline{R}_{\text{predicted}}\) equal to that value. Hence RMSE (bins) is always read alongside Log Loss and AUC.
 
-The new method for calculating RMSE (bins) is still cheatable. A cheating algorithm that is aware of the RMSE (bins) metric can explicitly keep track of ${\overline{R}\_{i}}\_{\text{measured}}$ and craft ${\overline{R}\_{i}}\_{\text{predicted}}$ through its predictions, in order to minimize
-$({\overline{R}\_{i}}\_{\text{predicted}}-{\overline{R}\_{i}}\_{\text{measured}})^2$.
+## Why the SRS Benchmark does not use the Universal Metric
+The Universal Metric (UM) compares algorithms by letting each “referee” bin reviews using its own predictions. Although the idea is appealing, it clashes with the goals of an open benchmark:
+
+1. **Dependence on referee predictions** — UM requires every competitor’s probabilities, tying a player’s score to another model’s behaviour.
+2. **Group-level exploitability** — Because UM only checks bin averages, an adversary can track those averages and force its UM close to zero without understanding memory. Our `ADVERSARIAL` baseline demonstrates this in practice ([pull request #88](https://github.com/open-spaced-repetition/fsrs-vs-sm17/pull/88)).
+3. **Causality issues** — In real deployments the referee’s prediction might not be known before the player has to respond.
+4. **No discrimination signal** — UM ignores ranking ability; a model that nails bin averages but cannot tell cards apart gets a perfect score.
+5. **Opaque specification** — SuperMemo has not published the exact evaluation code, which limits reproducibility.
+
+For these reasons the SRS Benchmark emphasises metrics that:
+- Depend only on the evaluated algorithm’s predictions and the observed outcomes (Log Loss, AUC).
+- Use review context instead of other models’ outputs to build bins (RMSE (bins)).
+
+## See also
+- Calibration plots
+- Benchmark dataset
+- FSRS optimisation pipeline
+
+## References
+- SuperMemo, “[Universal metric for cross-comparison of spaced repetition algorithms](https://supermemo.guru/wiki/Universal_metric_for_cross-comparison_of_spaced_repetition_algorithms).”
+- Open Spaced Repetition Community, “[Adversarial exploit of UM](https://github.com/open-spaced-repetition/fsrs-vs-sm17/pull/88).”
