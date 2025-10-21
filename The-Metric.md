@@ -67,7 +67,7 @@ n_lapses = round(1.4 * power(1.48, floor(log(x)/log(1.48))), 0) if x != 0 else 0
 ```
 
 ### Remaining weakness
-The revised method can still be gamed if an adversarial algorithm records \(\overline{R}_{\text{measured}}\) for each bin and deliberately sets predictions to keep \(\overline{R}_{\text{predicted}}\) equal to that value. Hence RMSE (bins) is always read alongside Log Loss and AUC.
+The revised method can still be gamed if an adversarial algorithm records $\overline{R}_{\text{measured}}$ for each bin and deliberately sets predictions to keep $\overline{R}_{\text{predicted}}$ equal to that value. Hence RMSE (bins) is always read alongside Log Loss and AUC.
 
 ## Why the SRS Benchmark does not use the Universal Metric
 The Universal Metric (UM) compares algorithms by letting each “referee” bin reviews using its own predictions. Although the idea is appealing, it clashes with the goals of an open benchmark:
