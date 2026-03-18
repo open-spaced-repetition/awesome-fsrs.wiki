@@ -706,4 +706,4 @@ Original link: https://l-m-sherlock.github.io/thoughts-memo/post/srs_algorithm_i
 
 If you find this introduction helpful, I'd be grateful if you could give it a star.
 
-[![Star on GitHub](https://img.shields.io/github/stars/open-spaced-repetition/fsrs4anki.svg?style=social)](https://github.com/open-spaced-repetition/fsrs4anki)
+[![Star on GitHub](https://img.shields.io/github/stars/open-spaced-repetition/awesome-fsrs.svg?style=social)](https://github.com/open-spaced-repetition/awesome-fsrs)

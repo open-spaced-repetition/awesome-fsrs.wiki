@@ -1,6 +1,6 @@
 The FSRS (Free Spaced Repetition Scheduler) algorithm originates in the [DHP model from MaiMemo](https://www.maimemo.com/paper/), which is a variant of the DSR (Difficulty, Stability, Retrievability) model used to predict memory states.
 
-Here is a visualizer to preview the interval with specific parameters and review history: [Anki FSRS Visualizer (open-spaced-repetition.github.io)](https://open-spaced-repetition.github.io/anki_fsrs_visualizer/).
+Here is a visualizer to preview the interval with specific parameters and review history: [FSRS Visualizer (open-spaced-repetition.github.io)](https://open-spaced-repetition.github.io/anki_fsrs_visualizer/).
 
 In case you find this article difficult to understand, perhaps you will like this more: [https://expertium.github.io/Algorithm.html.](https://expertium.github.io/Algorithm.html)
 
@@ -11,7 +11,7 @@ In case you find this article difficult to understand, perhaps you will like thi
   - $S^\prime_r$: new stability after recall
   - $S^\prime_f$: new stability after forgetting
 - $D$: Difficulty ( $D \in [1, 10]$ )
-- $G$: Grade (rating at Anki):
+- $G$: Grade/Rating:
   - $1$: `again`
   - $2$: `hard`
   - $3$: `good`
@@ -291,7 +291,7 @@ The following 3D visualization could help understand.
 
 In FSRS, a delay in reviewing (i.e., overdue reviews) affects the next interval as follows:
 
-As the delay increases, retrievability (R) decreases. If the review was successful, the subsequent stability (S) would be higher, according to point 3 above. However, instead of increasing linearly with the delay like the SM-2/Anki algorithm, the subsequent stability converges to an upper limit, which depends on your FSRS parameters.
+As the delay increases, retrievability (R) decreases. If the review was successful, the subsequent stability (S) would be higher, according to point 3 above. However, instead of increasing linearly with the delay like the SM-2 algorithm, the subsequent stability converges to an upper limit, which depends on your FSRS parameters.
 
 ***
 
@@ -411,4 +411,4 @@ The lapse count is incremented by 1 each time the user presses `Again`.
 
 If you find this introduction helpful, I'd be grateful if you could give it a star:
 
-[![Star on GitHub](https://img.shields.io/github/stars/open-spaced-repetition/fsrs4anki.svg?style=social)](https://github.com/open-spaced-repetition/fsrs4anki)
+[![Star on GitHub](https://img.shields.io/github/stars/open-spaced-repetition/awesome-fsrs.svg?style=social)](https://github.com/open-spaced-repetition/awesome-fsrs)

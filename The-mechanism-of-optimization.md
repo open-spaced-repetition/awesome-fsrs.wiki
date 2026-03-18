@@ -1,12 +1,12 @@
 The optimizer applies *Maximum Likelihood Estimation* and *Backpropagation Through Time* to estimate the stability of memory and learn the laws of memory from time-series review logs. Then, it can find the optimal retention to minimize the repetitions via the stochastic shortest path algorithm.
 
-FSRS is based on the **DSR** (Difficulty, Stability, Retrievability) memory model. The **DSR** model uses seventeen parameters and six equations to describe memory dynamics during spaced repetition practice (For details, see [The Algorithm](https://github.com/open-spaced-repetition/fsrs4anki/wiki/The-Algorithm)).
+FSRS is based on the **DSR** (Difficulty, Stability, Retrievability) memory model. The **DSR** model uses seventeen parameters and six equations to describe memory dynamics during spaced repetition practice (For details, see [The Algorithm](https://github.com/open-spaced-repetition/awesome-fsrs/wiki/The-Algorithm)).
 
 Here is a brief introduction to the training process of FSRS.
 
-# Pre-processing Anki's review logs
+# Pre-processing review logs
 
-The database schema of Anki's review logs is as follows (Copy from [Database Structure](https://github.com/ankidroid/Anki-Android/wiki/Database-Structure)):
+The database schema of review logs is as follows (Copy from [Database Structure](https://github.com/ankidroid/Anki-Android/wiki/Database-Structure)):
 ```SQL
 -- revlog is a review history; it has a row for every review you've ever done!
 CREATE TABLE revlog (
