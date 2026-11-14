@@ -150,7 +150,7 @@ The current difficulty is used to calculate retrievability and update stability 
 
 ## Optimization
 
-FSRS-7 optimizes all its parameters jointly. The interval solver then finds the interval that corresponds to the requested retention. See the [srs-benchmark repository](https://github.com/open-spaced-repetition/srs-benchmark) for the training pipeline and the [FSRS Visualizer](https://open-spaced-repetition.github.io/anki_fsrs_visualizer/) to explore review histories and parameter values.
+FSRS-7 optimizes all its parameters jointly. The interval solver then finds the interval that corresponds to the requested retention. See the [srs-benchmark repository](https://github.com/open-spaced-repetition/srs-benchmark) for the training pipeline.
 
 ---
 
