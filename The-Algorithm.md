@@ -17,7 +17,16 @@ The FSRS (Free Spaced Repetition Scheduler) algorithm originates in the [DHP mod
 
 FSRS-7 keeps the Difficulty, Stability, and Retrievability (DSR) framework, but represents stability with two values: long-term stability ($S_{\mathrm{long}}$) and short-term stability ($S_{\mathrm{short}}$). Its stored state is $(S_{\mathrm{long}}, S_{\mathrm{short}}, D)$; retrievability is computed from that state and the elapsed time.
 
-FSRS-7 uses 34 parameters in total. Eleven parameters control the forgetting curve. The equations below use zero-based parameter indices, so $w_i$ refers to element $i$ of the parameter array. For the implementation and current default parameters, see [srs-benchmark](https://github.com/open-spaced-repetition/srs-benchmark).
+FSRS-7 uses 34 parameters in total. Eleven parameters control the forgetting curve. The equations below use zero-based parameter indices, so $w_i$ refers to element $i$ of the parameter array. The default parameters are:
+
+```python
+[0.1104, 2.2395, 3.9221, 11.7841, 6.1686, 0.6457, 3.6807, 1.9795, 0.0, 1.3826,
+ 0.7024, 0.5999, 0.8146, 0.6398, 1.0, 1.3207, 0.6707, 3.8668, 0.4416, 0.0934,
+ 1.8631, 0.6162, 1.0869, 0.1567, 0.0801, 0.2421, 0.9464, 0.1433, 0.7145,
+ 0.0, 0.5667, 0.3734, 0.5333, 0.3048]
+```
+
+These are the default parameters from [`init_w` in `fsrs_v7.py`](https://github.com/open-spaced-repetition/srs-benchmark/blob/main/models/fsrs_v7.py).
 
 ## Retrievability
 
@@ -57,26 +66,32 @@ R(t) &= \frac{W_{\mathrm{short}}R_{\mathrm{short}}(t)
 \end{aligned}
 $$
 
-The short-term curve and its weight do not depend on difficulty. Difficulty affects the long-term component's time scale and the long-term weight. The weights also depend on the two stability values, so the shape of the final curve can differ between cards and change as a card's stability changes after reviews.
+R is the final output. It's a weighted average of R_short and R_long. The weights *themselves* depend on S_short and S_long. This means that the shape of the forgetting curve can vary not only between users, and not even only between cards, but **even change over the course of a card's lifetime**. Also, the shape of the curve depends on Difficulty now; see W_long and R_long.
 
-The curve has 11 parameters ($w_{23}$ through $w_{33}$). More parameters can increase the risk of overfitting, but FSRS-7 has lower log loss than FSRS-6 in the [srs-benchmark](https://github.com/open-spaced-repetition/srs-benchmark), which evaluates models using time-series splits. This is evidence of better generalization in that benchmark.
+d_short and f_short control the shape of the short-term forgetting curve. W_short controls whether the final curve is more similar to the short-term curve or to the long-term curve. A greater W_short means that the final curve is more similar to the short-term curve. Note that the short-term curve's shape and weight don't depend on Difficulty.
 
-Unlike older versions, FSRS-7 supports fractional intervals and can model reviews that happen on the same day. Since the final curve is a mixture of two curves, there is no direct formula for the interval at a requested retention. The interval is found numerically by searching for $t$ such that $R(t)$ matches the target retention.
+d_long and f_long control the shape of the long-term forgetting curve. A greater W_long means that the final curve is more similar to the long-term curve. W_long depends on D. R_long also has another factor, e^((w_32 - 0.3)(D-5)). You can think of that factor this way: for difficult cards, it's *as if* time passes faster. Every minute, 3 minutes pass for a difficult card. That may sound silly, but I can't think of a better way to explain it. The long-term curve's shape and weight both depend on D.
 
-In older versions, stability $S$ was the time for retrievability to fall from 100% to 90%. For FSRS-7, neither $S_{\mathrm{long}}$ nor $S_{\mathrm{short}}$ has that meaning. The time at which the combined curve reaches 90% can still be calculated separately when needed.
+In total, FSRS-7's curve has 11 parameters. While it may seem like it will overfit and fail to generalize, it has lower log loss in the [srs-benchmark](https://github.com/open-spaced-repetition/srs-benchmark), which uses time series splits. Simply put, this formula works better on data that FSRS wasn't trained on, compared to FSRS-6's one-parameter formula.
+
+Also, unlike all previous versions that were designed to work with integer interval lengths (0 days, 1 day, 2 days, etc.), FSRS-7 is designed to work with fractional interval lengths. So **FSRS-7 can finally properly model the forgetting curve during same-day reviews**, which no previous FSRS version was good at.
+
+Unlike previous versions, where the interval at a given level of desired retention could be calculated analytically (aka using a single formula), this is no longer possible in FSRS-7, so intervals are calculated iteratively.
+
+Also, in previous versions, memory stability—the amount of time needed for R to drop from 100% to 90%, which I'll call S90—was both a number used internally and a number the user could see. In FSRS-7, S90 is not used internally, but it can still be calculated separately; for example, to be shown in Anki's Stats window.
 
 ## Stability
 
 ### Initial stability
 
-The first rating selects the initial long-term stability. The short-term stability starts at 80% of the long-term stability:
+Since both formulas require the previous value of S to calculate the next value of S, they cannot be used to estimate initial stability after the first review, since there is no such thing as a "zeroth review". So the initial stability values for the four answer buttons (Again, Hard, Good, Easy) are learnable parameters. FSRS-6 estimated them separately from the main optimization. In FSRS-7 all parameters are optimized jointly, without using different methods for different parameters. The short-term stability starts at 80% of the long-term stability:
 
 $$
 S_{\mathrm{long},0}=w_{G-1}, \qquad
 S_{\mathrm{short},0}=0.8S_{\mathrm{long},0}.
 $$
 
-Here, $G=1$ means Again, $G=2$ Hard, $G=3$ Good, and $G=4$ Easy. Thus, $w_0,w_1,w_2,w_3$ are the initial long-term stability values for Again, Hard, Good, and Easy, respectively.
+Here, $G=1$ means Again, $G=2$ Hard, $G=3$ Good, and $G=4$ Easy. For example, $S_{\mathrm{long},0}(1)=w_0$ is the initial long-term stability when the first rating is Again, and $S_{\mathrm{long},0}(4)=w_3$ when the first rating is Easy.
 
 ### After a successful review
 
@@ -92,13 +107,21 @@ $$
 
 The rating multipliers are:
 
-$$
-H(a,G)=\begin{cases}w_{a+6},&G=2,\\1,&G\ne2,\end{cases}
-\qquad
-E(a,G)=\begin{cases}w_{a+7},&G=4,\\1,&G\ne4.\end{cases}
-$$
+$H(a,G)=w_{a+6}$ when $G=2$; otherwise, $H(a,G)=1$.
 
-For successful ratings (Hard, Good, or Easy), $S_{\mathrm{Inc}}\ge 1$, so stability does not decrease. For the same stability, difficulty, and rating, lower retrievability gives a larger stability increase. For the same difficulty, retrievability, and rating, the proportional increase becomes smaller as stability grows. A larger difficulty also reduces the increase.
+$E(a,G)=w_{a+7}$ when $G=4$; otherwise, $E(a,G)=1$.
+
+The new value of memory stability is equal to the previous value multiplied by a factor called S_Inc (Inc stands for "increase"). S_Inc >= 1. In other words, **memory stability cannot decrease if the review was successful**. Easy, Good, and Hard all count as "success"; Again counts as a memory "lapse". That's why you shouldn't use Hard as a failing grade, only as a passing grade.
+
+Let SInc (the increase in stability) denote S'_r/S, which is equivalent to Anki's factor.
+
+**Important takeaway number one: the larger the value of D, the smaller the SInc value. This means that the increase in memory stability for difficult material is smaller than for easy material.**
+
+**Important takeaway number two: the larger the value of S, the smaller the SInc value. This means that the higher the stability of the memory, the harder it becomes to make the memory even more stable. Memory stability tends to saturate.**
+
+**Important takeaway number three: the smaller the value of R, the larger the SInc value. This means that the best time to review your material is when you almost forgot it (provided that you succeeded in recalling it).**
+
+If that sounds counter-intuitive, imagine if the opposite were true. Imagine that the best time to review your material were when you knew it perfectly (R is very close to 100%). There is no reason to review something if you know it perfectly, so this can't be true.
 
 ### After a lapse
 
@@ -116,13 +139,13 @@ As above, use $a=7$ for the long-term value and $a=15$ for the short-term value.
 
 $$S'_{\mathrm{short}}=\min\left(S'_{\mathrm{short}},0.8S'_{\mathrm{long}}\right).$$
 
-The minimum prevents either post-lapse stability from exceeding its value before the lapse. The additional cap keeps the short-term stability at or below 80% of the updated long-term stability after Again.
+min() is necessary to ensure that post-lapse stability can never be greater than stability before the lapse. After a lapse, S_short is also capped at 80% of the new S_long. In FSRS-6 there was a D-related term, but it turns out that this formula works just fine even without D, so in FSRS-7 it no longer depends on D.
 
 ## Difficulty
 
 ### Initial difficulty
 
-Initial difficulty is determined by the first rating and is clamped to the range $[1,10]$:
+Initial D, after the first review:
 
 $$
 D_{\mathrm{init}}(G)=\mathrm{clamp}\left(w_4-e^{w_5(G-1)}+1,1,10\right).
@@ -130,13 +153,11 @@ $$
 
 ### After later reviews
 
-Difficulty changes with the rating. For Again, the update is also scaled by retrievability. Define:
+D formula for all other reviews:
 
-$$
-L=\begin{cases}R+0.1,&G=1,\\1,&G\ne1.\end{cases}
-$$
+$L=R+0.1$ if $G=1$; $L=1$ otherwise.
 
-Then calculate the rating-based change, apply linear damping, and move the result slightly toward the initial difficulty for Easy:
+L is a new term that makes D depend on R, **but only when you press Again, not Hard, Good, or Easy**. In other words, **it makes difficulty updates depend on how likely you were to recall the card if you ended up forgetting it (pressing Again).** However, it only improves accuracy very mildly, and if someone wanted to simplify FSRS-7, this could easily be cut out.
 
 $$
 \begin{aligned}
@@ -146,7 +167,7 @@ D' &= \mathrm{clamp}\left(0.01D_{\mathrm{init}}(4)
 \end{aligned}
 $$
 
-The current difficulty is used to calculate retrievability and update stability for the current review. The updated difficulty is used for the next review. The factor $(10-D)/9$ reduces the size of difficulty changes as $D$ approaches 10. The 0.01/0.99 mean reversion pulls difficulty slightly toward its initial value for Easy.
+(10-D)/9 has a damping effect: as D approaches 10, updates shrink so that D is never exactly 10, only *approaching* 10. Additionally, D is very slightly pulled toward the initial D for Easy. 0.01 and 0.99 were previously one optimizable parameter, but it turned out that using constants doesn't affect accuracy at all, so that parameter was removed.
 
 ## Optimization
 
