@@ -55,13 +55,14 @@ $$
 W_{\mathrm{short}} &= w_{27}S_{\mathrm{short}}^{-w_{29}}, \\
 W_{\mathrm{long}} &= w_{28}S_{\mathrm{long}}^{w_{30}}
  e^{(w_{31}-0.5)(D-5)}, \\
-R(t) &= \frac{W_{\mathrm{short}}R_{\mathrm{short}}(t)
+R(t) &= 10^{-5}+(1-2\cdot10^{-5})
+\frac{W_{\mathrm{short}}R_{\mathrm{short}}(t)
  +W_{\mathrm{long}}R_{\mathrm{long}}(t)}
  {W_{\mathrm{short}}+W_{\mathrm{long}}}.
 \end{aligned}
 $$
 
-The short-term curve and its weight do not depend on difficulty. Difficulty changes the long-term curve's time scale and the long-term weight. The weights also depend on the two stability values, so the shape of the final curve can differ between cards and change as a card's stability changes after reviews.
+The short-term curve and its weight do not depend on difficulty. Difficulty affects the long-term component's time scale and the long-term weight. The weights also depend on the two stability values, so the shape of the final curve can differ between cards and change as a card's stability changes after reviews.
 
 The curve has 11 parameters ($w_{23}$ through $w_{33}$). More parameters can increase the risk of overfitting, but FSRS-7 has lower log loss than FSRS-6 in the [srs-benchmark](https://github.com/open-spaced-repetition/srs-benchmark), which evaluates models using time-series splits. This is evidence of better generalization in that benchmark.
 
