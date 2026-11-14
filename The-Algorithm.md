@@ -1,8 +1,6 @@
 The FSRS (Free Spaced Repetition Scheduler) algorithm originates in the [DHP model from MaiMemo](https://www.maimemo.com/paper/), which is a variant of the DSR (Difficulty, Stability, Retrievability) model used to predict memory states.
 
-Here is a visualizer to preview the interval with specific parameters and review history: [FSRS Visualizer (open-spaced-repetition.github.io)](https://open-spaced-repetition.github.io/anki_fsrs_visualizer/).
-
-In case you find this article difficult to understand, perhaps you will like this more: [https://expertium.github.io/Algorithm.html.](https://expertium.github.io/Algorithm.html)
+Here is a FSRS-6 visualizer to preview the interval with specific parameters and review history: [FSRS Visualizer (open-spaced-repetition.github.io)](https://open-spaced-repetition.github.io/anki_fsrs_visualizer/).
 
 # Symbol
 
@@ -55,8 +53,7 @@ $$
 W_{\mathrm{short}} &= w_{27}S_{\mathrm{short}}^{-w_{29}}, \\
 W_{\mathrm{long}} &= w_{28}S_{\mathrm{long}}^{w_{30}}
  e^{(w_{31}-0.5)(D-5)}, \\
-R(t) &= 10^{-5}+(1-2\cdot10^{-5})
-\frac{W_{\mathrm{short}}R_{\mathrm{short}}(t)
+R(t) &= \frac{W_{\mathrm{short}}R_{\mathrm{short}}(t)
  +W_{\mathrm{long}}R_{\mathrm{long}}(t)}
  {W_{\mathrm{short}}+W_{\mathrm{long}}}.
 \end{aligned}
@@ -130,7 +127,7 @@ The minimum prevents either post-lapse stability from exceeding its value before
 Initial difficulty is determined by the first rating and is clamped to the range $[1,10]$:
 
 $$
-D_{\mathrm{init}}(G)=\operatorname{clamp}\left(w_4-e^{w_5(G-1)}+1,1,10\right).
+D_{\mathrm{init}}(G)=\mathrm{clamp}\left(w_4-e^{w_5(G-1)}+1,1,10\right).
 $$
 
 ### After later reviews
@@ -146,7 +143,7 @@ Then calculate the rating-based change, apply linear damping, and move the resul
 $$
 \begin{aligned}
 \Delta D &= -w_6(G-3)\frac{10-D}{9}L, \\
-D' &= \operatorname{clamp}\left(0.01D_{\mathrm{init}}(4)
+D' &= \mathrm{clamp}\left(0.01D_{\mathrm{init}}(4)
  +0.99(D+\Delta D),1,10\right).
 \end{aligned}
 $$
