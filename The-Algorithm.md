@@ -119,9 +119,7 @@ Important takeaway number one: the larger the value of D, the smaller the SInc v
 
 Important takeaway number two: the larger the value of S, the smaller the SInc value. This means that the higher the stability of the memory, the harder it becomes to make the memory even more stable. Memory stability tends to saturate.
 
-Important takeaway number three: the smaller the value of R, the larger the SInc value. This means that the best time to review your material is when you almost forgot it (provided that you succeeded in recalling it).
-
-If that sounds counter-intuitive, imagine if the opposite was true. Imagine that the best time to review your material is when you know it perfectly (R is very close to 100%). There is no reason to review something if you know it perfectly, so this can't be true.
+Important takeaway number three: the smaller the value of R, the larger the SInc value. This means that the best time to review your material is when you almost forgot it (provided that you succeeded in recalling it). If this sounds counter-intuitive, imagine if the opposite was true. Imagine that the best time to review your material is when you know it perfectly (R is very close to 100%). There is no reason to review something if you know it perfectly, so this can't be true.
 
 ### After a lapse
 
