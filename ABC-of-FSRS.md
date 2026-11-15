@@ -16,7 +16,7 @@ To estimate the DSR values, FSRS analyzes the user’s review history and uses m
 
 Users should not tweak the parameters manually. To adjust scheduling, all you need to do is choose an appropriate desired-retention value. Values between 70% and 97% are considered reasonable. FSRS lets users target a specific retention value, allowing them to balance how much they remember against how many reviews they need to do. Higher retention leads to more reviews per day.
 
-Besides allowing users to control their desired retention, FSRS has other advantages over the SM-2 algorithm. With FSRS, users have to do 20–30% fewer reviews than with the SM-2 algorithm to achieve the same retention level (2026-02-12 update: this figure is based on simulation results). FSRS is also much better at scheduling cards that have been reviewed late—for example, after the user took a break from spaced repetition for a few weeks or months.
+Besides allowing users to control their desired retention, FSRS has other advantages over the SM-2 algorithm. With FSRS, users have to do 20–30% fewer reviews than with the SM-2 algorithm to achieve the same retention level (2026-02-12 update: this figure is based on very old simulation results, take it with a grain of salt). FSRS is also much better at scheduling cards that have been reviewed late—for example, after the user took a break from spaced repetition for a few weeks or months.
 
 To see how FSRS performs compared with other algorithms, read [Benchmark](https://github.com/open-spaced-repetition/fsrs-benchmark) and [FSRS vs SM-17](https://github.com/open-spaced-repetition/fsrs-vs-sm17). SM-17 is one of the most recent SuperMemo algorithms.
 
