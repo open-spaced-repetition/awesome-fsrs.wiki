@@ -113,7 +113,7 @@ $E(a,G)=w_{a+7}$ when $G=4$; otherwise, $E(a,G)=1$.
 
 The new value of memory stability is equal to the previous value multiplied by a factor called S_Inc (Inc stands for "increase"). S_Inc >= 1. In other words, memory stability cannot decrease if the review was successful. Easy, Good, and Hard all count as "success"; Again counts as a memory "lapse". That's why you shouldn't use Hard as a failing grade, only as a passing grade.
 
-Let SInc (the increase in stability) denote S'_r/S.
+Let SInc (the increase in stability) denote S'/S.
 
 Important takeaway number one: the larger the value of D, the smaller the SInc value. This means that the increase in memory stability for difficult material is smaller than for easy material.
 
