@@ -6,7 +6,7 @@ FSRS is based on the [DHP model](https://www.maimemo.com/paper/), which in turn 
 
 * Retrievability (R): The probability that a person can successfully recall a particular piece of information at a given moment. It depends on the time elapsed since the last review and the memory stability (S).
 
-* Stability (S): In FSRS-6 and earlier versions, S is the time, in days, required for R to decrease from 100% to 90%. For example, S = 365 means that, under those versions, a year will pass before the probability of recalling a particular card drops to 90%. FSRS-7 uses two stability values, S_long and S_short. Neither value directly means the time for R to drop to 90%; that time (S90) can be calculated separately from the combined forgetting curve.
+* Stability (S): In FSRS-6 and earlier versions, S is the time, in days, required for R to decrease from 100% to 90%. For example, S = 365 means that, under those versions, a year will pass before the probability of recalling a particular card drops to 90%. FSRS-7 uses two stability values, S_long and S_short. Neither value means the amount of time for R to drop to 90%; that time (S90) can be calculated separately from the combined forgetting curve.
 
 * Difficulty (D): The inherent complexity of a particular piece of information. It represents how difficult it is to increase memory stability after a review. In FSRS, it affects how quickly stability—and hence intervals—grows after each review.
 
