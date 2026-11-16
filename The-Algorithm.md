@@ -113,13 +113,13 @@ $E(a,G)=w_{a+7}$ when $G=4$; otherwise, $E(a,G)=1$.
 
 The new value of memory stability is equal to the previous value multiplied by a factor called S_Inc (Inc stands for "increase"). S_Inc >= 1. In other words, memory stability cannot decrease if the review was successful. Easy, Good, and Hard all count as "success"; Again counts as a memory "lapse". That's why you shouldn't use Hard as a failing grade, only as a passing grade.
 
-Let SInc (the increase in stability) denote S'/S.
+Let S_Inc (the increase in stability) denote S'/S.
 
-Important takeaway number one: the larger the value of D, the smaller the SInc value. This means that the increase in memory stability for difficult material is smaller than for easy material.
+Important takeaway number one: the larger the value of D, the smaller the S_Inc value. This means that the increase in memory stability for difficult material is smaller than for easy material.
 
-Important takeaway number two: the larger the value of S, the smaller the SInc value. This means that the higher the stability of the memory, the harder it becomes to make the memory even more stable. Memory stability tends to saturate.
+Important takeaway number two: the larger the value of S, the smaller the S_Inc value. This means that the higher the stability of the memory, the harder it becomes to make the memory even more stable. Memory stability tends to saturate.
 
-Important takeaway number three: the smaller the value of R, the larger the SInc value. This means that the best time to review your material is when you almost forgot it (provided that you succeeded in recalling it). If this sounds counter-intuitive, imagine if the opposite was true. Imagine that the best time to review your material is when you know it perfectly (R is very close to 100%). There is no reason to review something if you know it perfectly, so this can't be true.
+Important takeaway number three: the smaller the value of R, the larger the S_Inc value. This means that the best time to review your material is when you almost forgot it (provided that you succeeded in recalling it). If this sounds counter-intuitive, imagine if the opposite was true. Imagine that the best time to review your material is when you know it perfectly (R is very close to 100%). There is no reason to review something if you know it perfectly, so this can't be true.
 
 ### After a lapse
 
