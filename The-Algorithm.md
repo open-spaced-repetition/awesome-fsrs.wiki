@@ -165,7 +165,7 @@ D' &= \mathrm{clamp}\left(0.01D_{\mathrm{init}}(4)
 \end{aligned}
 $$
 
-(10-D)/9 has a damping effect: as D approaches 10, updates shrink so that D is never exactly 10, only approaching 10. Additionally, D is very slightly pulled toward the initial D for Easy. 0.01 and 0.99 were previously one optimizable parameter, but it turned out that using constants doesn't affect log loss at all, so that parameter was removed.
+(10-D)/9 has a damping effect: as D approaches 10, updates shrink so that D is never exactly 10, only approaching 10. Additionally, D is very slightly pulled toward the initial D for Easy. 0.01 and 0.99 were previously one optimizable parameter, but it turned out that using constants doesn't affect log loss at all, so that parameter was removed. Note that D_init(4) in this formula is *not* clamped.
 
 ## Optimization
 
